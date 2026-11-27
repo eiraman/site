@@ -19,6 +19,7 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 ## [Unreleased]
 
 - Kit (candidate, CR-033): `build_kit` adds `tools/registra_agente.py` and `.claude/settings.json` from `controllore/` when the registry has them: the environment check before every agent start.
+- Kit (candidate, CR-033, review of the profiles): `build_kit` ships every tool of `controllore/tools/` in `tools/`: `passo.py` (next step and `--ordine`), `fine_turno.py` (end-of-turn hook), `controlla_citazioni.py` and `conta_messaggio.py` (Interpreter checks), `valida_wire.py` (copy of the tools repository, kept in the registry because the site does not read that repository), besides `vista_manager.py` and `registra_agente.py` (now also a PostToolUse hook). `.claude/settings.json` now carries the PostToolUse and Stop hooks and the `permissions.deny` list; it also adds `schede/*.md`, `RIFERIMENTO.md` and `QUALIFICAZIONE.md` in the kit root, next to `CONTROLLORE.md`, when the registry has them. The kit `LEGGIMI.md` asks to keep real data outside the project folder and states what the environment blocks and what it does not; its start message is now the Interpreter's (two sessions, as in `AVVIO.md`), not a single-session message for the AI Coordinator.
 
 Proposed candidate 0.12.0 (Change Request CR-033 of the method project; local, not published, not releasable). Texts
 aligned to the Guide candidate 1.0.0-rc.7 (branch `cr-033-guida`, commit `0b4146e`); `guide.ref` and `profiles.ref`

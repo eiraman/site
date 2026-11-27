@@ -1239,11 +1239,20 @@ def build_kit():
     ctrl = os.path.join(rp, "controllore")  # AI Coordinator profile, draft
     for n in ("CONTROLLORE.md", "STATO.md", "AVVIO.md"):
         files.append((os.path.join(ctrl, n), n))
-    files.append((os.path.join(ctrl, "tools", "vista_manager.py"), "tools/vista_manager.py"))
-    # CR-033: environment check before every agent start (Wire format, run record, Manager View), as a Claude Code hook
+    # CR-033: every tool of controllore/tools/ goes to tools/ of the project: Manager View, environment check before and after every
+    # agent start (Wire format, run record), next step and end-of-turn check of the AI Coordinator, Interpreter checks, and
+    # valida_wire.py (a copy of the tools repository file, kept in the registry because the site does not read that repository)
+    tdir = os.path.join(ctrl, "tools")
+    for n in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
+        if n.endswith(".py"): files.append((os.path.join(tdir, n), "tools/" + n))
     if os.path.exists(os.path.join(ctrl, "tools", "registra_agente.py")):
-        files.append((os.path.join(ctrl, "tools", "registra_agente.py"), "tools/registra_agente.py"))
         files.append((os.path.join(ctrl, "claude-settings.json"), ".claude/settings.json"))
+    # the nucleus of the AI Coordinator profile points to one card per step and to the reference text (CR-033, review B1)
+    for sub, pat in (("schede", ".md"), ("", None)):
+        d = os.path.join(ctrl, sub) if sub else ctrl
+        for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            if sub and n.endswith(pat): files.append((os.path.join(d, n), "schede/" + n))
+            elif not sub and n in ("RIFERIMENTO.md", "QUALIFICAZIONE.md"): files.append((os.path.join(d, n), n))
     files.append((GUIDE_EN_FILE, "guide/EIRAMAN-GUIDE.md"))  # the reference of the method (CR-029, D-IT-1)
     if guide_has_it(): files.append((GUIDE_IT, "guide/EIRAMAN-GUIDE.it.md"))
     files.append((os.path.join(rp, "README.md"), "role-profiles/README.md"))
@@ -1280,9 +1289,12 @@ def build_kit():
               "**Storia delle versioni.** Ogni profilo ha il proprio `CHANGELOG.md` nella sua cartella di `role-profiles/`; quello del Coordinatore AI è `controllore/CHANGELOG.md` e quello del registro `role-profiles/CHANGELOG.md`.\n\n"
               "**Verifica dello zip.** Se hai scaricato il kit come zip, prima di usarlo confronta l'impronta SHA-256 del file con quella pubblicata "
               "nel prompt di avvio su https://eiraman.tech/come-usarlo.html (in inglese: https://eiraman.tech/en/how-to-use.html). Per calcolarla: `shasum -a 256 eiraman-kit.zip` su macOS e Linux, `Get-FileHash eiraman-kit.zip -Algorithm SHA256` in PowerShell su Windows. Se non coincide, non usarlo.\n\n"
-              "**Stato.** Nel kit attuale i divieti del mandato sono istruzioni seguite dal Coordinatore AI, non ancora un blocco tecnico dell'ambiente.\n\n"
-              "Avvio: apri Claude Code o Codex in questa cartella e scrivi: «Leggi CONTROLLORE.md e guide/EIRAMAN-GUIDE.md. Da ora sei il Coordinatore AI "
-              "Eiraman di questo progetto e io sono il Manager umano. Segui la procedura di avvio del profilo e apri la Vista del Manager.»\n")
+              "**Dati reali.** Non metterli nella cartella del progetto: le sessioni vedono tutta la cartella e il divieto di lettura (`.claude/settings.json`, `permissions.deny`) è aggirabile. Tienili in un'altra cartella e dai agli agenti solo dati di prova.\n\n"
+              "**Stato.** Nel kit attuale il controllo di ogni avvio di un agente (`tools/registra_agente.py`) e i divieti di scrittura sui controlli sono blocchi dell'ambiente in Claude Code; gli altri divieti del mandato sono istruzioni seguite dal Coordinatore AI. Il lavoro che il Coordinatore AI fa da sé e gli avvii fatti in altri modi non sono controllati: li segnala la Vista, dopo.\n\n"
+              "Avvio, in due sessioni (dettagli in `AVVIO.md`): apri Claude Code o Codex nella cartella del progetto e scrivi: «Leggi role-profiles/governo/interprete/PROFILO.md. "
+              "Da ora sei l'Interprete Eiraman di questo progetto e io sono il Manager umano. Avvia il Coordinatore AI in una sessione separata nella stessa cartella, "
+              "come dice il tuo profilo, e apri la Vista del Manager quando è pronta. [Visione, se già disponibile: problema, utenti, beneficio atteso.]» "
+              "Il Coordinatore AI lo avvia l'Interprete, con il messaggio di `AVVIO.md`.\n")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for src, arc in sorted(files, key=lambda x: x[1]):
             zi = zipfile.ZipInfo(arc, date_time=(2026, 11, 25, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
