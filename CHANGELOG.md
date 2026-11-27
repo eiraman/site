@@ -18,6 +18,31 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+Proposed candidate 0.12.0 (Change Request CR-033 of the method project; local, not published, not releasable). Texts
+aligned to the Guide candidate 1.0.0-rc.7 (branch `cr-033-guida`, commit `0b4146e`); `guide.ref` and `profiles.ref`
+are NOT changed, because the candidate registry does not exist yet.
+
+### Changed
+
+- Role Profiles page (IT and EN): the Digital Seniority text and table are restated by role (SD1 base and
+  Coordinator; SD2 planning and design; SD3 Discovery roles that interpret needs; SD4 the Interpreter and Do records;
+  SD5 only after a Do with a budget). The fallback to SD3/SD4 for tasks outside the catalogue is removed: such a task
+  runs at the level of its role. Level rises are rare and follow the recorded cause. The AI Coordinator card now
+  works at the base (SD1) and the Interpreter is the only role in contact with the Manager.
+- AI Squads page: the three-tier pyramid is rewritten (Interpreter and Discovery roles; planning and design; the base),
+  with the cost of review counted apart, and a tile on the agent dialect is added.
+- Roles page: new tile for the Interpreter.
+- Principles and Quality pages: whoever checks works one level above; the oracle runs first, then review by samples on
+  a different model, always complete for the risk class (new rule R in Quality).
+- Frameworks page: two new differences between people and machines (agents' time; communication between agents); the
+  checker line and the DevSecOps text mention the reviewer one level above.
+- Generator: the Coordinator card shows SD1 instead of SD4.
+
+### Known inconsistencies until the candidate registry exists
+
+Registry data still shown by the site: 48 profiles and 433 tasks (About page), levels per profile and the tier label
+of each profile card, the technical-sheet description, and the Coordinator profile text itself.
+
 ## [0.11.0] - 2026-11-27
 
 Scope: Change Requests CR-029, CR-030 and CR-031 of the method project, decisions D-IT-1 and D-031 of the Human

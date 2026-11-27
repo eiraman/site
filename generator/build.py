@@ -1152,7 +1152,7 @@ def build_rp(lang):
                  f'<div class="ic">{icon("manager","lg")}</div><h3>{esc(a["ctrl"])}</h3><span class="n">1 {esc(a["n1"])}</span><p>{esc(a["ctrl_d"])}</p></div>')
     panes.append(f'<section class="gpane rp-pane" id="guida-1" data-g="1" aria-labelledby="gt-1"><h3 id="gt-1">{esc(a["ctrl"])}</h3>'
                  f'<div class="rp-cards"><article class="rp-card"><h4>{esc(a["ctrl"])}</h4><p>{esc(a["ctrl_d"])}</p>'
-                 f'<p class="rp-meta">{esc(a["pyr"]["alto"])} · Seniority SD4</p><p>{esc(a["ctrl_x"])}</p></article></div></section>')
+                 f'<p class="rp-meta">{esc(a["pyr"]["alto"])} · Seniority SD1</p><p>{esc(a["ctrl_x"])}</p></article></div></section>')
     for fid, n_it, n_en, d_it, d_en, ic in RP_FAM:
         items = fams.get(fid) or []
         if not items: continue
