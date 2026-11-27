@@ -18,6 +18,8 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+- Kit (candidate, CR-033): `build_kit` adds `tools/registra_agente.py` and `.claude/settings.json` from `controllore/` when the registry has them: the environment check before every agent start.
+
 Proposed candidate 0.12.0 (Change Request CR-033 of the method project; local, not published, not releasable). Texts
 aligned to the Guide candidate 1.0.0-rc.7 (branch `cr-033-guida`, commit `0b4146e`); `guide.ref` and `profiles.ref`
 are NOT changed, because the candidate registry does not exist yet.

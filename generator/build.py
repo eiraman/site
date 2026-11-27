@@ -1240,6 +1240,10 @@ def build_kit():
     for n in ("CONTROLLORE.md", "STATO.md", "AVVIO.md"):
         files.append((os.path.join(ctrl, n), n))
     files.append((os.path.join(ctrl, "tools", "vista_manager.py"), "tools/vista_manager.py"))
+    # CR-033: environment check before every agent start (Wire format, run record, Manager View), as a Claude Code hook
+    if os.path.exists(os.path.join(ctrl, "tools", "registra_agente.py")):
+        files.append((os.path.join(ctrl, "tools", "registra_agente.py"), "tools/registra_agente.py"))
+        files.append((os.path.join(ctrl, "claude-settings.json"), ".claude/settings.json"))
     files.append((GUIDE_EN_FILE, "guide/EIRAMAN-GUIDE.md"))  # the reference of the method (CR-029, D-IT-1)
     if guide_has_it(): files.append((GUIDE_IT, "guide/EIRAMAN-GUIDE.it.md"))
     files.append((os.path.join(rp, "README.md"), "role-profiles/README.md"))
