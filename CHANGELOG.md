@@ -23,7 +23,7 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 Scope: Change Request CR-041 of the method project (and CR-033 to CR-040 that it carries): the site and the kit present
 The Eiraman Guide 1.0.0-rc.7 (+it.1) and the Role Profiles registry 0.12.0. Site bump: MINOR, new page and changed texts
 (VERSIONING §2.4). Kit: 0.11.0 (see [kit/CHANGELOG.md](kit/CHANGELOG.md)). Pinned inputs: Guide `599c44f…`
-(1.0.0-rc.7, translation 1.0.0-rc.7+it.1) and registry `e118432…` (role-profiles 0.12.0). Release date 2026-11-28 is the
+(1.0.0-rc.7, translation 1.0.0-rc.7+it.1) and registry `ba1b92e…` (role-profiles 0.12.0). Release date 2026-11-28 is the
 planned one (`RC7_DATE`, also the manifest `date`): the publisher corrects it if the Do falls on another day.
 
 ### Kit 0.11.0
@@ -40,7 +40,7 @@ planned one (`RC7_DATE`, also the manifest `date`): the publisher corrects it if
   real pilot) and the versions of the artefacts of each release. Generated from one data file, `generator/releases.py`,
   which also holds the single constant of the release date (`RC7_DATE`, planned date `2026-11-28`) and the
   artefact versions of rc.7 (registry 0.12.0, Coordinator 0.21.6, AI Manager 0.5.3, Seniority map 0.5.2, Wire 0.5.2, tools 0.6.2,
-  framework 0.4.0, kit 0.11.0, site 0.12.0). Their state stays "candidate" until the publication, when the publisher sets it.
+  framework 0.4.0, kit 0.11.0, site 0.12.0). The artefacts and the release carry no "candidate" state, as rc.6 did in 0.11.0: rc.7 is the current release candidate of the Guide, not measured (the intro of the rc.7 entry says so).
 - Home page: a note with the latest version and its date, driven by the same constants, linking the Versions page.
 - Method page: a section on the AI Manager and on Eiraman Wire (what each is, why in terms of management practice, what it
   does and does not do), written vendor-neutral and without measured benefits.
@@ -50,7 +50,7 @@ planned one (`RC7_DATE`, also the manifest `date`): the publisher corrects it if
 - The Interpreter is replaced by the AI Manager in the Roles tile, the AI Squads pyramid and the Role Profiles page (SD4 row and
   Coordinator card): the Interpreter was superseded before any release. The pinned Guide (rc.7) names the AI Manager.
 - `SITE_VERSION` 0.12.0 and `KIT_VERSION` 0.11.0 (the kit start prompt and tools changed, CR-035).
-- `guide.ref` is the Guide rc.7 commit `599c44f…` and `profiles.ref` is the registry 0.12.0 commit `e118432…`
+- `guide.ref` is the Guide rc.7 commit `599c44f…` and `profiles.ref` is the registry 0.12.0 commit `ba1b92e…`
   (WP-41E, integration of rc.7). The kit built with these pins carries `governo/manager-ai` and the registry 0.12.0,
   with the AI Coordinator profile 0.21.6.
 - `manifest.json`: `date` is `RC7_DATE` (it was a literal 2026-11-27, the date of 0.11.0).

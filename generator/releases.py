@@ -2,22 +2,21 @@
 # SPDX-License-Identifier: Apache-2.0
 """Releases of the Eiraman method: the single source of the "Versions" page and of the note on the home page (CR-041).
 
-Everything the site says about releases comes from this file. Before publication (a Do of the Human Manager) set
-RC7_DATE and the version numbers marked "to be set" to the published ones, then regenerate: both languages follow.
+Everything the site says about releases comes from this file. If the publication (a Do of the Human Manager) falls on another day, set
+RC7_DATE and regenerate: both languages follow.
 """
 import datetime
 
 RC7_DATE = "2026-11-28"   # planned date of the publication (CR-041); the publisher corrects it if the Do falls on another day. The single constant of the latest release date.
 LATEST_GUIDE = "1.0.0-rc.7"
 
-# Versions of the artefacts in each release. For rc.7 the numbers are those of the frozen local candidates
-# (CR-041, 28 November 2026) and are to be set at publication.
+# Versions of the artefacts in each release (rc.7: CR-041, 28 November 2026).
 ARTEFACTS = {
     "rc.7": [  # (key, version, state)
-        ("guide", "1.0.0-rc.7", "candidate"), ("guide_it", "1.0.0-rc.7+it.1", "candidate"),
-        ("registry", "0.12.0", "candidate"), ("coordinator", "0.21.6", "candidate"), ("manager_ai", "0.5.3", "candidate"),
-        ("seniority", "0.5.2", "candidate"), ("wire", "0.5.2", "candidate"), ("tools", "0.6.2", "candidate"), ("framework", "0.4.0", "candidate"),
-        ("site", "0.12.0", "candidate"), ("kit", "0.11.0", "candidate"),
+        ("guide", "1.0.0-rc.7", ""), ("guide_it", "1.0.0-rc.7+it.1", ""),
+        ("registry", "0.12.0", ""), ("coordinator", "0.21.6", ""), ("manager_ai", "0.5.3", ""),
+        ("seniority", "0.5.2", ""), ("wire", "0.5.2", ""), ("tools", "0.6.2", ""), ("framework", "0.4.0", ""),
+        ("site", "0.12.0", ""), ("kit", "0.11.0", ""),
     ],
     "rc.6": [("guide", "1.0.0-rc.6", ""), ("guide_it", "1.0.0-rc.6+it.1", ""), ("registry", "0.11.0", ""),
              ("coordinator", "0.13.0", ""), ("tools", "0.5.0", ""), ("framework", "0.3.0", ""),
@@ -44,9 +43,9 @@ def fmt_date(iso, lang):
 
 # Releases, newest first. "date" None means: the date of the latest constant. Items are plain-language news for a business reader.
 RELEASES = [
-    dict(id="rc.7", guide="1.0.0-rc.7", date=RC7_DATE, state="candidate",
-         intro=dict(it="Settima release candidate della Guida, con i cambiamenti dal 27 novembre in poi. Non è ancora in vigore e non è misurata.",
-                    en="Seventh release candidate of the Guide, with the changes made from 27 November onwards. It is not yet in force and it is not measured."),
+    dict(id="rc.7", guide="1.0.0-rc.7", date=RC7_DATE, state="",
+         intro=dict(it="Settima release candidate della Guida, con i cambiamenti dal 27 novembre in poi. È la release candidate corrente della Guida e non è misurata.",
+                    en="Seventh release candidate of the Guide, with the changes made from 27 November onwards. It is the current release candidate of the Guide and it is not measured."),
          news=dict(
              it=[("Una piramide di competenza digitale",
                   "Il lavoro va, per quanto possibile, ai modelli più piccoli e meno costosi; i modelli più capaci restano per ciò che lo richiede, e chi controlla lavora un livello sopra chi esegue. Il livello sale solo per una causa registrata. Anche lo sforzo di ragionamento è assegnato per livello: meno ragionamento dove si lavora a cicli di revisione."),
