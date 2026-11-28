@@ -22,6 +22,9 @@ says so.
 
 ## [Unreleased]
 
+### Changed
+- `LEGGIMI.md` (generator `build_kit`, Change Request CR-035): the start prompt makes the session the AI Manager (`role-profiles/governo/manager-ai/PROFILO.md`), with the perimeter «Lavori nella cartella del progetto e nelle copie locali del framework» and `python3 tools/passo.py --sessione-manager`; the «Stato» paragraph names the new environment blocks (`tools/controlla_messaggio.py`, `tools/permessi.py`) and says the Manager View is the AI Manager's. The kit carries the profile `manager-ai` and the new tool `permessi.py` through the existing walk of the registry and of `controllore/tools/`; `KIT_VERSION` is left to the release session.
+
 ## [0.10.0] - 2026-11-27
 
 Change Requests CR-029 and CR-031, decisions D-IT-1 and D-031: the kit carries The Eiraman Guide 1.0.0-rc.6, the

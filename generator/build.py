@@ -1239,8 +1239,8 @@ def build_kit():
     ctrl = os.path.join(rp, "controllore")  # AI Coordinator profile, draft
     for n in ("CONTROLLORE.md", "STATO.md", "AVVIO.md"):
         files.append((os.path.join(ctrl, n), n))
-    # CR-033: every tool of controllore/tools/ goes to tools/ of the project: Manager View, environment check before and after every
-    # agent start (Wire format, run record), next step and end-of-turn check of the AI Coordinator, Interpreter checks, and
+    # CR-033/CR-035: every tool of controllore/tools/ goes to tools/ of the project: Manager View paginator, write permissions, environment check before and after every
+    # agent start (Wire format, run record), next step and end-of-turn check of the AI Coordinator, AI Manager checks, and
     # valida_wire.py (a copy of the tools repository file, kept in the registry because the site does not read that repository)
     tdir = os.path.join(ctrl, "tools")
     for n in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
@@ -1290,11 +1290,12 @@ def build_kit():
               "**Verifica dello zip.** Se hai scaricato il kit come zip, prima di usarlo confronta l'impronta SHA-256 del file con quella pubblicata "
               "nel prompt di avvio su https://eiraman.tech/come-usarlo.html (in inglese: https://eiraman.tech/en/how-to-use.html). Per calcolarla: `shasum -a 256 eiraman-kit.zip` su macOS e Linux, `Get-FileHash eiraman-kit.zip -Algorithm SHA256` in PowerShell su Windows. Se non coincide, non usarlo.\n\n"
               "**Dati reali.** Non metterli nella cartella del progetto: le sessioni vedono tutta la cartella e il divieto di lettura (`.claude/settings.json`, `permissions.deny`) è aggirabile. Tienili in un'altra cartella e dai agli agenti solo dati di prova.\n\n"
-              "**Stato.** Nel kit attuale il controllo di ogni avvio di un agente (`tools/registra_agente.py`) e i divieti di scrittura sui controlli sono blocchi dell'ambiente in Claude Code; gli altri divieti del mandato sono istruzioni seguite dal Coordinatore AI. Il lavoro che il Coordinatore AI fa da sé e gli avvii fatti in altri modi non sono controllati: li segnala la Vista, dopo.\n\n"
-              "Avvio, in due sessioni (dettagli in `AVVIO.md`): apri Claude Code o Codex nella cartella del progetto e scrivi: «Leggi role-profiles/governo/interprete/PROFILO.md. "
-              "Da ora sei l'Interprete Eiraman di questo progetto e io sono il Manager umano. Avvia il Coordinatore AI in una sessione separata nella stessa cartella, "
-              "come dice il tuo profilo, e apri la Vista del Manager quando è pronta. [Visione, se già disponibile: problema, utenti, beneficio atteso.]» "
-              "Il Coordinatore AI lo avvia l'Interprete, con il messaggio di `AVVIO.md`.\n")
+              "**Stato.** Nel kit attuale il controllo di ogni avvio di un agente (`tools/registra_agente.py`), il controllo dei messaggi del Coordinatore AI (`tools/controlla_messaggio.py`) e il permesso di scrivere sui file del kit, riservato alla sessione del Manager AI (`tools/permessi.py`), sono blocchi dell'ambiente in Claude Code; gli altri divieti del mandato sono istruzioni seguite dal Coordinatore AI. Il lavoro che il Coordinatore AI fa da sé e gli avvii fatti in altri modi non sono controllati: li vede il Manager AI nello stato per gli agenti (`eiraman/stato.json`).\n\n"
+              "Avvio, in due sessioni (dettagli in `AVVIO.md`): apri Claude Code o Codex nella cartella del progetto e scrivi: «Leggi role-profiles/governo/manager-ai/PROFILO.md. "
+              "Da ora sei il Manager AI Eiraman di questo progetto e io sono il Manager umano. Lavori nella cartella del progetto e nelle copie locali del framework. "
+              "Come prima cosa esegui `python3 tools/passo.py --sessione-manager`. Poi avvia il Coordinatore AI in una sessione separata nella stessa cartella, "
+              "come dice il tuo profilo, e scrivi la Vista del Manager. [Visione, se già disponibile: problema, utenti, beneficio atteso.]» "
+              "Il Coordinatore AI lo avvia il Manager AI, con il messaggio di `AVVIO.md`; la Vista del Manager la scrive lui, per te, senza parole del metodo.\n")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for src, arc in sorted(files, key=lambda x: x[1]):
             zi = zipfile.ZipInfo(arc, date_time=(2026, 11, 25, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
