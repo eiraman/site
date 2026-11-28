@@ -22,6 +22,10 @@ says so.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-28
+
+Site 0.12.0 (see [CHANGELOG.md](../CHANGELOG.md)). The kit bundles the Guide 1.0.0-rc.7 (+it.1) and the registry 0.12.0 (AI Coordinator 0.21.6, AI Manager 0.5.3). The kit behaviour is the one of the changes below (D-041-I: none added in the integration).
+
 ### Changed
 - `LEGGIMI.md` (generator `build_kit`, Change Request CR-035): the start prompt makes the session the AI Manager (`role-profiles/governo/manager-ai/PROFILO.md`), with the perimeter «Lavori nella cartella del progetto e nelle copie locali del framework» and `python3 tools/passo.py --sessione-manager`; the «Stato» paragraph names the new environment blocks (`tools/controlla_messaggio.py`, `tools/permessi.py`) and says the Manager View is the AI Manager's. The kit carries the profile `manager-ai` and the new tool `permessi.py` through the existing walk of the registry and of `controllore/tools/`; `KIT_VERSION` 0.11.0 is set by the candidate 0.12.0 of the site (CR-041); the pins are updated at publication.
 - Independent review of CR-035: the start prompt says that `passo.py --sessione-manager` writes both ids of the session; the kit carries `vista_manager.py` 0.4.1 (documents page), `permessi.py` 0.1.1 and `governo/manager-ai` 0.1.1.

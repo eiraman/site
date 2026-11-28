@@ -1537,7 +1537,7 @@ def main():
             if f == "manifest.json" or (f.startswith(".") and f != ".htaccess"): continue
             files.append(os.path.relpath(os.path.join(r, f), OUT))
     files.sort()
-    man = {"format": 1, "version": SITE_VERSION, "date": "2026-11-27", "languages": ["it", "en"],
+    man = {"format": 1, "version": SITE_VERSION, "date": RC7_DATE, "languages": ["it", "en"],
            "placeholders": sorted(PLACEHOLDERS),
            "registry_commit": REGISTRY_COMMIT, "guide_commit": GUIDE_COMMIT, "guide_version": GUIDE_VERSION, "publishable": PUBLISHABLE,
            "kit": {"path": "kit/eiraman-kit.zip", "version": KIT_VERSION, "bundled": KIT_BUNDLED},

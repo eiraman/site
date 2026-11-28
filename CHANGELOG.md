@@ -18,13 +18,19 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
-- Kit (candidate, CR-035): `build_kit` rewrites the `LEGGIMI.md` start prompt and the «Stato» paragraph for the AI Manager (`governo/manager-ai`, `tools/passo.py --sessione-manager`, `tools/permessi.py`); see `kit/CHANGELOG.md`. The site pages that name the Interpreter (`content.py`) wait for the Guide RFC 0008.
-- Kit (candidate, CR-033): `build_kit` adds `tools/registra_agente.py` and `.claude/settings.json` from `controllore/` when the registry has them: the environment check before every agent start.
-- Kit (candidate, CR-033, review of the profiles): `build_kit` ships every tool of `controllore/tools/` in `tools/`: `passo.py` (next step and `--ordine`), `fine_turno.py` (end-of-turn hook), `controlla_citazioni.py` and `conta_messaggio.py` (Interpreter checks), `valida_wire.py` (copy of the tools repository, kept in the registry because the site does not read that repository), besides `vista_manager.py` and `registra_agente.py` (now also a PostToolUse hook). `.claude/settings.json` now carries the PostToolUse and Stop hooks and the `permissions.deny` list; it also adds `schede/*.md`, `RIFERIMENTO.md` and `QUALIFICAZIONE.md` in the kit root, next to `CONTROLLORE.md`, when the registry has them. The kit `LEGGIMI.md` asks to keep real data outside the project folder and states what the environment blocks and what it does not; its start message is now the Interpreter's (two sessions, as in `AVVIO.md`), not a single-session message for the AI Coordinator.
+## [0.12.0] - 2026-11-28
 
-Proposed candidate 0.12.0 (Change Request CR-033 of the method project; local, not published, not releasable). Texts
-aligned to the Guide candidate 1.0.0-rc.7 (branch `cr-033-guida`, commit `0b4146e`); `guide.ref` and `profiles.ref`
-are NOT changed, because the candidate registry does not exist yet.
+Scope: Change Request CR-041 of the method project (and CR-033 to CR-040 that it carries): the site and the kit present
+The Eiraman Guide 1.0.0-rc.7 (+it.1) and the Role Profiles registry 0.12.0. Site bump: MINOR, new page and changed texts
+(VERSIONING §2.4). Kit: 0.11.0 (see [kit/CHANGELOG.md](kit/CHANGELOG.md)). Pinned inputs: Guide `599c44f…`
+(1.0.0-rc.7, translation 1.0.0-rc.7+it.1) and registry `e118432…` (role-profiles 0.12.0). Release date 2026-11-28 is the
+planned one (`RC7_DATE`, also the manifest `date`): the publisher corrects it if the Do falls on another day.
+
+### Kit 0.11.0
+
+- Kit (CR-035): `build_kit` rewrites the `LEGGIMI.md` start prompt and the «Stato» paragraph for the AI Manager (`governo/manager-ai`, `tools/passo.py --sessione-manager`, `tools/permessi.py`); see `kit/CHANGELOG.md`. The site pages that name the Interpreter (`content.py`) wait for the Guide RFC 0008.
+- Kit (CR-033): `build_kit` adds `tools/registra_agente.py` and `.claude/settings.json` from `controllore/` when the registry has them: the environment check before every agent start.
+- Kit (CR-033, review of the profiles): `build_kit` ships every tool of `controllore/tools/` in `tools/`: `passo.py` (next step and `--ordine`), `fine_turno.py` (end-of-turn hook), `controlla_citazioni.py` and `conta_messaggio.py` (Interpreter checks), `valida_wire.py` (copy of the tools repository, kept in the registry because the site does not read that repository), besides `vista_manager.py` and `registra_agente.py` (now also a PostToolUse hook). `.claude/settings.json` now carries the PostToolUse and Stop hooks and the `permissions.deny` list; it also adds `schede/*.md`, `RIFERIMENTO.md` and `QUALIFICAZIONE.md` in the kit root, next to `CONTROLLORE.md`, when the registry has them. The kit `LEGGIMI.md` asks to keep real data outside the project folder and states what the environment blocks and what it does not; its start message is now the Interpreter's (two sessions, as in `AVVIO.md`), not a single-session message for the AI Coordinator.
 
 ### Added (CR-041, WP-41C)
 
@@ -32,9 +38,9 @@ are NOT changed, because the candidate registry does not exist yet.
   date, the main news in plain language, what is not demonstrated (the Guide is "not measured"; the first informal
   comparison with the simple baseline is stated neutrally and short; the Discovery and Design changes are not yet tried in a
   real pilot) and the versions of the artefacts of each release. Generated from one data file, `generator/releases.py`,
-  which also holds the single constant of the release date (`RC7_DATE`, placeholder `2026-11-28`, to be set at publication) and the
-  artefact versions of rc.7 (frozen candidates: registry 0.12.0, Coordinator 0.21.5, AI Manager 0.5.2, Seniority map 0.5.0, Wire 0.5.1, tools 0.6.2,
-  framework 0.4.0, kit 0.11.0, site 0.12.0), also to be set at publication.
+  which also holds the single constant of the release date (`RC7_DATE`, planned date `2026-11-28`) and the
+  artefact versions of rc.7 (registry 0.12.0, Coordinator 0.21.6, AI Manager 0.5.3, Seniority map 0.5.2, Wire 0.5.2, tools 0.6.2,
+  framework 0.4.0, kit 0.11.0, site 0.12.0). Their state stays "candidate" until the publication, when the publisher sets it.
 - Home page: a note with the latest version and its date, driven by the same constants, linking the Versions page.
 - Method page: a section on the AI Manager and on Eiraman Wire (what each is, why in terms of management practice, what it
   does and does not do), written vendor-neutral and without measured benefits.
@@ -42,11 +48,12 @@ are NOT changed, because the candidate registry does not exist yet.
 ### Changed (CR-041, WP-41C)
 
 - The Interpreter is replaced by the AI Manager in the Roles tile, the AI Squads pyramid and the Role Profiles page (SD4 row and
-  Coordinator card): the Interpreter was superseded before any release. The pinned Guide (rc.6) does not name the AI Manager;
-  the Guide rc.7 text (WP-41A) must.
+  Coordinator card): the Interpreter was superseded before any release. The pinned Guide (rc.7) names the AI Manager.
 - `SITE_VERSION` 0.12.0 and `KIT_VERSION` 0.11.0 (the kit start prompt and tools changed, CR-035).
-- NOT changed, to be updated to the rc.7 commits at publication: `guide.ref` and `profiles.ref`. The kit built with the
-  current pins does not yet carry `governo/manager-ai`: rebuild it after the pins.
+- `guide.ref` is the Guide rc.7 commit `599c44f…` and `profiles.ref` is the registry 0.12.0 commit `e118432…`
+  (WP-41E, integration of rc.7). The kit built with these pins carries `governo/manager-ai` and the registry 0.12.0,
+  with the AI Coordinator profile 0.21.6.
+- `manifest.json`: `date` is `RC7_DATE` (it was a literal 2026-11-27, the date of 0.11.0).
 
 ### Changed
 
@@ -63,11 +70,6 @@ are NOT changed, because the candidate registry does not exist yet.
 - Frameworks page: two new differences between people and machines (agents' time; communication between agents); the
   checker line and the DevSecOps text mention the reviewer one level above.
 - Generator: the Coordinator card shows SD1 instead of SD4.
-
-### Known inconsistencies until the candidate registry exists
-
-Registry data still shown by the site: 48 profiles and 433 tasks (About page), levels per profile and the tier label
-of each profile card, the technical-sheet description, and the Coordinator profile text itself.
 
 ## [0.11.0] - 2026-11-27
 
@@ -598,7 +600,8 @@ identical across two builds, with a manifest of fingerprints. The log records th
 verified; the external HTTPS check then found the hosting provider's "under construction" page, and it does
 not record that 0.1.0 itself went online.
 
-[Unreleased]: https://github.com/eiraman/site/compare/v0.11.0...main
+[Unreleased]: https://github.com/eiraman/site/compare/v0.12.0...main
+[0.12.0]: https://github.com/eiraman/site/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/eiraman/site/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/eiraman/site/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/eiraman/site/compare/v0.10.0...v0.10.1

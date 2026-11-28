@@ -7,7 +7,7 @@ RC7_DATE and the version numbers marked "to be set" to the published ones, then 
 """
 import datetime
 
-RC7_DATE = "2026-11-28"   # placeholder: set at publication (CR-041). The single constant of the latest release date.
+RC7_DATE = "2026-11-28"   # planned date of the publication (CR-041); the publisher corrects it if the Do falls on another day. The single constant of the latest release date.
 LATEST_GUIDE = "1.0.0-rc.7"
 
 # Versions of the artefacts in each release. For rc.7 the numbers are those of the frozen local candidates
@@ -15,8 +15,8 @@ LATEST_GUIDE = "1.0.0-rc.7"
 ARTEFACTS = {
     "rc.7": [  # (key, version, state)
         ("guide", "1.0.0-rc.7", "candidate"), ("guide_it", "1.0.0-rc.7+it.1", "candidate"),
-        ("registry", "0.12.0", "candidate"), ("coordinator", "0.21.5", "candidate"), ("manager_ai", "0.5.2", "candidate"),
-        ("seniority", "0.5.0", "candidate"), ("wire", "0.5.1", "candidate"), ("tools", "0.6.2", "candidate"), ("framework", "0.4.0", "candidate"),
+        ("registry", "0.12.0", "candidate"), ("coordinator", "0.21.6", "candidate"), ("manager_ai", "0.5.3", "candidate"),
+        ("seniority", "0.5.2", "candidate"), ("wire", "0.5.2", "candidate"), ("tools", "0.6.2", "candidate"), ("framework", "0.4.0", "candidate"),
         ("site", "0.12.0", "candidate"), ("kit", "0.11.0", "candidate"),
     ],
     "rc.6": [("guide", "1.0.0-rc.6", ""), ("guide_it", "1.0.0-rc.6+it.1", ""), ("registry", "0.11.0", ""),
@@ -131,7 +131,7 @@ PAGE = dict(
 CHANGELOG_URL = "https://github.com/eiraman/guide/blob/main/CHANGELOG.md"
 
 # AI Manager and Eiraman Wire on the method page (CR-041, "Dai spazio al manager AI e Wire nei metodi").
-# Source: Role Profile governo/manager-ai 0.5.1 and _dialetto/WIRE.md 0.5.1 of the registry candidate. Vendor-neutral; no measured benefit is claimed.
+# Source: Role Profile governo/manager-ai 0.5.3 and _dialetto/WIRE.md 0.5.2 of the registry 0.12.0. Vendor-neutral; no measured benefit is claimed.
 MGRWIRE = dict(
     it=dict(
         id="manager-ai-wire", tag="Delega e linguaggio", h="Il Manager AI e il linguaggio tra gli agenti",
