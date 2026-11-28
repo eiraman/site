@@ -33,7 +33,7 @@ are NOT changed, because the candidate registry does not exist yet.
   comparison with the simple baseline is stated neutrally and short; the Discovery and Design changes are not yet tried in a
   real pilot) and the versions of the artefacts of each release. Generated from one data file, `generator/releases.py`,
   which also holds the single constant of the release date (`RC7_DATE`, placeholder `2026-11-28`, to be set at publication) and the
-  artefact versions of rc.7 (frozen candidates: registry 0.12.0, Coordinator 0.21.4, AI Manager 0.5.1, Wire 0.5.1, tools 0.6.2,
+  artefact versions of rc.7 (frozen candidates: registry 0.12.0, Coordinator 0.21.5, AI Manager 0.5.2, Seniority map 0.5.0, Wire 0.5.1, tools 0.6.2,
   framework 0.4.0, kit 0.11.0, site 0.12.0), also to be set at publication.
 - Home page: a note with the latest version and its date, driven by the same constants, linking the Versions page.
 - Method page: a section on the AI Manager and on Eiraman Wire (what each is, why in terms of management practice, what it
