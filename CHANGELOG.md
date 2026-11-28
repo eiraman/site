@@ -53,18 +53,19 @@ planned one (`RC7_DATE`, also the manifest `date`): the publisher corrects it if
 - `guide.ref` is the Guide rc.7 commit `599c44f…` and `profiles.ref` is the registry 0.12.0 commit `ba1b92e…`
   (WP-41E, integration of rc.7). The kit built with these pins carries `governo/manager-ai` and the registry 0.12.0,
   with the AI Coordinator profile 0.21.6.
+- Role Profiles page: the superseded profile `governo/interprete` (`stato: sostituito`) is no longer listed among the active profiles (`_rp_load`); the SD4 row says Opus with high reasoning, as the registry and D-041-C.
 - `manifest.json`: `date` is `RC7_DATE` (it was a literal 2026-11-27, the date of 0.11.0).
 
 ### Changed
 
 - Role Profiles page (IT and EN): the Digital Seniority text and table are restated by role (SD1 base and
-  Coordinator; SD2 planning and design; SD3 Discovery roles that interpret needs; SD4 the Interpreter and Do records;
+  Coordinator; SD2 planning and design; SD3 Discovery roles that interpret needs; SD4 the AI Manager and Do records;
   SD5 only after a Do with a budget). The fallback to SD3/SD4 for tasks outside the catalogue is removed: such a task
   runs at the level of its role. Level rises are rare and follow the recorded cause. The AI Coordinator card now
-  works at the base (SD1) and the Interpreter is the only role in contact with the Manager.
-- AI Squads page: the three-tier pyramid is rewritten (Interpreter and Discovery roles; planning and design; the base),
+  works at the base (SD1) and the AI Manager is the only role in contact with the Manager.
+- AI Squads page: the three-tier pyramid is rewritten (AI Manager and Discovery roles; planning and design; the base),
   with the cost of review counted apart, and a tile on the agent dialect is added.
-- Roles page: new tile for the Interpreter.
+- Roles page: new tile for the AI Manager.
 - Principles and Quality pages: whoever checks works one level above; the oracle runs first, then review by samples on
   a different model, always complete for the risk class (new rule R in Quality).
 - Frameworks page: two new differences between people and machines (agents' time; communication between agents); the

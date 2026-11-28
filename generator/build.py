@@ -1185,8 +1185,10 @@ def _rp_load():
             for sub in sorted(os.listdir(d)):
                 j = os.path.join(d, sub, "profilo.json")
                 if os.path.isfile(j):
-                    try: items.append(json.load(open(j, encoding="utf-8")))
-                    except Exception: pass
+                    try: pj = json.load(open(j, encoding="utf-8"))
+                    except Exception: continue
+                    if pj.get("stato") == "sostituito": continue  # superseded profile (governo/interprete, replaced by the AI Manager): not listed as active
+                    items.append(pj)
         fams[fid] = items
     return fams
 
