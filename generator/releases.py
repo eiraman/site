@@ -70,14 +70,7 @@ RELEASES = [
                  ("Design covers administration and data; the proof of concept is real",
                   "If the product handles data about people, the Design includes the administration and data-management functions, with acceptance criteria the user can check and that become the tests. The proof of concept is a minimal script that is run, never only written on paper."),
                  ("The Manager's View fixed",
-                  "Cost estimate, phase, acceptance and publication always shown, method terms explained, a tree of phases, tasks and teams.")]),
-         honest=dict(
-             it=["Non misurata: nessuna campagna di misura del metodo è stata completata (Guida, §15).",
-                 "Le novità sulla Scoperta e sul Design sono cambiamenti del metodo, non risultati: non sono ancora provate in un pilota reale.",
-                 "Un primo confronto informale, in una sola esecuzione, suggerisce che la coppia senza metodo (la baseline semplice) possa ottenere un risultato simile a un costo molto più basso. Non è una campagna e non prova nulla da sola: sarà una campagna di misura a dirlo."],
-             en=["Not measured: no measurement campaign of the method has been completed (Guide, §15).",
-                 "The news on Discovery and Design are changes to the method, not results: they have not yet been tried in a real pilot.",
-                 "A first informal comparison, in a single run, suggests that the simple baseline (the pair without the method) can reach a similar result at a much lower cost. It is not a campaign and proves nothing by itself: a measurement campaign will tell."])),
+                  "Cost estimate, phase, acceptance and publication always shown, method terms explained, a tree of phases, tasks and teams.")])),
     dict(id="rc.6", guide="1.0.0-rc.6", date="2026-11-27", state="",
          intro=dict(it="Sesta release candidate. Non misurata.", en="Sixth release candidate. Not measured."),
          news=dict(
@@ -90,24 +83,21 @@ RELEASES = [
                   "Whoever delegates knows what the task implies for security, privacy and compliance, through the classification and the Security Officer."),
                  ("The method applies to itself and is measured",
                   "Each rule is a hypothesis measured against a baseline, the same tasks without the method; those who maintain the method must measure it."),
-                 ("Italian translation", "A curated Italian translation of the Guide; the English text remains the reference.")]),
-         honest=dict(it=["Non misurata."], en=["Not measured."])),
+                 ("Italian translation", "A curated Italian translation of the Guide; the English text remains the reference.")])),
     dict(id="rc.5", guide="1.0.0-rc.5", date="2026-11-27", state="",
          intro=dict(it="Quinta release candidate.", en="Fifth release candidate."),
          news=dict(
              it=[("Due modi di classificazione: informativo e bloccante",
                   "Per l'uso personale la classificazione informa e registra, e la persona risponde di procedere; in lavoro e organizzazione, nel dubbio, blocca. L'organizzazione può imporre il modo bloccante.")],
              en=[("Two classification modes: informative and blocking",
-                  "For personal use the classification informs and records, and the person answers for proceeding; in work and organisational contexts, in doubt, it blocks. An organisation may impose the blocking mode.")]),
-         honest=dict(it=[], en=[])),
+                  "For personal use the classification informs and records, and the person answers for proceeding; in work and organisational contexts, in doubt, it blocks. An organisation may impose the blocking mode.")])),
     dict(id="rc.1-rc.4", guide="1.0.0-rc.1 – 1.0.0-rc.4", date="2026-11-26", state="",
          intro=dict(it="Prime quattro release candidate, tutte il 26 novembre.", en="First four release candidates, all on 26 November."),
          news=dict(
              it=[("Dalla specifica 0.3 alla Guida", "Il metodo passa dalla specifica 0.3 alla Guida, con una revisione critica e le prime correzioni."),
                  ("Esecuzione sopra il livello qualificato", "Con una decisione registrata del Manager umano, un progetto di classe 1 può girare in un'adozione qualificata al livello 0.")],
              en=[("From specification 0.3 to the Guide", "The method moves from specification 0.3 to the Guide, with a critical review and the first corrections."),
-                 ("Running above the qualified level", "By a recorded decision of the Human Manager, a class 1 project may run in an adoption qualified at level 0.")]),
-         honest=dict(it=[], en=[])),
+                 ("Running above the qualified level", "By a recorded decision of the Human Manager, a class 1 project may run in an adoption qualified at level 0.")])),
 ]
 
 HOME_NOTE = dict(
@@ -119,12 +109,12 @@ PAGE = dict(
     it=dict(title="Versioni · Eiraman", desc="Le versioni del metodo Eiraman, dalla più recente: che cosa è cambiato, in parole semplici, e che cosa non è stato misurato.",
             h1="Le versioni del metodo", why="Un metodo che governa il lavoro dell'AI deve dire che cosa cambia da una versione all'altra e che cosa è stato provato.",
             how_h="Come leggerle", how="Ogni versione indica la data e le novità principali, scritte per chi gestisce il lavoro e non per chi lo programma. Le versioni sono release candidate: non sono ancora in vigore e non sono misurate. Il registro completo, riga per riga, è nel CHANGELOG di ogni repository.",
-            what_h="Le versioni", news="Le novità", honest="Che cosa non è dimostrato", arte="Versioni dei componenti",
+            what_h="Le versioni", news="Le novità", arte="Versioni dei componenti",
             cand="release candidate", date_note="La data della release candidate più recente sarà confermata alla pubblicazione.", full="CHANGELOG della Guida", crumb="Versioni"),
     en=dict(title="Versions · Eiraman", desc="The versions of the Eiraman method, newest first: what changed, in plain words, and what has not been measured.",
             h1="Versions of the method", why="A method that governs the work of AI must say what changes from one version to the next and what has been proved.",
             how_h="How to read them", how="Each version gives its date and the main news, written for those who manage the work, not for those who program it. The versions are release candidates: they are not yet in force and not measured. The complete record, line by line, is in the CHANGELOG of each repository.",
-            what_h="The versions", news="What is new", honest="What is not demonstrated", arte="Versions of the components",
+            what_h="The versions", news="What is new", arte="Versions of the components",
             cand="release candidate", date_note="The date of the latest release candidate will be confirmed at publication.", full="Guide CHANGELOG", crumb="Versions"),
 )
 CHANGELOG_URL = "https://github.com/eiraman/guide/blob/main/CHANGELOG.md"

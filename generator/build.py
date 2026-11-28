@@ -29,7 +29,7 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.12.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+SITE_VERSION = "0.12.1"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
 KIT_VERSION = "0.11.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
@@ -345,16 +345,13 @@ def build_versions(lang):
         date = fmt_date(r["date"], lang)
         st = f' <span class="ver-st">{esc(p["cand"])}</span>' if r["state"] == "candidate" else ""
         news = "".join(f'<li><b>{esc(h)}.</b> {esc(t)}</li>' for h, t in r["news"][lang])
-        hon = ""
-        if r["honest"][lang]:
-            hon = f'<div class="note measure"><p><b>{esc(p["honest"])}</b></p><ul>' + "".join(f'<li>{esc(x)}</li>' for x in r["honest"][lang]) + '</ul></div>'
         arte = ""
         if r["id"] in ARTEFACTS:
             rows = "".join(f'<tr><th scope="row">{esc(ART_LABEL[lang][key])}</th><td>{esc(ver)}</td></tr>' for key, ver, stt in ARTEFACTS[r["id"]])
             note = f'<p class="muted"><small>{esc(p["date_note"])}</small></p>' if r["state"] == "candidate" else ""
             arte = f'<details class="ver-art"><summary>{esc(p["arte"])}</summary><table class="ver-tab"><tbody>{rows}</tbody></table>{note}</details>'
         rel += (f'<article class="ver" id="v-{esc(r["id"].replace(".", "-"))}"><header><h3>{esc(r["guide"])}{st}</h3><p class="ver-date">{esc(date)}</p></header>'
-                f'<p>{esc(r["intro"][lang])}</p><h4>{esc(p["news"])}</h4><ul class="ver-news">{news}</ul>{hon}{arte}</article>')
+                f'<p>{esc(r["intro"][lang])}</p><h4>{esc(p["news"])}</h4><ul class="ver-news">{news}</ul>{arte}</article>')
     body = f"""
 <section class="band"><div class="in">
 <nav class="crumbs" aria-label="breadcrumb"><a href="{lnk(lang,'home')}">{u['home']}</a><span>/</span><span>{esc(p['crumb'])}</span></nav>

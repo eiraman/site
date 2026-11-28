@@ -18,6 +18,17 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-11-28
+
+Scope: Change Request CR-042 of the method project. PATCH (VERSIONING §2.4): a text removed at the request of the Human
+Manager, no new content. Kit 0.11.0, Guide `599c44f…` and registry `ba1b92e…` unchanged.
+
+### Removed
+
+- The box "Che cosa non è dimostrato" / "What is not demonstrated" on the Versions page (`versioni.html`, `en/versions.html`),
+  in the entries rc.7 and rc.6. The statement that the release candidate is not measured stays in the introduction of the
+  entries rc.7 and rc.6. The generator no longer carries the `honest` data and the code that drew the box.
+
 ## [0.12.0] - 2026-11-28
 
 Scope: Change Request CR-041 of the method project (and CR-033 to CR-040 that it carries): the site and the kit present
@@ -601,7 +612,8 @@ identical across two builds, with a manifest of fingerprints. The log records th
 verified; the external HTTPS check then found the hosting provider's "under construction" page, and it does
 not record that 0.1.0 itself went online.
 
-[Unreleased]: https://github.com/eiraman/site/compare/v0.12.0...main
+[Unreleased]: https://github.com/eiraman/site/compare/v0.12.1...main
+[0.12.1]: https://github.com/eiraman/site/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/eiraman/site/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/eiraman/site/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/eiraman/site/compare/v0.10.1...v0.10.2
