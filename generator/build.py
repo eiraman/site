@@ -1293,7 +1293,7 @@ def build_kit():
               "**Stato.** Nel kit attuale il controllo di ogni avvio di un agente (`tools/registra_agente.py`), il controllo dei messaggi del Coordinatore AI (`tools/controlla_messaggio.py`) e il permesso di scrivere sui file del kit, riservato alla sessione del Manager AI (`tools/permessi.py`), sono blocchi dell'ambiente in Claude Code; gli altri divieti del mandato sono istruzioni seguite dal Coordinatore AI. Il lavoro che il Coordinatore AI fa da sé e gli avvii fatti in altri modi non sono controllati: li vede il Manager AI nello stato per gli agenti (`eiraman/stato.json`).\n\n"
               "Avvio, in due sessioni (dettagli in `AVVIO.md`): apri Claude Code o Codex nella cartella del progetto e scrivi: «Leggi role-profiles/governo/manager-ai/PROFILO.md. "
               "Da ora sei il Manager AI Eiraman di questo progetto e io sono il Manager umano. Lavori nella cartella del progetto e nelle copie locali del framework. "
-              "Come prima cosa esegui `python3 tools/passo.py --sessione-manager`. Poi avvia il Coordinatore AI in una sessione separata nella stessa cartella, "
+              "Come prima cosa esegui `python3 tools/passo.py --sessione-manager` (scrive i due identificativi di questa sessione in `eiraman/.sessione-manager-ai`). Poi avvia il Coordinatore AI in una sessione separata nella stessa cartella, "
               "come dice il tuo profilo, e scrivi la Vista del Manager. [Visione, se già disponibile: problema, utenti, beneficio atteso.]» "
               "Il Coordinatore AI lo avvia il Manager AI, con il messaggio di `AVVIO.md`; la Vista del Manager la scrive lui, per te, senza parole del metodo.\n")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
