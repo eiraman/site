@@ -53,7 +53,7 @@ planned one (`RC7_DATE`, also the manifest `date`): the publisher corrects it if
 - `guide.ref` is the Guide rc.7 commit `599c44f…` and `profiles.ref` is the registry 0.12.0 commit `ba1b92e…`
   (WP-41E, integration of rc.7). The kit built with these pins carries `governo/manager-ai` and the registry 0.12.0,
   with the AI Coordinator profile 0.21.6.
-- Role Profiles page: the superseded profile `governo/interprete` (`stato: sostituito`) is no longer listed among the active profiles (`_rp_load`); the SD4 row says Opus with high reasoning, as the registry and D-041-C.
+- Role Profiles page: the superseded profile `governo/interprete` (`stato: sostituito`) is no longer listed among the active profiles (`_rp_load`), so the count goes from 52 to 51; the SD4 row says Opus with high reasoning, as the registry and D-041-C.
 - `manifest.json`: `date` is `RC7_DATE` (it was a literal 2026-11-27, the date of 0.11.0).
 
 ### Changed
