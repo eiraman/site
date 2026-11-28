@@ -26,6 +26,28 @@ Proposed candidate 0.12.0 (Change Request CR-033 of the method project; local, n
 aligned to the Guide candidate 1.0.0-rc.7 (branch `cr-033-guida`, commit `0b4146e`); `guide.ref` and `profiles.ref`
 are NOT changed, because the candidate registry does not exist yet.
 
+### Added (CR-041, WP-41C)
+
+- Versions page (`versioni.html`, `en/versions.html`), in the footer: the releases of the method, newest first, with the
+  date, the main news in plain language, what is not demonstrated (the Guide is "not measured"; the first informal
+  comparison with the simple baseline is stated neutrally and short; the Discovery and Design changes are not yet tried in a
+  real pilot) and the versions of the artefacts of each release. Generated from one data file, `generator/releases.py`,
+  which also holds the single constant of the release date (`RC7_DATE`, placeholder `2026-11-28`, to be set at publication) and the
+  artefact versions of rc.7 (frozen candidates: registry 0.12.0, Coordinator 0.21.4, AI Manager 0.5.1, Wire 0.5.1, tools 0.6.2,
+  framework 0.4.0, kit 0.11.0, site 0.12.0), also to be set at publication.
+- Home page: a note with the latest version and its date, driven by the same constants, linking the Versions page.
+- Method page: a section on the AI Manager and on Eiraman Wire (what each is, why in terms of management practice, what it
+  does and does not do), written vendor-neutral and without measured benefits.
+
+### Changed (CR-041, WP-41C)
+
+- The Interpreter is replaced by the AI Manager in the Roles tile, the AI Squads pyramid and the Role Profiles page (SD4 row and
+  Coordinator card): the Interpreter was superseded before any release. The pinned Guide (rc.6) does not name the AI Manager;
+  the Guide rc.7 text (WP-41A) must.
+- `SITE_VERSION` 0.12.0 and `KIT_VERSION` 0.11.0 (the kit start prompt and tools changed, CR-035).
+- NOT changed, to be updated to the rc.7 commits at publication: `guide.ref` and `profiles.ref`. The kit built with the
+  current pins does not yet carry `governo/manager-ai`: rebuild it after the pins.
+
 ### Changed
 
 - Role Profiles page (IT and EN): the Digital Seniority text and table are restated by role (SD1 base and

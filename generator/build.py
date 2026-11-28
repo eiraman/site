@@ -15,7 +15,7 @@ import os, re, json, hashlib, shutil, math, html, sys, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from icons import sprite, icon
-from content import FW_GUIDANCE_URL, SLUG, ORDER, GUIDE_REF, GUIDE_VALUES, FW_GUIDE, UI, EMBLEM, HOME, METHOD, COMP, ORIG, SRC, ORIGINS, ABOUT, HOME4, PRACT, FWPAGE, FW_SEE, BEZOS_LINE, HOME6, LEVELS, COSTDASH, HOME7, USO, GUIDE, KIT_URL, kit_zip, KIT_ZIP, CC_URL, CODEX_URL, PY_URL, AVVIO_IT, AVVIO_EN, RP_FAM, RPAGE, REQ_TEMPLATE, PROGETTI, COMMUNITY_LINKS, COMMUNITY_REPOS, COMMUNITY_REPO, EVIDENZE
+from content import FW_GUIDANCE_URL, SLUG, ORDER, GUIDE_REF, GUIDE_VALUES, FW_GUIDE, UI, EMBLEM, HOME, METHOD, COMP, ORIG, SRC, ORIGINS, ABOUT, HOME4, PRACT, FWPAGE, FW_SEE, BEZOS_LINE, HOME6, LEVELS, COSTDASH, HOME7, USO, GUIDE, KIT_URL, kit_zip, KIT_ZIP, CC_URL, CODEX_URL, PY_URL, AVVIO_IT, AVVIO_EN, RP_FAM, RPAGE, REQ_TEMPLATE, PROGETTI, COMMUNITY_LINKS, COMMUNITY_REPOS, COMMUNITY_REPO, EVIDENZE, RELEASES, MGRWIRE, VERSIONS_PAGE, HOME_NOTE, ARTEFACTS, ART_LABEL, fmt_date, RC7_DATE, LATEST_GUIDE, CHANGELOG_URL
 import mdlite
 import favicon  # brand mark drawn in code; the mark is a trademark (brand/PROVENANCE.md, TRADEMARK.md)
 import illus6
@@ -29,8 +29,8 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.11.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
-KIT_VERSION = "0.10.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
+SITE_VERSION = "0.12.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+KIT_VERSION = "0.11.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
 LOGO = os.environ.get("EIRAMAN_BRAND") or os.path.join(ROOT, "brand")
@@ -332,6 +332,54 @@ def h7_flow(lang):
     v.append('</svg>')
     return '<div class="h7-flowbox">' + "".join(parts) + "".join(v) + '</div>'
 
+def home_note(lang):
+    """Latest version and release date, from releases.py (the same constants as the Versions page)."""
+    n = HOME_NOTE[lang]
+    return (f'<p class="h7-ver"><b>{esc(n["pre"])}:</b> {esc(n["body"].format(v=LATEST_GUIDE, d=fmt_date(RC7_DATE, lang)))} ({esc(n["cand"])}) · '
+            f'<a href="{lnk(lang,"versioni")}">{esc(n["more"])} →</a></p>')
+
+def build_versions(lang):
+    p = VERSIONS_PAGE[lang]; u = UI[lang]
+    rel = ""
+    for r in RELEASES:
+        date = fmt_date(r["date"], lang)
+        st = f' <span class="ver-st">{esc(p["cand"])}</span>' if r["state"] == "candidate" else ""
+        news = "".join(f'<li><b>{esc(h)}.</b> {esc(t)}</li>' for h, t in r["news"][lang])
+        hon = ""
+        if r["honest"][lang]:
+            hon = f'<div class="note measure"><p><b>{esc(p["honest"])}</b></p><ul>' + "".join(f'<li>{esc(x)}</li>' for x in r["honest"][lang]) + '</ul></div>'
+        arte = ""
+        if r["id"] in ARTEFACTS:
+            rows = "".join(f'<tr><th scope="row">{esc(ART_LABEL[lang][key])}</th><td>{esc(ver)}</td></tr>' for key, ver, stt in ARTEFACTS[r["id"]])
+            note = f'<p class="muted"><small>{esc(p["date_note"])}</small></p>' if r["state"] == "candidate" else ""
+            arte = f'<details class="ver-art"><summary>{esc(p["arte"])}</summary><table class="ver-tab"><tbody>{rows}</tbody></table>{note}</details>'
+        rel += (f'<article class="ver" id="v-{esc(r["id"].replace(".", "-"))}"><header><h3>{esc(r["guide"])}{st}</h3><p class="ver-date">{esc(date)}</p></header>'
+                f'<p>{esc(r["intro"][lang])}</p><h4>{esc(p["news"])}</h4><ul class="ver-news">{news}</ul>{hon}{arte}</article>')
+    body = f"""
+<section class="band"><div class="in">
+<nav class="crumbs" aria-label="breadcrumb"><a href="{lnk(lang,'home')}">{u['home']}</a><span>/</span><span>{esc(p['crumb'])}</span></nav>
+<h1>{esc(p['h1'])}</h1><p class="why">{esc(p['why'])}</p></div></section>
+<section class="sec"><div class="in block">
+<h2>{icon('gear','lg')}{esc(p['how_h'])}</h2><p class="lede">{esc(p['how'])}</p></div></section>
+<section class="sec alt"><div class="in block">
+<h2>{icon('doc','lg')}{esc(p['what_h'])}</h2>
+<div class="vers">{rel}</div>
+<p class="muted"><small><a href="{CHANGELOG_URL}" rel="noopener" hreflang="en" lang="en">{esc(p['full'])}</a></small></p>
+</div></section>
+"""
+    return page(lang, "versioni", p["title"], p["desc"], body)
+
+def mgrwire_section(lang):
+    m = MGRWIRE[lang]; lb = {"it": ("Che cos'è", "Perché", "Che cosa fa", "Che cosa non fa"), "en": ("What it is", "Why", "What it does", "What it does not do")}[lang]
+    cards = ""
+    for c in m["cards"]:
+        cards += (f'<article class="mw {c["tone"]}"><header><span class="ic">{icon(c["ic"],"lg")}</span><h3>{esc(c["h"])}</h3></header>'
+                  f'<dl><dt>{lb[0]}</dt><dd>{esc(c["what"])}</dd><dt>{lb[1]}</dt><dd>{esc(c["why"])}</dd>'
+                  f'<dt>{lb[2]}</dt><dd>{esc(c["does"])}</dd><dt>{lb[3]}</dt><dd>{esc(c["not_"])}</dd></dl></article>')
+    return (f'<section class="sec" id="{m["id"]}"><div class="in"><div class="sec-head"><span class="tag">{esc(m["tag"])}</span><h2>{esc(m["h"])}</h2><p>{esc(m["p"])}</p></div>'
+            f'<div class="mws">{cards}</div>'
+            f'<p class="muted"><small>{esc(m["prof"])} <a href="{lnk(lang,"guida")}">{esc(m["more"])}</a> · <a href="{lnk(lang,"versioni")}">{esc(VERSIONS_PAGE[lang]["crumb"])}</a></small></p></div></section>\n')
+
 def build_home_v7(lang):
     h = HOME7[lang]
     blocks = "".join(
@@ -344,6 +392,7 @@ def build_home_v7(lang):
 {h7_flow(lang)}
 <div class="h7-blocks">{blocks}</div>
 <p class="h7-cta"><a class="btn primary" href="{lnk(lang,'metodo')}">{esc(h['btn'])}</a></p>
+{home_note(lang)}
 </div></section>
 """
     return page(lang, "home", h["title"], h["desc"], body)
@@ -442,7 +491,7 @@ def build_method(lang):
 <section class="sec"><div class="in">
 <div class="sec-head" id="framework"><span class="tag">{icon('bridge')} {UI[lang]['origin']}</span><h2>{esc(PRACT[lang]['h'])}</h2><p>{esc(PRACT[lang]['p'])}</p></div>
 <div class="prs">{mg}</div><p class="tm">{esc(PRACT[lang]['tm'])}</p><p class="fwlink"><a class="btn ghost" href="{lnk(lang,'framework')}">{icon('bridge')} {esc(PRACT[lang]['fwlink'])} {icon('arrow')}</a></p></div></section>
-<section class="sec alt"><div class="in">
+{mgrwire_section(lang)}<section class="sec alt"><div class="in">
 <div class="sec-head"><h2>{esc(m['explore_h'])}</h2><p>{esc(m['explore_p'])}</p></div>
 <div class="cards">{cards}</div></div></section>
 <section class="sec"><div class="in">
@@ -1480,6 +1529,7 @@ def main():
         write(path_of(lang, "uso"), build_uso(lang))
         write(path_of(lang, "profili-ruolo"), build_rp(lang))
         write(path_of(lang, "framework"), build_framework(lang))
+        write(path_of(lang, "versioni"), build_versions(lang))
     build_host()
     files = []
     for r, _, fs in os.walk(OUT):

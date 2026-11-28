@@ -619,3 +619,18 @@ html:not(.js) .rp-card{opacity:1}
 .gref ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .gref p{margin:10px 0 0;font-size:14px}
 .measure{margin:26px 0 0;max-width:78ch}.measure p{margin:0 0 6px}
+
+/* CR-041: Versions page, note on the home page, AI Manager and Wire on the method page */
+.h7-ver{margin:28px 0 0;font-size:15px;color:var(--muted)}.h7-ver a{white-space:nowrap}
+.vers{display:grid;gap:24px}
+.ver{background:var(--card,transparent);border:1px solid var(--line,#d9dde3);border-radius:14px;padding:20px 22px}
+.ver header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:6px}.ver h3{margin:0}
+.ver-date{margin:0;color:var(--muted);font-size:14.5px}.ver-st{font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line,#d9dde3);border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
+.ver h4{margin:14px 0 6px;font-size:15px}.ver-news{margin:0;padding-left:20px}.ver-news li{margin:0 0 8px}
+.ver .note.measure ul{margin:6px 0 0;padding-left:20px}.ver .note.measure li{margin-bottom:4px}
+.ver-art{margin-top:14px}.ver-art summary{cursor:pointer;font-weight:500}
+.ver-tab{border-collapse:collapse;margin-top:8px;font-size:14.5px;width:100%;max-width:520px}.ver-tab th,.ver-tab td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid var(--line,#d9dde3);font-weight:400}.ver-tab th{color:var(--muted)}
+.mws{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.mw{border:1px solid var(--line,#d9dde3);border-radius:14px;padding:18px 20px}
+.mw header{display:flex;align-items:center;gap:12px;margin-bottom:8px}.mw h3{margin:0}
+.mw dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:10px}.mw dd{margin:2px 0 0}
