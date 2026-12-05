@@ -161,7 +161,7 @@ COMP = {
     why="Knowing who does what is the condition for delegating to AI without losing control.",
     how="You answer for your decisions. The AIs answer operationally: every closure has evidence. Towards customers and third parties the owner answers: you, if the project is for yourself; your organisation, if it is for others.",
     tiles=[("manager","human","Product Owner","You: mandate, budget, business decisions, acceptance."),
-           ("team","ai","AI coordinator","Plans, assigns work, closes it only with evidence."),
+           ("team","ai","AI Coordinator","Plans, assigns work, closes it only with evidence."),
            ("manager","ai","AI Manager","Represents you within the delegation: talks to you, decides within the mandate, records derogations."),
            ("gear","ai","Specialist AI roles","Analysts, architects, developers, testers and reviewers."),
            ("eye","ai","Process reviewer","Samples work to check the right decisions reached you."),
@@ -172,7 +172,7 @@ COMP = {
  "fasi": dict(icon="compass", tone="ai", spec=(5,),
   it=dict(card="Fasi", line="Dalla prima idea al servizio in esercizio.", h1="Dalla prima idea al servizio: che cosa succede?",
     story=dict(h="La perla d'amore", src="H. G. Wells, «The Pearl of Love» · Wikisource",
-      p="In un racconto di H. G. Wells un principe dedica la vita a costruire un mausoleo per la donna amata. Anno dopo anno lo amplia e lo perfeziona, finché il sarcofago gli sembra fuori posto nella composizione e ordina: «Portate via quella cosa». Eiraman protegge la Visione perché l'opera non divori il proprio scopo: cambiarla significa aprire un nuovo progetto."),
+      p="In un racconto di H. G. Wells un principe dedica la vita a costruire un mausoleo per la donna amata. Anno dopo anno lo amplia e lo perfeziona, finché il sarcofago gli sembra fuori posto nella composizione e ordina: «Portate via quella cosa». Eiraman protegge la Visione perché l'opera non divori il proprio scopo."),
     why="Tutte le fasi le svolge l'AI Squad. Tu intervieni solo nei momenti in cui la scelta è tua.",
     how="Ogni fase è fatta di cicli di lavoro brevi, con le stesse regole: decisioni, controllo di qualità, chiusura su prova, costi registrati.",
     phases=[("lens","Scoperta","Approvi la Visione"),("gear","POC","Intervieni solo se va male"),("layers","Design e planning","Approvi principi e budget"),("team","Scale","Una revisione a settimana"),("check","Accettazione ed esercizio","Accetti il risultato")],
@@ -182,7 +182,7 @@ COMP = {
            ("A","Il mandato contiene i criteri di arresto: spesa, cicli senza risultati, POC negativo.")]),
   en=dict(card="Phases", line="From the first idea to a running service.", h1="From first idea to service: what happens?",
     story=dict(h="The Pearl of Love", src="H. G. Wells, “The Pearl of Love” · Wikisource",
-      p="In a story by H. G. Wells, a prince devotes his life to building a mausoleum for the woman he loved. Year after year he enlarges and refines it, until the sarcophagus seems out of place in the composition and he orders: “Take that thing away.” Eiraman protects the Vision so that the work does not consume its own purpose: changing it means opening a new project."),
+      p="In a story by H. G. Wells, a prince devotes his life to building a mausoleum for the woman he loved. Year after year he enlarges and refines it, until the sarcophagus seems out of place in the composition and he orders: “Take that thing away.” Eiraman protects the Vision so that the work does not consume its own purpose."),
     why="The AI Squad carries out every phase. You step in only when the choice is yours.",
     how="Each phase is made of short work cycles with the same rules: decisions, quality control, closure on evidence, costs recorded.",
     phases=[("lens","Discovery","You approve the Vision"),("gear","POC","You step in only if it fails"),("layers","Design and planning","You approve principles and budget"),("team","Scale","One review a week"),("check","Acceptance and operation","You accept the result")],
@@ -339,7 +339,7 @@ COMP = {
  "sicurezza": dict(icon="lock", tone="ai", spec=(7,),
   it=dict(card="Sicurezza", line="Che cosa resta tuo e che cosa esce.", h1="Che cosa resta tuo, e che cosa esce?",
     why="Stato, registri, codice e segreti restano nel tuo ambiente. Escono solo i dati che il mandato autorizza, verso i motori AI ammessi.",
-    how="Ciò che è vietato deve bloccarlo l'ambiente, non l'agente. Ogni esecuzione è registrata e si può riprendere dopo un'interruzione senza fare due volte la stessa cosa.",
+    how="Ogni esecuzione è registrata e si può riprendere dopo un'interruzione senza fare due volte la stessa cosa.",
     inside="Resta nel tuo ambiente", inside_items=["Stato e registri","Codice e repository","Segreti e credenziali"],
     outside="Esce solo se autorizzato", outside_items=["Prompt verso motori ammessi","Dati della classe consentita","Connettori previsti dal mandato"],
     tiles=[("shield","ai","Istruzioni ostili bloccate","Un input malevolo deve produrre un blocco registrato."),
@@ -351,7 +351,7 @@ COMP = {
            ("◆","Il mandato contiene la tabella delle classi di dati per fornitore.")]),
   en=dict(card="Security", line="What stays yours and what goes out.", h1="What stays yours, and what goes out?",
     why="State, logs, code and secrets stay in your environment. Only the data the mandate authorises goes out, to approved AI engines.",
-    how="What is forbidden must be blocked by the environment, not by the agent. Every run is recorded and can resume after an interruption without doing the same thing twice.",
+    how="Every run is recorded and can resume after an interruption without doing the same thing twice.",
     inside="Stays in your environment", inside_items=["State and logs","Code and repository","Secrets and credentials"],
     outside="Goes out only if authorised", outside_items=["Prompts to approved engines","Data of the allowed class","Connectors in the mandate"],
     tiles=[("shield","ai","Hostile instructions blocked","Malicious input must produce a recorded block."),
@@ -522,13 +522,13 @@ COMP["squadre"] = dict(icon="pyramid", tone="ai", spec=("4bis",),
            ("4", "Il Coordinatore AI valida tecnica e conformità e chiude la Wave dopo l'incremento integrato."),
            ("5", "I risparmi entro tolleranza si applicano da soli; il cambio di una Decisione torna a te con la SWOT.")]),
   en=dict(card="AI Squads and Scrum", line="How agents are organised.", h1="How is an AI Squad organised?",
-    why="As in a company: different roles, one team per work package, a lead who coordinates and a retrospective that improves the team.",
+    why="As in a company: different roles, one team per Work Package, a lead who coordinates and a retrospective that improves the team.",
     how="The AI Coordinator forms a team for each package, with an AI Scrum Master who coordinates it and reports back. No Sprints: the limits are cost, context and quotas, not people's hours.",
     pyr=[("AI Manager, Discovery roles", "The AI Manager is the only role in contact with you; business analysts and User Personas interpret needs", "fw"),
          ("Functional analysts, designers, architects", "They plan and design; reviewers work one level above", "ai"),
          ("The base: executors, testers, AI Coordinator, AI Scrum Master", "They do most of the work, on small engines", "ai")],
     pyr_note="Every role has a Unit Cost, local engines included; the cost of review is counted apart.",
-    flow=[("doc", "Work package"), ("team", "Team with AI Scrum Master"), ("log", "Report"), ("manager", "AI Coordinator"), ("cycle", "Retrospective")],
+    flow=[("doc", "Work Package"), ("team", "Team with AI Scrum Master"), ("log", "Report"), ("manager", "AI Coordinator"), ("cycle", "Retrospective")],
     tiles=[("team", "ai", "Shared context", "Except the tester, who does not see the discussion."),
            ("layers", "ai", "Competing teams", "Only for complex generative work, with a judge."),
            ("gear", "fw", "Mode and Role", "Each role follows the model provider's guidelines."),
@@ -694,7 +694,7 @@ ABOUT = {
    path=[("building", "Today", "I design applied AI solutions and promote the use of AI in technical and commercial work."),
          ("steps", "Previously", "I led a national cloud practice, grew a team from 5 to 35 people, coordinated presales above €10 million, and worked as a solution architect on outsourcing, cloud and enterprise architecture.")],
    edu_h="Education and certifications",
-   edu=[("bulb", "Education", "Degree in Electrical Engineering, MBA at the University of Rome Tor Vergata, Master in Innovation and Digital Transformation in Public Administration. Executive education at Oxford Saïd Business School and MIT Sloan (\"Artificial Intelligence: Implications for Business Strategy\")."),
+   edu=[("bulb", "Education", "Degree in Electrical Engineering, MBA at the University of Rome Tor Vergata, Master in Innovation and Digital Transformation in Public Administration. Executive education at Oxford Saïd Business School and MIT Sloan (“Artificial Intelligence: Implications for Business Strategy”)."),
         ("stamp", "Certifications", "ITIL 4 Master, Scrum Master, Scrum Product Owner, cloud architect on AWS, Google Cloud and Azure.")],
    alt="Paolo Ungari", li="LinkedIn profile", back="Explore the method", teaser="Who is behind Eiraman, and how to take part"),
 }
@@ -866,8 +866,8 @@ _ren_en = {"Scrum and Scrum of Scrums": ("Scrum and Scrum of Scrums", "AI Scrum 
            "DevSecOps": ("DevSecOps", "AI DevSecOps · tests by independent agents, security from the design")}
 METHOD["it"]["mg"] = [(ic, *_ren_it.get(a, (a, b)), k) for ic, a, b, k in METHOD["it"]["mg"]]
 METHOD["en"]["mg"] = [(ic, *_ren_en.get(a, (a, b)), k) for ic, a, b, k in METHOD["en"]["mg"]]
-METHOD["it"]["note"] = "Le pagine seguono lo schema Perché, Come, Cosa (S. Sinek, Start with Why, 2009). " + TM_IT
-METHOD["en"]["note"] = "Pages follow the Why, How, What pattern (S. Sinek, Start with Why, 2009). " + TM_EN
+METHOD["it"]["note"] = "Le pagine seguono lo schema Perché, Come, Cosa (S. Sinek, Start with Why, 2009)."
+METHOD["en"]["note"] = "Pages follow the Why, How, What pattern (S. Sinek, Start with Why, 2009)."
 ORIGINS.update({
     "squadre": ("Scrum e staff planning → AI Scrum", "Scrum and staff planning → AI Scrum"),
     "scoperta": ("Design Thinking → AI Design Thinking", "Design Thinking → AI Design Thinking"),
@@ -1054,7 +1054,7 @@ FWPAGE["en"] = dict(title="Frameworks rethought · Eiraman", crumb="Frameworks r
    dict(id="design-thinking", ic="bulb", old="Design Thinking", new="Multi-AI Design Thinking",
         orig="Explore the problem with users, diverge on ideas, then converge and prototype.",
         src=FWPAGE["it"]["fws"][0]["src"],
-        before=["Workshops", "Sticky notes", "Facilitator's synthesis"], after=["Several models diverge", "Manager umano gates", "One analyst converges"],
+        before=["Workshops", "Sticky notes", "Facilitator's synthesis"], after=["Several models diverge", "Human Manager gates", "One analyst converges"],
         keep=["Diverge first, then converge.", "Start from the problem and the users."],
         change=["Several models, each with a role, explore independently.", "Machines have no common sense: rounds, sources and discard criteria are set up front."],
         you="Bring ideas at the gates and approve the Vision.",
@@ -1396,7 +1396,7 @@ FWPAGE["it"]["fws"][5].update(
     change=["Gli agenti lavorano in Wave brevi: tu ricevi una sola revisione per ciclo.",
             "Il costo nasce da token, motori e tentativi, comprese le proposte scartate: si conta tutto, anche quello che non arriva in consegna.",
             "Ogni Wave ha un tetto di spesa: avviso all'80%, stop al nuovo lavoro al 100%.",
-            "Ogni profilo ha un costo unitario per motore, anche per i motori locali.",
+            "Ogni profilo ha un Unit Cost per motore, anche per i motori locali.",
             "Il riassunto di un agente può essere compiacente: per questo la buona pratica diventa una regola. Ogni report apre con le cattive notizie, e un'omissione rispetto ai registri lo blocca."],
     you="Fissi il budget nel mandato e ogni settimana leggi una riga di costi: spesa, costo per risultato accettato, scostamento.",
     rules=[("Ciclo di governo a cadenza fissa; circa tre decisioni e trenta minuti come riferimento.", "ritmo", "s5"),
@@ -1415,7 +1415,7 @@ FWPAGE["en"]["fws"][5].update(
     change=["Agents work in short Waves: you receive a single review per cycle.",
             "Cost comes from tokens, engines and attempts, including discarded proposals: everything is counted, even what never gets delivered.",
             "Every Wave has a spending cap: warning at 80%, new work stops at 100%.",
-            "Every profile has a unit cost per engine, local engines included.",
+            "Every profile has a Unit Cost per engine, local engines included.",
             "An agent's summary can be flattering: that is why good practice becomes a rule. Every report opens with the bad news, and an omission against the records blocks it."],
     you="You set the budget in the mandate and each week read one line of costs: spend, cost per accepted result, drift.",
     rules=[("Governance cycle at a fixed cadence; about three decisions and thirty minutes as a reference.", "ritmo", "s5"),
@@ -1501,9 +1501,9 @@ _COMP_HEAD = {
    "Work rhythm and governance cycle", "Agent Waves and periodic review.",
    "Agents work in short cycles. The business owner decides at their own cadence, indicatively weekly, on a one-page review."),
  "livelli": ("Livelli di applicabilità", "Che cosa si può costruire, e per chi.",
-   "Non tutto si può costruire con lo stesso livello di rischio. Più sono le persone che useranno il risultato, più garanzie sono richieste.",
+   "Non tutto si può costruire con lo stesso livello di rischio.",
    "Applicability levels", "What can be built, and for whom.",
-   "Not everything can be built at the same level of risk. The more people will use the result, the more safeguards are required."),
+   "Not everything can be built at the same level of risk."),
  "documenti": ("Documentazione", "Che cosa legge il responsabile di business, e che cosa leggono gli agenti.",
    "Il responsabile di business legge poche pagine scritte per un manager. La documentazione operativa è prodotta e verificata dagli agenti.",
    "Documentation", "What the business owner reads, and what the agents read.",
@@ -1519,7 +1519,7 @@ _COMP_HEAD = {
  "squadre": ("AI Squad e Scrum", "Come si organizzano le AI Squad.",
    "Le AI Squad si organizzano come in un'azienda: ruoli diversi, una squadra per pacchetto di lavoro, un coordinatore e una retrospettiva che ne migliora la composizione.",
    "AI Squads and Scrum", "How agent teams are organised.",
-   "Agent teams are organised as in a company: different roles, one team per work package, a coordinator and a retrospective that improves their composition."),
+   "Agent teams are organised as in a company: different roles, one team per Work Package, a coordinator and a retrospective that improves their composition."),
  "architettura": ("Architettura componibile", "Prima l'essenziale, poi il resto.",
    "Il metodo mantiene l'architettura d'impresa e ne rafforza la prioritizzazione e lo scope management, più critici con gli agenti perché l'AI rende facile aggiungere componenti. Riduce la complessità dei cicli di review architetturali e il rischio di shadow IT: le regole sono nel metodo e gli agenti le applicano a ogni pacchetto, con verifiche indipendenti e chiusura su prova.",
    "Composable architecture", "The essentials first, then the rest.",
@@ -1542,8 +1542,8 @@ _HOW = {
                "Documentation has three levels. What is meant for the business owner is short, in business language, and opens with the bad news: agents run on language models, which tend to please whoever is asking and to play down what went wrong. For auditors and customers a separate evidence pack is provided."),
  "scoperta": ("Più modelli, ciascuno con un ruolo, esplorano il problema in modo indipendente. Il responsabile di business può intervenire in momenti prestabiliti. Un analista raccoglie i contributi, sceglie e redige la prima Visione.",
               "Several models, each with a role, explore the problem independently. The business owner can intervene at set moments. An analyst gathers the contributions, chooses and drafts the first Vision."),
- "principi": ("Ogni regola del metodo discende da uno di questi principi. Una pratica che li contraddice va corretta.",
-              "Every rule of the method derives from one of these principles. A practice that contradicts them must be corrected."),
+ "principi": ("Una pratica che contraddice un principio va corretta.",
+              "A practice that contradicts a principle must be corrected."),
 }
 for _k, (_i, _e) in _HOW.items():
     COMP[_k]["it"]["how"] = _i; COMP[_k]["en"]["how"] = _e
@@ -1670,7 +1670,7 @@ _T(LEVELS, ["story", 1, 1], "Uso nel team", "Team use")
 
 # --- Originalità ---
 ORIG["it"].update(h1="Elementi originali e riferimenti", proof_btn="I progetti sviluppati con il metodo")
-ORIG["en"].update(h1="Original elements and references", proof_btn="Pilot data")
+ORIG["en"].update(h1="Original elements and references", proof_btn="Projects developed with the method")
 _T(ORIG, ["own", 2, 2], "Si accetta il software e, separatamente, ciò che il software produce.", "The software is accepted and, separately, what the software produces.")
 
 # --- Etichette comuni ---
@@ -1741,7 +1741,7 @@ _CLAIM = {
  "documenti": ("Ogni documento per il responsabile di business apre con ciò che non va.", "Every document for the business owner opens with what is wrong."),
  "profili": ("La competenza si scrive una volta e serve molti progetti.", "Expertise is written once and serves many projects."),
  "sicurezza": ("Ciò che è vietato deve bloccarlo l'ambiente, non l'agente.", "What is forbidden must be blocked by the environment, not by the agent."),
- "squadre": ("Un'AI Squad per ogni pacchetto di lavoro.", "One agent team for every work package."),
+ "squadre": ("Un'AI Squad per ogni pacchetto di lavoro.", "One agent team for every Work Package."),
  "architettura": ("Con l'AI aggiungere componenti è facile: per questo la priorità conta di più.", "With AI, adding components is easy: that is why priority matters more."),
  "scoperta": ("Molte ipotesi, una sola Visione approvata.", "Many hypotheses, one approved Vision."),
 }
@@ -1793,7 +1793,7 @@ USO = {
   state="Il kit di avvio è in qualificazione nel progetto pilota: il Role Profile del Coordinatore AI resta una bozza finché un revisore esperto non lo qualifica.",
   back="Leggi il metodo"),
  "en": dict(
-  title="How to use it · Eiraman", desc="How to start an Eiraman project and how the Human Manager governs it from the Manager view.",
+  title="How to use it · Eiraman", desc="How to start an Eiraman project and how the Human Manager governs it from the Manager View.",
   crumb="How to use it", h1="How to use it",
   why="You govern the project from one page, without reading code: you see what is ready, what it costs and what is waiting for your decision.",
   how_h="How to start",
@@ -1801,8 +1801,8 @@ USO = {
          ("gear", "Paste the start-up prompt", "A single prompt to copy: the AI Coordinator downloads the package into the folder, checks its fingerprint and takes on its role."),
          ("bulb", "Describe your request", "In business language: problem, users, benefit, constraints and success criterion. The AI Coordinator clarifies and proposes the Vision."),
          ("stamp", "Approve the mandate", "The AI Coordinator proposes, on one page, class, budget, delegations and reserved matters. Until you approve it, no execution work starts."),
-         ("manager", "Govern from the view", "The AI Coordinator opens the Manager view and keeps it updated while it works. You answer decisions in the session chat.")],
-  what_h="What you see in the Manager view",
+         ("manager", "Govern from the view", "The AI Coordinator opens the Manager View and keeps it updated while it works. You answer decisions in the session chat.")],
+  what_h="What you see in the Manager View",
   what=[("alert", "Bad news first", "Failed tests, risks, overdue decisions and budget thresholds crossed, at the top."),
         ("calendar", "Decisions for you", "Each decision with options, recommendation, deadline and what happens if you do not answer."),
         ("coin", "Budget", "Spend against the cap, with a warning at 80% and a stop at 100%. What is not measured stays “unknown”."),
@@ -1812,7 +1812,7 @@ USO = {
   tree_h="The project tree (illustrative example)",
   tree_label="Example tree: the project is split into two Waves; each Work Package shows its state and, on the branch, its cost estimate.",
   own_h="You decide the shape of the view",
-  own=["The Manager view is a starting point, not a mandatory template. In Scrum terms, every project and every manager decide the shape of the artefacts they use for control.",
+  own=["The Manager View is a starting point, not a mandatory template. In Scrum terms, every project and every manager decide the shape of the artefacts they use for control.",
        "You can ask the AI Coordinator to add, remove or rearrange sections, indicators and documents within the application's development and control cycle. The choice is recorded as one of the project decisions.",
        "The method's minimum content stays fixed: bad news first, decisions with a deadline, the budget and the state of every package."],
   state="The start-up kit is being qualified in the pilot project: the AI Coordinator's Role Profile remains a draft until an expert reviewer qualifies it.",
@@ -1838,7 +1838,7 @@ AVVIO_EN = ("This empty folder will hold my project. "
             "Before extracting it, compute the file's SHA-256: it must be {sha}. If it differs, stop and tell me. "
             "If it matches, extract its content here. "
             "2) Read CONTROLLORE.md and guide/EIRAMAN-GUIDE.md: the Guide is the reference of the method. "
-            "3) From now on you are the Eiraman AI Coordinator of this project and I am the Human Manager: follow the profile's start-up procedure, open the Manager view and ask me for my request.")
+            "3) From now on you are the Eiraman AI Coordinator of this project and I am the Human Manager: follow the profile's start-up procedure, open the Manager View and ask me for my request.")
 GUIDE = {
  "it": dict(
   hint="Passa con il mouse su un passo, oppure toccalo, per aprire la guida operativa.",
@@ -1863,7 +1863,7 @@ GUIDE = {
         items=[("Quando il Coordinatore AI te lo chiede, descrivi che cosa vuoi ottenere in linguaggio di business. Non serve sapere come sarà fatto il software. Puoi copiare questo schema:", "REQ"),
                ("Il Coordinatore AI ti fa poche domande di chiarimento, classifica il progetto e ti dice subito se è fuori perimetro, per esempio con dati sanitari.", None),
                ("L'esempio presuppone un'organizzazione già qualificata al livello 1: la prima adozione parte dal livello 0, con un progetto per uso proprio.", None),
-               ("Poi avvia la Scoperta: più modelli esplorano il problema con il Design Thinking AI e ti propone la Visione, che puoi correggere prima del mandato.", None)]),
+               ("Poi avvia la Scoperta: più modelli esplorano il problema con l'AI Design Thinking e ti propone la Visione, che puoi correggere prima del mandato.", None)]),
    dict(t="Approva il mandato", screen="chat", wtitle="Sessione",
         bubbles=[("ai", "Ti propongo il mandato: classe 1, budget 50 € al mese, ciclo settimanale. Le riserve restano a te."),
                  ("me", "Il budget va bene. Aggiungi tra le riserve l'invio di email esterne."),
@@ -1878,7 +1878,7 @@ GUIDE = {
  "en": dict(
   hint="Hover over a step, or tap it, to open the operational guide.",
   close="Close the guide", copy="Copy", copied="Copied", dl="Download the package manually (Role Profiles CC BY 4.0, code Apache 2.0)",
-  need_h="What you need", need=["Claude Code or Codex, with its subscription", "Python 3, for the Manager view"],
+  need_h="What you need", need=["Claude Code or Codex, with its subscription", "Python 3, for the Manager View"],
   nokit="The public kit repository is being prepared: the prompt will work once it is published.",
   steps=[
    dict(t="Open an empty folder", screen="terminal", wtitle="Terminal",
@@ -1906,8 +1906,8 @@ GUIDE = {
         items=[("The AI Coordinator proposes the mandate on one page: class, budget, delegations, reserved matters, success and stop criteria.", None),
                ("Answer in your own words: ask for changes or write “I approve the mandate”.", None),
                ("Until you approve, no execution work starts. Silence never counts as approval.", None)]),
-   dict(t="Govern from the view", screen="vista", wtitle="Manager view",
-        items=[("The AI Coordinator opens the Manager view and keeps it updated while it works.", None),
+   dict(t="Govern from the view", screen="vista", wtitle="Manager View",
+        items=[("The AI Coordinator opens the Manager View and keeps it updated while it works.", None),
                ("At the top you find bad news and the decisions waiting for you, each with a deadline.", None),
                ("Answer decisions in the chat, for example “Do-03: I choose A”. Follow progress and costs in the tree; the documents hold mandate, architecture and plan.", None)])]),
 }
@@ -2079,7 +2079,7 @@ PROGETTI = {
          ("Cost", ["Actual spend: only subscriptions already in place. List-price equivalent of document generation: about USD 98; the cost of judging is not measured."])],
         source="Sources: project record (decisions, runs, outcomes), version history, work sessions. Data as of 25/11/2026."),
    dict(name="The Eiraman method", icon="layers", state="developed with Eiraman · in progress",
-        short="The method itself, managed as a product: Guide, Role Profiles, Manager view, site and kit.",
+        short="The method itself, managed as a product: Guide, Role Profiles, Manager View, site and kit.",
         vision="A method for having AI agent teams work under the governance of a human manager must stay consistent, verifiable and publishable while it changes every day. That is why Eiraman is managed with Eiraman: every change to the Guide and every publication is a Human Manager decision, every closed package goes through an independent review, whose outcome is recorded.",
         numbers=[("Work Packages", "39", "reconstructed"), ("Manager decisions (Do), 3 still open", "44", "reconstructed"), ("verified publications", "12", "reconstructed"),
                  ("agents started", "45", "measured"), ("independent reviews", "21", "measured"), ("Manager interventions", "117", "measured"),
@@ -2092,10 +2092,10 @@ PROGETTI = {
         sections=[
          ("How the deliverable works", ["The Guide describes how a Human Manager entrusts work to an AI Coordinator and its AI Squads, with decisions, levels and evidence.",
                                        "The Role Profile registry holds 48 profiles in 8 families plus the AI Coordinator, with 433 catalogued tasks and the Digital Seniority that picks engine and reasoning.",
-                                       "The Manager view shows decisions, budget, the work tree and documents. A downloadable package is designed to start the method in a new project with a single prompt (the full path with an LLM has not been tested yet); the bilingual site is published only after the Manager's go-ahead, verifying every file online."]),
+                                       "The Manager View shows decisions, budget, the work tree and documents. A downloadable package is designed to start the method in a new project with a single prompt (the full path with an LLM has not been tested yet); the bilingual site is published only after the Manager's go-ahead, verifying every file online."]),
          ("How the method worked", ["Pilot and start-up Waves: assessment of the proposal and first specification.",
                                    "W2: refinement with decisions on accountability, levels, escalation and competitive mechanisms; specification 0.2.",
-                                   "W3 onwards: site publication, AI Coordinator Role Profile, NUR pilot, specification 0.3, Manager view, Role Profile registry with seven Work Packages in parallel, Digital Seniority."]),
+                                   "W3 onwards: site publication, AI Coordinator Role Profile, NUR pilot, specification 0.3, Manager View, Role Profile registry with seven Work Packages in parallel, Digital Seniority."]),
          ("Roles involved", ["AI Coordinator; context-free independent reviewers; web designer; Role Profile authors, one per family; researcher. The human expert reviewer of the profiles is still to be appointed."]),
          ("Automated work", ["45 agents started: 20 executors, 21 independent reviewers and 4 agents in the pilot Wave. 117 Manager interventions: about one agent every three interventions.",
                              "Every site publication was verified by comparing each online file's fingerprint with the generated one."]),

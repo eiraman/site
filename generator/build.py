@@ -29,7 +29,7 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.12.1"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+SITE_VERSION = "0.12.2"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
 KIT_VERSION = "0.11.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
@@ -277,7 +277,7 @@ H7_DRAW = [
 ]
 
 
-H7_STEPS = {"it": ["Visione", "Design Thinking AI", "Mandato", "AI Squad", "Prove", "Servizio in produzione"],
+H7_STEPS = {"it": ["Visione", "AI Design Thinking", "Mandato", "AI Squad", "Prove", "Servizio in produzione"],
             "en": ["Vision", "AI Design Thinking", "Mandate", "AI Squad", "Evidence", "Service in production"]}
 H7_FLOW_LABEL = {"it": "Dalla visione al servizio in produzione: più modelli AI esplorano l'idea e un analista la fa convergere, l'idea diventa un mandato, un'AI Squad costruisce, le prove verificano, il servizio entra in produzione.",
                  "en": "From vision to service in production: several AI models explore the idea and an analyst makes it converge, the idea becomes a mandate, an AI Squad builds, evidence verifies, the service goes into production."}
@@ -287,7 +287,7 @@ def _flow_icons(cx, cy, k):
     if k == 0:   # idea: lampadina
         return (f'<circle class="f-h" cx="{cx}" cy="{cy-6}" r="22"/><rect class="f-h" x="{cx-10}" y="{cy+14}" width="20" height="12" rx="3"/>'
                 f'<path class="f-ray" d="M{cx-36} {cy-6} h-10 M{cx+36} {cy-6} h10 M{cx} {cy-40} v-10 M{cx-26} {cy-32} l-7 -7 M{cx+26} {cy-32} l7 -7"/>')
-    if k == 1:   # Design Thinking AI: divergenza e convergenza
+    if k == 1:   # AI Design Thinking: divergenza e convergenza
         return (f'<circle class="f-h" cx="{cx-30}" cy="{cy}" r="6"/>'
                 f'<path class="f-dt" d="M{cx-24} {cy} L{cx-2} {cy-22} M{cx-24} {cy} L{cx-2} {cy} M{cx-24} {cy} L{cx-2} {cy+22}"/>'
                 f'<circle class="f-a" cx="{cx}" cy="{cy-22}" r="7"/><circle class="f-a" cx="{cx}" cy="{cy}" r="7"/><circle class="f-a" cx="{cx}" cy="{cy+22}" r="7"/>'
@@ -1200,7 +1200,7 @@ def build_rp(lang):
                  f'<div class="ic">{icon("manager","lg")}</div><h3>{esc(a["ctrl"])}</h3><span class="n">1 {esc(a["n1"])}</span><p>{esc(a["ctrl_d"])}</p></div>')
     panes.append(f'<section class="gpane rp-pane" id="guida-1" data-g="1" aria-labelledby="gt-1"><h3 id="gt-1">{esc(a["ctrl"])}</h3>'
                  f'<div class="rp-cards"><article class="rp-card"><h4>{esc(a["ctrl"])}</h4><p>{esc(a["ctrl_d"])}</p>'
-                 f'<p class="rp-meta">{esc(a["pyr"]["alto"])} · Seniority SD1</p><p>{esc(a["ctrl_x"])}</p></article></div></section>')
+                 f'<p class="rp-meta">{esc(a["pyr"]["basso"])} · Seniority SD1</p><p>{esc(a["ctrl_x"])}</p></article></div></section>')
     for fid, n_it, n_en, d_it, d_en, ic in RP_FAM:
         items = fams.get(fid) or []
         if not items: continue
