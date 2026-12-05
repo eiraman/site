@@ -12,13 +12,13 @@ SLUG = {  # chiave: (it, en)
 ORDER = ["principi", "ruoli", "fasi", "decisioni", "qualita", "ritmo", "livelli", "documenti", "profili", "sicurezza"]
 
 UI = {
-    "it": dict(skip="Vai al contenuto", nav=[("metodo", "Il metodo"), ("livelli", "Livelli"), ("progetti", "I progetti"), ("guida", "La Guida")],
+    "it": dict(skip="Vai al contenuto", nav=[("metodo", "Il metodo"), ("livelli", "Livelli di adozione"), ("progetti", "I progetti"), ("guida", "La Guida")],
                menu="Menu", home="Home", method="Il metodo", part="Parte {n} di {t}", prev="Precedente", next="Successiva",
                how="Come funziona", what="Che cosa prevede", gref="Nella Guida", gref_hist="Testo storico: specifica 0.3", gref_en="Il testo inglese è canonico: la traduzione italiana non è ancora disponibile, i rimandi portano alla Guida in inglese.", gref_values="La Guida descrive i meccanismi senza valori: i valori indicativi (per esempio scadenze e soglie) sono nelle Indicazioni del Framework esteso, in inglese",
                foot="© 2026 Paolo Ungari e contributori · Testi della Guida e del sito CC BY-SA 4.0 · Role Profile CC BY 4.0 · Codice Apache 2.0 · Nome e logo Eiraman: marchio, vedi <a href=\"https://github.com/eiraman/community/blob/main/TRADEMARK.md\" rel=\"noopener\">TRADEMARK.md</a>", tog="TOGAF® è un marchio registrato di The Open Group.",
                footnav=[("metodo", "Il metodo"), ("mappa", "Mappa funzionale"), ("progetti", "I progetti"), ("guida", "La Guida"), ("versioni", "Versioni"), ("specifica", "Specifica 0.3 (storica)")],
                lang_label="Lingua", explore="Esplora"),
-    "en": dict(skip="Skip to content", nav=[("metodo", "The method"), ("livelli", "Levels"), ("progetti", "Projects"), ("guida", "The Guide")],
+    "en": dict(skip="Skip to content", nav=[("metodo", "The method"), ("livelli", "Adoption levels"), ("progetti", "Projects"), ("guida", "The Guide")],
                menu="Menu", home="Home", method="The method", part="Part {n} of {t}", prev="Previous", next="Next",
                how="How it works", what="What it requires", gref="In the Guide", gref_hist="Historical text: specification 0.3", gref_en="", gref_values="The Guide describes the mechanisms without values: indicative values (for example deadlines and thresholds) are in the guidance of the Extended Framework",
                foot="© 2026 Paolo Ungari and contributors · Guide and site text CC BY-SA 4.0 · Role Profiles CC BY 4.0 · Code Apache 2.0 · Eiraman name and logo: trademark, see <a href=\"https://github.com/eiraman/community/blob/main/TRADEMARK.md\" rel=\"noopener\">TRADEMARK.md</a>", tog="TOGAF® is a registered trademark of The Open Group.",
@@ -93,7 +93,7 @@ METHOD = {
         why="Un modo per governare da manager il lavoro di squadre di AI: regole semplici da capire, prove da verificare.",
         cols=[("why", "Perché esiste", "Il business può già far scrivere software all'AI. Manca il modo di restarne padroni: sapere chi decide, quando un lavoro è davvero finito, quanto costa."),
               ("how", "Come funziona", "Tu decidi prima, con un mandato. L'AI Squad svolge tutte le fasi e risolve da sola ciò che si può annullare. A te arrivano poche decisioni, sempre in linguaggio di business."),
-              ("what", "Che cosa contiene", "Principi, ruoli, fasi, regole per le decisioni e per la qualità, un ritmo di lavoro, livelli di applicabilità, documenti, competenze e sicurezza. Ogni parte ha la sua pagina.")],
+              ("what", "Che cosa contiene", "Principi, ruoli, fasi, regole per le decisioni e per la qualità, un ritmo di lavoro, livelli di adozione, documenti, competenze e sicurezza. Ogni parte ha la sua pagina.")],
         explore_h="Esplora il metodo", explore_p="Dieci parti, dalla più semplice alla più tecnica. Ognuna parte dal perché.",
         ref_h="Per approfondire", ref=[("guida", "doc", "La Guida", "Il riferimento del metodo, sezione per sezione."),
                                         ("mappa", "layers", "La mappa funzionale", "Cinque schemi tecnici del funzionamento."),
@@ -105,7 +105,7 @@ METHOD = {
         why="A way to govern the work of AI Squads as a manager: rules that are simple to understand, evidence that can be checked.",
         cols=[("why", "Why it exists", "The business can already have AI write software. What is missing is a way to stay in charge: knowing who decides, when work is really finished, what it costs."),
               ("how", "How it works", "You decide first, with a mandate. The AI Squad carries out every phase and settles on its own whatever can be undone. Only a few decisions reach you, always in business language."),
-              ("what", "What it contains", "Principles, roles, phases, rules for decisions and quality, a working rhythm, applicability levels, documents, expertise and security. Each part has its own page.")],
+              ("what", "What it contains", "Principles, roles, phases, rules for decisions and quality, a working rhythm, adoption levels, documents, expertise and security. Each part has its own page.")],
         explore_h="Explore the method", explore_p="Ten parts, from the simplest to the most technical. Each one starts from the why.",
         ref_h="Go deeper", ref=[("guida", "doc", "The Guide", "The reference of the method, section by section."),
                                  ("mappa", "layers", "Functional map", "Five technical diagrams of how it works."),
@@ -243,7 +243,7 @@ COMP = {
            ("K7–K9","Proposte molto divergenti: si sceglie ciò che costa meno annullare; i casi ripetuti diventano un tema per te."),
            ("R","Prima l'oracolo (test, controlli); poi la revisione a campione su un modello diverso, sempre completa per la classe di rischio."),
            ("C","I criteri di revisione si fissano prima della costruzione, con uno o due casi d'esempio. Ogni difetto respinto diventa un controllo permanente. Il mandato fissa il numero massimo di giri di correzione."),
-           ("T","Prima di ogni build di prova si registra che i dati e le impostazioni di test sono separati dai tuoi veri. Senza questa prova l'ambiente non avvia la build.")]),
+           ("T","Prima di ogni build di prova si registra che i dati e le impostazioni di test sono separati dai tuoi dati e dalle tue impostazioni reali. Senza questa prova l'ambiente non avvia la build.")]),
   en=dict(card="Quality", line="How AI checks itself.", h1="How does AI check itself?",
     why="An agent saying “done” is not enough. You need evidence, a reviewer one level above and, when worth it, several proposals compared.",
     how="For the most delicate work two or three proposals are prepared; a judge on another model assesses them against criteria fixed in advance. The losers' critiques then improve the winner.",
@@ -288,14 +288,14 @@ COMP = {
            ("3+3","Ordinary decision: 3 working days, then 3 more; urgent: 4 hours."),
            ("M","Outside the Manager View, the AI Manager writes to you only for a decision reserved to you, at a phase closure or on an incident.")])),
  "livelli": dict(icon="steps", tone="fw", spec=(10,),
-  it=dict(card="Livelli", line="Fin dove si arriva senza uno specialista in ogni progetto.", h1="Fin dove si arriva senza uno specialista in ogni progetto?",
+  it=dict(card="Livelli di adozione", line="Fin dove si arriva senza uno specialista in ogni progetto.", h1="Fin dove si arriva senza uno specialista in ogni progetto?",
     why="Il metodo limita il rischio in partenza: si comincia per sé, si sale un gradino alla volta con prove, alcuni casi restano esclusi.",
     how="Ogni progetto ha una classe, ogni adozione un livello. Un progetto parte solo se la sua classe non supera il livello di chi lo usa. Un controllo automatico lo verifica all'inizio, a ogni Wave e a ogni cambio di mandato; nel dubbio, il progetto è fuori.",
     rules=[("0","Per me: nessun dato personale di altri; controlli automatici su codice, dipendenze e segreti."),
            ("1","Per il mio team: accesso aziendale, prova di ripristino, procedura per le violazioni di dati entro 72 ore."),
            ("2","Per i clienti: requisiti OWASP ASVS, scansioni a ogni rilascio, penetration test esterno acquistato."),
            ("✕","Fuori: dati particolari (come salute) o giudiziari, minori, pagamenti nel codice, AI ad alto rischio, NIS2, software distribuito.")]),
-  en=dict(card="Levels", line="How far you can go without a specialist in every project.", h1="How far can you go without a specialist in every project?",
+  en=dict(card="Adoption levels", line="How far you can go without a specialist in every project.", h1="How far can you go without a specialist in every project?",
     why="The method limits risk up front: you start for yourself, climb one step at a time with evidence, and some cases stay excluded.",
     how="Each project has a class, each adoption a level. A project starts only if its class does not exceed the level of whoever uses it. An automatic gate checks this at the start, at every Wave and at every change of mandate; when in doubt, the project is out.",
     rules=[("0","For me: no personal data about others; automatic checks on code, dependencies and secrets."),
@@ -476,7 +476,7 @@ METHOD["it"].update(
         ("team", "Scrum e Scrum of Scrums", "Squadre per pacchetto, Scrum Master AI", "squadre"),
         ("bulb", "Design Thinking", "Più modelli divergono, un analista converge", "scoperta"),
         ("spine", "Architettura d'impresa e componibile", "Backbone, Brain, interfacce, Hairs", "architettura"),
-        ("steps", "Gestione di scope e rischi", "Livelli di applicabilità, Risk Log", "livelli"),
+        ("steps", "Gestione di scope e rischi", "Livelli di adozione, Risk Log", "livelli"),
         ("scale", "Controllo indipendente", "Chiusura su prova, giudici di altri modelli", "qualita"),
         ("doc", "Reporting al management", "Prima le cattive notizie, completezza verificata", "documenti"),
         ("shield", "DevSecOps", "Git leggibile, test automatici, sicurezza dal progetto", "qualita")],
@@ -494,7 +494,7 @@ METHOD["en"].update(
         ("team", "Scrum and Scrum of Scrums", "Teams per package, AI Scrum Master", "squadre"),
         ("bulb", "Design Thinking", "Several models diverge, one analyst converges", "scoperta"),
         ("spine", "Enterprise and composable architecture", "Backbone, Brain, interfaces, Hairs", "architettura"),
-        ("steps", "Scope and risk management", "Applicability levels, Risk Log", "livelli"),
+        ("steps", "Scope and risk management", "Adoption levels, Risk Log", "livelli"),
         ("scale", "Independent control", "Closure on evidence, judges on other models", "qualita"),
         ("doc", "Management reporting", "Bad news first, completeness checked", "documenti"),
         ("shield", "DevSecOps", "Readable Git, automated tests, security from the design", "qualita")],
@@ -943,7 +943,7 @@ PRACT = {
          ("team", "Scrum e Scrum of Scrums", "Scrum, fatto dagli agenti", "Squadre, backlog, retrospettiva.", "AI Squad per pacchetto, senza timebox umani.", "Nessuna riunione: ricevi il ciclo.", "squadre"),
          ("bulb", "Design Thinking", "Design Thinking tra più AI", "Divergere, poi convergere.", "Più modelli esplorano, un analista converge.", "Approvi la Visione ai gate.", "scoperta"),
          ("spine", "Architettura d'impresa (ispirata a TOGAF®)", "Architettura componibile per agenti", "Viste e priorità.", "Si costruisce in ordine: spina, cervello, interfacce.", "Approvi Principi e Decisioni.", "architettura"),
-         ("steps", "Gestione di scope e rischi", "Livelli di applicabilità", "Limitare il rischio.", "Il perimetro si fissa prima, perché la competenza sta nei profili, non in ogni progetto.", "Scegli la classe del progetto.", "livelli"),
+         ("steps", "Gestione di scope e rischi", "Livelli di adozione", "Limitare il rischio.", "Il perimetro si fissa prima, perché la competenza sta nei profili, non in ogni progetto.", "Scegli la classe del progetto.", "livelli"),
          ("scale", "Controllo indipendente", "Verifica tra agenti indipendenti", "Chi controlla non è chi fa.", "Altri modelli verificano; si chiude solo con una prova.", "Accetti il risultato.", "qualita"),
          ("shield", "DevSecOps", "DevSecOps fatto dagli agenti", "Test e sicurezza dal progetto.", "Test automatici, eseguiti da agenti indipendenti.", "Niente di tecnico: vedi gli esiti.", "qualita"),
          ("doc", "Reporting al management", "Reporting in una pagina", "Si decide sui fatti.", "Prima le cattive notizie; le omissioni bloccano il report.", "Leggi e approvi il ciclo.", "documenti")]),
@@ -957,7 +957,7 @@ PRACT = {
          ("team", "Scrum and Scrum of Scrums", "Agent Scrum", "Teams, backlog, retrospective.", "Agent teams per package, with no human timebox.", "No meetings: you receive the cycle.", "squadre"),
          ("bulb", "Design Thinking", "Multi-AI Design Thinking", "Diverge, then converge.", "Several models explore, one analyst converges.", "Approve the Vision at the gates.", "scoperta"),
          ("spine", "Enterprise architecture (inspired by TOGAF®)", "Composable architecture for agents", "Views and priorities.", "Built in order: spine, brain, interfaces.", "Approve Principles and Decisions.", "architettura"),
-         ("steps", "Scope and risk management", "Applicability levels", "Limiting risk.", "The scope is fixed up front, because competence lives in the profiles, not in every project.", "Choose the project class.", "livelli"),
+         ("steps", "Scope and risk management", "Adoption levels", "Limiting risk.", "The scope is fixed up front, because competence lives in the profiles, not in every project.", "Choose the project class.", "livelli"),
          ("scale", "Independent control", "Cross-checking agents", "Whoever checks is not whoever builds.", "Other models check; work closes only on evidence.", "Accept the result.", "qualita"),
          ("shield", "DevSecOps", "Agent DevSecOps", "Tests and security from the design.", "Automated tests, run by independent agents.", "Nothing technical: you see the results.", "qualita"),
          ("doc", "Management reporting", "One-page reporting", "Decisions rest on facts.", "Bad news first; omissions block the report.", "Read and approve the cycle.", "documenti")]),
@@ -988,7 +988,7 @@ FWPAGE = {
      ("alert", "Niente buon senso", "Servono confini espliciti: ruoli, guardrail, criteri di arresto."),
      ("team", "Nessuna armonia da preservare", "Si possono mettere in concorrenza, se il selettore è affidabile."),
      ("scale", "Verificatori indipendenti", "Lo stesso modello sbaglia negli stessi punti: chi verifica usa un contesto o un modello diverso, e lavora un livello sopra."),
-     ("coin", "Il tempo degli agenti", "Un agente che ripete un compito finisce comunque prima di una persona: nei livelli contano solo qualità e costo; il tempo conta per gli impegni presi con le persone."),
+     ("coin", "Il tempo degli agenti", "Un agente che ripete un compito finisce comunque prima di una persona: nelle scelte di Seniority Digitale contano solo qualità e costo; il tempo conta per gli impegni presi con le persone."),
      ("doc", "Comunicare fra agenti", "I modelli scrivono messaggi lunghi e ogni agente li rilegge per intero: fra loro usano il dialetto degli agenti; ciò che legge una persona resta in linguaggio di business."),
      ("layers", "Memoria del progetto", "Ogni pacchetto parte con un agente nuovo, che non ricorda nulla: ciò che serve a chi continua passa per le sintesi di consegna e per il registro delle lezioni, non per la memoria di un agente.")],
   more="Approfondisci", tm="Scrum, Design Thinking e TOGAF® appartengono ai rispettivi autori; Eiraman ne propone un adattamento agli agenti.",
@@ -1037,7 +1037,7 @@ FWPAGE = {
         before=["Code review umana", "QA manuale"], after=["Unit test indipendenti", "Script e utente simulato", "UAT con te"],
         keep=["Git leggibile, sicurezza fin dal progetto, test automatici.", "Analisi statica, dipendenze, segreti a ogni rilascio."],
         change=["Testa un agente che non ha costruito, un livello sopra l'esecutore; per sicurezza e dati personali, un modello diverso.", "Un pacchetto si chiude solo con una prova positiva sulla versione esatta."],
-        you="Il responsabile di business svolge il collaudo finale sul compito di business; nessuna attività tecnica.",
+        you="Svolge il collaudo finale sul compito di business; nessuna attività tecnica.",
         rules=[("Quattro tipi di test: unit, funzionale con script, funzionale con utente simulato, UAT.", "qualita", "s6"),
                ("Ancore deterministiche: gli agenti interpretano gli esiti, non li sostituiscono.", "qualita", "s6")]),
    dict(id="reporting", ic="doc", old="Reporting e governo", new="Reporting in una pagina",
@@ -1062,7 +1062,7 @@ FWPAGE["en"] = dict(title="Frameworks rethought · Eiraman", crumb="Frameworks r
      ("alert", "No common sense", "Explicit boundaries are needed: roles, guardrails, stop criteria."),
      ("team", "No harmony to preserve", "They can be made to compete, if the selector is reliable."),
      ("scale", "Independent checkers", "The same model errs in the same places: whoever checks uses a different context or model, and works one level above."),
-     ("coin", "Agents' time", "An agent that repeats a task still finishes before a person would: in the levels only quality and cost count; time counts for the commitments made to people."),
+     ("coin", "Agents' time", "An agent that repeats a task still finishes before a person would: in Digital Seniority choices only quality and cost count; time counts for the commitments made to people."),
      ("doc", "Talking between agents", "Models write long messages and every agent re-reads them in full: among themselves they use the agent dialect; what a person reads stays in business language."),
      ("layers", "Project memory", "Every package starts with a new agent that remembers nothing: what the next agents need passes through handover abstracts and the lessons register, not through an agent's memory.")],
   more="Read more", tm="Scrum, Design Thinking and TOGAF® belong to their respective authors; Eiraman proposes an adaptation of them to agents.",
@@ -1111,7 +1111,7 @@ FWPAGE["en"] = dict(title="Frameworks rethought · Eiraman", crumb="Frameworks r
         before=["Human code review", "Manual QA"], after=["Independent unit tests", "Script and simulated user", "UAT with you"],
         keep=["Readable Git, security from the design, automated tests.", "Static analysis, dependencies and secrets at every release."],
         change=["Testing is done by an agent that did not build, one level above the executor; for security and personal data, by a different model.", "A package closes only with positive evidence on the exact version."],
-        you="The business owner performs the final acceptance on the business task; no technical activity.",
+        you="Performs the final acceptance on the business task; no technical activity.",
         rules=[("Four kinds of test: unit, scripted functional, simulated-user functional, UAT.", "qualita", "s6"),
                ("Deterministic anchors: agents interpret results, they do not replace them.", "qualita", "s6")]),
    dict(id="reporting", ic="doc", old="Reporting and governance", new="One-page reporting",
@@ -1333,13 +1333,13 @@ COMP["architettura"]["en"]["why"] = "We take nothing away from enterprise archit
 
 # ---------- SITO-V7 · pagina Livelli riprogettata per chi non conosce il contesto ----------
 COMP["livelli"]["it"].update(
-    card="Livelli",
+    card="Livelli di adozione",
     line="Che cosa puoi costruire, e per chi.",
     h1="Che cosa puoi costruire, e per chi?",
     why="Non tutto si può costruire con lo stesso rischio. Più persone usano ciò che costruisci, più servono garanzie.",
     how="Il livello dipende da chi userà il risultato: solo tu, i tuoi colleghi o i tuoi clienti. Prima di iniziare, e a ogni ciclo di lavoro, un controllo verifica che il progetto resti nel suo livello. Nel dubbio, si ferma.")
 COMP["livelli"]["en"].update(
-    card="Levels",
+    card="Adoption levels",
     line="What you can build, and for whom.",
     h1="What can you build, and for whom?",
     why="Not everything can be built with the same risk. The more people use what you build, the more safeguards you need.",
@@ -1516,9 +1516,9 @@ _COMP_HEAD = {
    "Gli agenti lavorano in cicli brevi. Il responsabile di business decide con una cadenza propria, indicativamente settimanale, su una revisione di una pagina.",
    "Work rhythm and governance cycle", "Agent Waves and periodic review.",
    "Agents work in short cycles. The business owner decides at their own cadence, indicatively weekly, on a one-page review."),
- "livelli": ("Livelli di applicabilità", "Che cosa si può costruire, e per chi.",
+ "livelli": ("Livelli di adozione", "Che cosa si può costruire, e per chi.",
    "Non tutto si può costruire con lo stesso livello di rischio.",
-   "Applicability levels", "What can be built, and for whom.",
+   "Adoption levels", "What can be built, and for whom.",
    "Not everything can be built at the same level of risk."),
  "documenti": ("Documentazione", "Che cosa legge il responsabile di business, e che cosa leggono gli agenti.",
    "Il responsabile di business legge poche pagine scritte per un manager. La documentazione operativa è prodotta e verificata dagli agenti.",
@@ -1541,7 +1541,7 @@ _COMP_HEAD = {
    "Composable architecture", "The essentials first, then the rest.",
    "The method keeps enterprise architecture and strengthens its prioritisation and scope management, which are more critical with agents because AI makes adding components easy. It reduces the complexity of architectural review cycles and the risk of shadow IT: the rules are in the method and the agents apply them to every package, with independent checks and evidence-based closure."),
  "scoperta": ("Scoperta con il Design Thinking", "Più ipotesi, poi una sola Visione.",
-   "La scoperta segue il Design Thinking: prima si aprono le ipotesi, poi si converge. Gli agenti non hanno il giudizio di contesto di una persona e seguono le istruzioni alla lettera: per questo il metodo fissa confini e criteri espliciti.",
+   "La Scoperta segue il Design Thinking: prima si aprono le ipotesi, poi si converge. Gli agenti non hanno il giudizio di contesto di una persona e seguono le istruzioni alla lettera: per questo il metodo fissa confini e criteri espliciti.",
    "Discovery with Design Thinking", "Several hypotheses, then one Vision.",
    "Discovery follows Design Thinking: hypotheses are opened up first, then converge. Agents lack a person's contextual judgement and follow instructions literally: this is why the method sets explicit boundaries and criteria."),
 }
@@ -1797,7 +1797,7 @@ USO = {
   what=[("alert", "Prima le cattive notizie", "Prove fallite, rischi, decisioni scadute e soglie di budget superate, in apertura."),
         ("calendar", "Decisioni per te", "Ogni decisione con opzioni, raccomandazione, scadenza e che cosa succede se non rispondi."),
         ("coin", "Budget", "Spesa sul tetto, con avviso all'80% e blocco al 100%. Ciò che non è misurato resta «sconosciuto»."),
-        ("steps", "Albero del progetto", "I Work Package completati, in corso con i controlli obbligatori superati sul totale e da fare, con la stima di costo sui rami. Cliccando un pacchetto vedi deliverable e AI Squad per Role Profile."),
+        ("steps", "Albero del progetto", "I Work Package completati, in corso (con i controlli obbligatori superati sul totale) e da fare, con la stima di costo sui rami. Cliccando un pacchetto vedi deliverable e AI Squad per Role Profile."),
         ("doc", "Documenti di progetto", "Mandato, High Level Architectural View, piano, decisioni, rischi e revisioni del ciclo, in linguaggio di business."),
         ("building", "Vista architetturale", "Di quali parti è fatto il prodotto: pagine web, dove stanno i dati, servizi esterni, che cosa esce dall'organizzazione. Senza sistemi operativi né versioni.")],
   tree_h="L'albero del progetto (esempio illustrativo)",
@@ -1822,7 +1822,7 @@ USO = {
   what=[("alert", "Bad news first", "Failed tests, risks, overdue decisions and budget thresholds crossed, at the top."),
         ("calendar", "Decisions for you", "Each decision with options, recommendation, deadline and what happens if you do not answer."),
         ("coin", "Budget", "Spend against the cap, with a warning at 80% and a stop at 100%. What is not measured stays “unknown”."),
-        ("steps", "Project tree", "Work Packages completed, in progress with the mandatory checks passed over the total, and to do, with the cost estimate on the branches. Click a package to see its deliverables and AI Squad by Role Profile."),
+        ("steps", "Project tree", "Work Packages completed, in progress (with the mandatory checks passed over the total) and to do, with the cost estimate on the branches. Click a package to see its deliverables and AI Squad by Role Profile."),
         ("doc", "Project documents", "Mandate, High Level Architectural View, plan, decisions, risks and cycle reviews, in business language."),
         ("building", "Architectural view", "What the product is made of: web pages, where the data lives, external services, what leaves the organisation. No operating systems or versions.")],
   tree_h="The project tree (illustrative example)",
@@ -2202,14 +2202,14 @@ FW_GUIDE = {
 # Perché: home («Contesto») e panoramica del metodo («Perché esiste»)
 HOME7["it"]["blocks"][0] = (HOME7["it"]["blocks"][0][0], HOME7["it"]["blocks"][0][1], HOME7["it"]["blocks"][0][2] +
     " Con l'AI chiunque in un'organizzazione può costruirsi una piccola applicazione senza sapere quali dati tratta"
-    " né che cosa succede se il computer viene rubato. Il metodo lo fa emergere: con la classificazione del progetto e, per chi lo usa per sé,"
-    " nel Security Report a ogni Wave e a ogni rilascio.")
+    " né che cosa succede se il computer viene rubato. Eiraman rende visibili questi rischi: classifica il progetto prima di costruire e, per chi usa il metodo per sé,"
+    " li riporta nel Security Report a ogni Wave e a ogni rilascio.")
 HOME7["en"]["blocks"][0] = (HOME7["en"]["blocks"][0][0], HOME7["en"]["blocks"][0][1], HOME7["en"]["blocks"][0][2] +
     " With AI, anyone in an organisation can build a small application without knowing what data it handles"
-    " or what happens if the computer is stolen. The method brings this to light: through the classification of the project and, for those who use it for themselves,"
-    " in the Security Report at every Wave and every release.")
-_T(METHOD, ["cols", 0, 2], METHOD["it"]["cols"][0][2] + " Chi si costruisce da sé una piccola applicazione spesso non sa quali dati tratta: nel metodo il ruolo del Manager umano si estende alla sicurezza, e chi delega un compito ne conosce le implicazioni per sicurezza, privacy e conformità normativa: il metodo lo fa emergere con la classificazione del progetto e, per chi lo usa per sé, nel Security Report a ogni Wave e a ogni rilascio.",
-   METHOD["en"]["cols"][0][2] + " Whoever builds a small application for themselves often does not know what data it handles: in the method the Human Manager's role extends to security, and whoever delegates a task knows its implications for security, privacy and regulatory compliance: the method brings this to light through the classification of the project and, for those who use it for themselves, in the Security Report at every Wave and every release.")
+    " or what happens if the computer is stolen. Eiraman makes these risks visible: it classifies the project before building and, for those who use the method for themselves,"
+    " reports them in the Security Report at every Wave and every release.")
+_T(METHOD, ["cols", 0, 2], "Il business può già far scrivere software all'AI. Mancano regole su chi decide, su quando un lavoro è concluso e su quanto costa. E chi si costruisce da sé una piccola applicazione spesso non sa quali dati tratta né quali rischi corre. Eiraman rende visibili questi rischi prima di costruire: classifica ogni progetto in base a chi lo userà e ai dati che tratta. Chi usa il metodo per sé riceve un Security Report a ogni Wave e a ogni rilascio. In un'organizzazione, il progetto che supera il livello di adozione consentito si ferma.",
+   "Business can already have AI write software. What is missing are rules on who decides, on when work is finished and on what it costs. And whoever builds a small application for themselves often does not know what data it handles or what risks it carries. Eiraman makes these risks visible before building: it classifies every project by who will use it and by the data it handles. Those who use the method for themselves receive a Security Report at every Wave and every release. In an organisation, a project that exceeds the permitted adoption level stops.")
 # Il metodo si applica a sé stesso (Guida §2 e §15): il testo onesto sullo stato della misura; {v} è la versione della Guida letta dalla build
 METHOD["it"]["measure"] = dict(h="Il metodo si applica a sé stesso",
     p="Eiraman tratta ogni sua regola come un'ipotesi e ne misura gli effetti contro una baseline: gli stessi compiti svolti senza il metodo. Evolve applicandosi a sé stesso: il Manager umano dà la direzione, gli agenti la traducono in Change Request, scelte specifiche e suggerimenti, e il Manager umano decide.",

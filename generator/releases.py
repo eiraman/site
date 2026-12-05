@@ -17,7 +17,7 @@ ARTEFACTS = {
         ("registry", "0.13.0", ""), ("coordinator", "0.22.0", ""), ("manager_ai", "0.6.0", ""), ("scrum_master", "0.4.2", ""),
         ("seniority", "0.5.2", ""), ("wire", "0.6.0", ""), ("tools", "0.6.2", ""),
         ("passo", "0.9.0", ""), ("registra_agente", "0.5.0", ""), ("valida_wire", "0.7.0", ""), ("framework", "0.4.0", ""),
-        ("site", "0.13.0", ""), ("kit", "0.12.0", ""),
+        ("site", "0.13.1", ""), ("kit", "0.12.0", ""),
     ],
     "rc.7": [  # (key, version, state)
         ("guide", "1.0.0-rc.7", ""), ("guide_it", "1.0.0-rc.7+it.1", ""),
@@ -63,7 +63,7 @@ RELEASES = [
                  ("Costruzione e revisione che convergono",
                   "I criteri di revisione, con uno o due casi d'esempio, si fissano prima della costruzione. Il revisore tiene altri casi, che il costruttore non vede, e fa almeno un controllo negativo; al costruttore arriva la causa del rifiuto, non l'elenco dei casi. Ogni difetto respinto diventa un controllo permanente. Il mandato fissa il numero massimo di giri di correzione; quando sono esauriti, la scelta va al Manager AI."),
                  ("Prove su dati separati",
-                  "Prima di ogni build di prova si registrano una prova positiva e una negativa che i dati e le impostazioni di test sono separati dai tuoi veri. Senza questa prova l'ambiente non avvia la build."),
+                  "Prima di ogni build di prova si registrano una prova positiva e una negativa che i dati e le impostazioni di test sono separati dai tuoi dati e dalle tue impostazioni reali. Senza questa prova l'ambiente non avvia la build."),
                  ("Un ordine di revisione preciso, e gli organici",
                   "L'ordine di revisione di un Work Package di costruzione indica che cosa si verifica, l'affermazione da verificare e il file con cui verificarla. Il Design si chiude con la verifica dei ruoli che servono alla costruzione e di quelli che mancano nel registro."),
                  ("Meno messaggi per te, e una prova d'uso",
@@ -129,7 +129,7 @@ RELEASES = [
          intro=dict(it="Quinta release candidate.", en="Fifth release candidate."),
          news=dict(
              it=[("Due modi di classificazione: informativo e bloccante",
-                  "Per l'uso personale la classificazione informa e registra, e la persona risponde di procedere; in lavoro e organizzazione, nel dubbio, blocca. L'organizzazione può imporre il modo bloccante.")],
+                  "Per l'uso personale la classificazione informa e registra, e la persona risponde di procedere; nei contesti di lavoro e di organizzazione, nel dubbio, blocca. L'organizzazione può imporre il modo bloccante.")],
              en=[("Two classification modes: informative and blocking",
                   "For personal use the classification informs and records, and the person answers for proceeding; in work and organisational contexts, in doubt, it blocks. An organisation may impose the blocking mode.")])),
     dict(id="rc.1-rc.4", guide="1.0.0-rc.1 – 1.0.0-rc.4", date="2026-11-26", state="",

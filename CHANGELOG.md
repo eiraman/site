@@ -18,6 +18,27 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-05
+
+Scope: Change Request CR-050 of the method project (owner's request on the site text: the "Why it exists" paragraph says nothing
+concrete, grammar and syntax of the Italian text, name of the levels). Site bump: PATCH, wording and labels only; no rule and no
+meaning changes. Kit unchanged (0.12.0, sha256 `19ff557e…`). Pinned inputs unchanged.
+
+### Changed (CR-050)
+
+- Method page, "Why it exists" (`metodo.html`, `en/method.html`): the paragraph is rewritten in concrete terms (who decides, when work is
+  finished, what it costs; the data and risks of a small application built by oneself; classification before building; Security Report
+  for personal use; a project above the permitted adoption level stops in an organisation). The twin sentence on the home page ends in
+  the same terms ("Eiraman makes these risks visible: it classifies the project before building and ... reports them in the Security Report").
+- Rename: the levels of Guide §14 are called "Adoption levels" (Italian "Livelli di adozione", the Guide's own name) in the navigation, the
+  card, the page title, headings, pager and breadcrumb, the method overview and the "Scope and risk management" cards; this replaces
+  "Levels" and "Applicability levels". File names, URLs, dictionary keys and anchors are unchanged. Digital Seniority levels,
+  documentation levels, test levels and "risk level" keep their names.
+- Italian grammar and syntax proofreading: 6 fixes in 5 sentences (a parenthesis that makes the Project tree sentence parseable; "dai tuoi veri"
+  without a noun, in two places; "nei livelli" made explicit as Digital Seniority choices; "La Scoperta" capitalised; a repeated subject in the
+  business owner's role; "in lavoro e organizzazione" calque). English changed in 3 of them that had the same defect.
+- `SITE_VERSION` 0.13.1 in `generator/build.py`; the versions page lists site 0.13.1.
+
 ## [0.13.0] - 2026-12-05
 
 Scope: Change Request CR-047 of the method project (twelve rules from a real project: handover abstracts that reach the agents
@@ -681,7 +702,8 @@ identical across two builds, with a manifest of fingerprints. The log records th
 verified; the external HTTPS check then found the hosting provider's "under construction" page, and it does
 not record that 0.1.0 itself went online.
 
-[Unreleased]: https://github.com/eiraman/site/compare/v0.13.0...main
+[Unreleased]: https://github.com/eiraman/site/compare/v0.13.1...main
+[0.13.1]: https://github.com/eiraman/site/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/eiraman/site/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/eiraman/site/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/eiraman/site/compare/v0.11.0...v0.12.0
