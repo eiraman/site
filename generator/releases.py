@@ -3,15 +3,22 @@
 """Releases of the Eiraman method: the single source of the "Versions" page and of the note on the home page (CR-041).
 
 Everything the site says about releases comes from this file. If the publication (a Do of the Human Manager) falls on another day, set
-RC7_DATE and regenerate: both languages follow.
+RC8_DATE and regenerate: both languages follow.
 """
 import datetime
 
-RC7_DATE = "2026-11-28"   # planned date of the publication (CR-041); the publisher corrects it if the Do falls on another day. The single constant of the latest release date.
-LATEST_GUIDE = "1.0.0-rc.7"
+RC8_DATE = "2026-12-05"   # planned date of the publication (CR-047); the publisher corrects it if the Do falls on another day. The single constant of the latest release date.
+LATEST_GUIDE = "1.0.0-rc.8"
 
 # Versions of the artefacts in each release (rc.7: CR-041, 28 November 2026).
 ARTEFACTS = {
+    "rc.8": [  # (key, version, state): CR-047, 5 December 2026; "tools" is the tools repository (unchanged, TOOLS_REF 0.6.2), the three scripts are the copies kept in the registry
+        ("guide", "1.0.0-rc.8", ""), ("guide_it", "1.0.0-rc.8+it.1", ""),
+        ("registry", "0.13.0", ""), ("coordinator", "0.22.0", ""), ("manager_ai", "0.6.0", ""), ("scrum_master", "0.4.2", ""),
+        ("seniority", "0.5.2", ""), ("wire", "0.6.0", ""), ("tools", "0.6.2", ""),
+        ("passo", "0.9.0", ""), ("registra_agente", "0.5.0", ""), ("valida_wire", "0.7.0", ""), ("framework", "0.4.0", ""),
+        ("site", "0.13.0", ""), ("kit", "0.12.0", ""),
+    ],
     "rc.7": [  # (key, version, state)
         ("guide", "1.0.0-rc.7", ""), ("guide_it", "1.0.0-rc.7+it.1", ""),
         ("registry", "0.12.0", ""), ("coordinator", "0.21.6", ""), ("manager_ai", "0.5.3", ""),
@@ -25,10 +32,12 @@ ARTEFACTS = {
 
 ART_LABEL = {
     "it": dict(guide="Guida (inglese, testo di riferimento)", guide_it="Guida, traduzione italiana", registry="Registro dei Role Profile",
-               coordinator="Coordinatore AI", manager_ai="Manager AI", seniority="Mappa della Seniority Digitale", wire="Eiraman Wire", tools="Strumenti (Tools)",
+               coordinator="Coordinatore AI", manager_ai="Manager AI", scrum_master="Scrum Master AI", seniority="Mappa della Seniority Digitale", wire="Eiraman Wire", tools="Strumenti (Tools)",
+               passo="passo.py", registra_agente="registra_agente.py", valida_wire="valida_wire.py",
                framework="Framework esteso", site="Sito", kit="Kit"),
     "en": dict(guide="Guide (English, reference text)", guide_it="Guide, Italian translation", registry="Role Profiles registry",
-               coordinator="AI Coordinator", manager_ai="AI Manager", seniority="Digital Seniority map", wire="Eiraman Wire", tools="Tools",
+               coordinator="AI Coordinator", manager_ai="AI Manager", scrum_master="AI Scrum Master", seniority="Digital Seniority map", wire="Eiraman Wire", tools="Tools",
+               passo="passo.py", registra_agente="registra_agente.py", valida_wire="valida_wire.py",
                framework="Extended Framework", site="Site", kit="Kit"),
 }
 
@@ -43,9 +52,41 @@ def fmt_date(iso, lang):
 
 # Releases, newest first. "date" None means: the date of the latest constant. Items are plain-language news for a business reader.
 RELEASES = [
-    dict(id="rc.7", guide="1.0.0-rc.7", date=RC7_DATE, state="",
-         intro=dict(it="Settima release candidate della Guida, con i cambiamenti dal 27 novembre in poi. È la release candidate corrente della Guida e non è misurata.",
-                    en="Seventh release candidate of the Guide, with the changes made from 27 November onwards. It is the current release candidate of the Guide and it is not measured."),
+    dict(id="rc.8", guide="1.0.0-rc.8", date=RC8_DATE, state="",
+         intro=dict(it="Ottava release candidate della Guida, con i cambiamenti dal 28 novembre in poi. È la release candidate corrente della Guida e non è misurata. Le dodici regole nuove vengono dall'esperienza di un progetto reale.",
+                    en="Eighth release candidate of the Guide, with the changes made from 28 November onwards. It is the current release candidate of the Guide and it is not measured. The twelve new rules come from the experience of a real project."),
+         news=dict(
+             it=[("Chi continua riceve ciò che chi chiude lascia",
+                  "Ogni Work Package e ogni fase si chiudono con un handover abstract, una sintesi di consegna in formato fisso, e gli strumenti controllano che nessun campo sia vuoto. Chi apre un Work Package dichiara da quali altri dipende, e gli strumenti mettono la loro sintesi nell'ordine degli agenti che continuano."),
+                 ("La memoria del progetto",
+                  "Il progetto tiene un registro delle lezioni, una riga per ogni Work Package chiuso. Lo ricevono i ruoli che lavorano nel contesto del progetto e non quelli che devono restare indipendenti, come i revisori, i tester che verificano e i giudici: a loro vanno solo i file di prodotto citati dalle sintesi."),
+                 ("Costruzione e revisione che convergono",
+                  "I criteri di revisione, con uno o due casi d'esempio, si fissano prima della costruzione. Il revisore tiene altri casi, che il costruttore non vede, e fa almeno un controllo negativo; al costruttore arriva la causa del rifiuto, non l'elenco dei casi. Ogni difetto respinto diventa un controllo permanente. Il mandato fissa il numero massimo di giri di correzione; quando sono esauriti, la scelta va al Manager AI."),
+                 ("Prove su dati separati",
+                  "Prima di ogni prova di costruzione si registrano una prova positiva e una negativa che i dati e le impostazioni di test sono separati dai tuoi veri. Senza questa prova l'ambiente non avvia la prova."),
+                 ("Un ordine di revisione preciso, e gli organici",
+                  "L'ordine di revisione di un Work Package di costruzione indica che cosa si verifica, l'affermazione da verificare e il file con cui verificarla. Il Design si chiude con la verifica dei ruoli che servono alla costruzione e di quelli che mancano nel registro."),
+                 ("Meno messaggi per te, e una prova d'uso",
+                  "Il Manager AI ti scrive solo per una decisione riservata a te, a fine fase o per un incidente; il resto sta nella Vista del Manager. Se l'accettazione è un tuo giudizio d'uso, la prima consegna è una breve prova per te."),
+                 ("Rilettura del testo",
+                  "Refusi e ripetizioni corretti nella Guida e nel sito, senza cambiare il significato.")],
+             en=[("Whoever continues receives what whoever closes leaves",
+                  "Every Work Package and every phase closes with a handover abstract, a summary of the handover in a fixed format, and the tools check that no field is empty. Whoever opens a Work Package declares which others it depends on, and the tools put their abstracts into the order of the agents that continue."),
+                 ("The memory of the project",
+                  "The project keeps a lessons register, one line for each closed Work Package. It goes to the roles that work within the project's context and not to those that must stay independent, such as reviewers, testers acting as verifiers and judges: they get only the product files that the abstracts cite."),
+                 ("Construction and review that converge",
+                  "Review criteria, with one or two example cases, are fixed before construction. The reviewer keeps other cases, which the builder does not see, and runs at least one negative control; the builder receives the cause of a rejection, not the list of cases. Every defect a review rejects becomes a permanent check. The mandate sets the maximum number of correction rounds; when they are exhausted, the choice goes to the AI Manager."),
+                 ("Proof on separate data",
+                  "Before any trial build, a positive and a negative proof are recorded that test data and settings are separate from your real ones. Without that proof the environment does not start the trial."),
+                 ("A precise review order, and staffing",
+                  "The review order of a construction Work Package states what is under review, the claim to verify and the file against which to verify it. Design closes with a check of the roles that construction needs and of those missing from the registry."),
+                 ("Fewer messages to you, and a trial of use",
+                  "The AI Manager writes to you only for a decision reserved to you, at a phase closure or on an incident; everything else goes to the Manager View. When acceptance is your own judgment of use, the first delivery is a short trial for you."),
+                 ("Proofreading",
+                  "Typos and repetitions corrected in the Guide and on the site, with no change of meaning.")])),
+    dict(id="rc.7", guide="1.0.0-rc.7", date="2026-11-28", state="",
+         intro=dict(it="Settima release candidate della Guida, con i cambiamenti dal 27 novembre in poi. Non è misurata.",
+                    en="Seventh release candidate of the Guide, with the changes made from 27 November onwards. It is not measured."),
          news=dict(
              it=[("Una piramide di Seniority Digitale",
                   "Il lavoro va, per quanto possibile, ai modelli più piccoli e meno costosi; i modelli più capaci restano per ciò che lo richiede, e chi controlla lavora un livello sopra chi esegue. Il livello sale solo per una causa registrata. Anche lo sforzo di ragionamento è assegnato per livello: meno ragionamento dove si lavora a cicli di revisione."),
@@ -120,21 +161,21 @@ PAGE = dict(
 CHANGELOG_URL = "https://github.com/eiraman/guide/blob/main/CHANGELOG.md"
 
 # AI Manager and Eiraman Wire on the method page (CR-041, "Dai spazio al manager AI e Wire nei metodi").
-# Source: Role Profile governo/manager-ai 0.5.3 and _dialetto/WIRE.md 0.5.2 of the registry 0.12.0. Vendor-neutral; no measured benefit is claimed.
+# Source: Role Profile governo/manager-ai 0.6.0 and _dialetto/WIRE.md 0.6.0 of the registry 0.13.0. Vendor-neutral; no measured benefit is claimed.
 MGRWIRE = dict(
     it=dict(
         id="manager-ai-wire", tag="Delega e linguaggio", h="Il Manager AI e il linguaggio tra gli agenti",
         p="Due novità di questa versione: chi ti rappresenta nella delega e come gli agenti si parlano tra loro. Entrambe vengono da pratiche di management note.",
         cards=[
             dict(ic="manager", tone="ai", h="Il Manager AI", cands="Che cos'è",
-                 what="Un agente che rappresenta il Manager umano dentro il progetto: è l'unico a parlare con te, scrive per te la Vista del Manager senza parole del metodo e decide in tua vece entro il mandato.",
+                 what="Un agente che rappresenta il Manager umano dentro il progetto: è l'unico a parlare con te, scrive per te la Vista del Manager senza parole del metodo e decide in tua vece entro il mandato. Ti scrive solo per una decisione riservata a te, a fine fase o per un incidente; il resto sta nella Vista del Manager.",
                  why="Perché è la delega di un manager: a un vice si danno priorità e non procedure, e si chiede il rendiconto. Così il tuo tempo, che è quello che conta, viene speso solo su ciò che richiede te.",
                  does="Il suo unico vincolo sono quattro leggi in ordine di priorità: completare il compito nel miglior modo che il contesto consente (le informazioni ricevute, la sicurezza scelta, il budget); contare il tempo della persona e non quello degli agenti; contenere la spesa; seguire il metodo. Tutto il resto ne discende. Per la prima legge porta a te la spesa oltre il tetto, ogni cambio di ciò che hai chiesto o della sicurezza scelta e la Visione quando l'esito della Scoperta non è «convergente»; le altre decisioni, anche le porte a una via, le prende lui entro il mandato e le registra come sue, con la legge applicata. Quando il processo sbaglia chiede al Coordinatore AI una deroga (anticipare, rinviare o ripetere un'azione, indicando legge e motivo); il Coordinatore la esegue e la registra.",
                  not_="Per la quarta legge fa seguire il metodo e non ne modifica script, schede e profili. Per la prima legge una deroga non alza il tetto di spesa né cambia la sicurezza scelta da te, e un controllo di sicurezza sbagliato si ripete. Per la terza non fa rifare il lavoro già verificato in assenza di un'anomalia concreta. Per la seconda non ti porta ciò che può decidere da sé entro il mandato, e riporta ogni sua iniziativa nella Vista del Manager."),
             dict(ic="doc", tone="fw", h="Eiraman Wire", cands="Che cos'è",
                  what="Il dialetto con cui gli agenti si scrivono: un formato fisso e conciso per ordini di lavoro, rapporti e verdetti, con campi nominati e un controllo automatico prima della consegna.",
                  why="Perché in un'azienda i colleghi che lavorano insieme usano un gergo breve e comune, e perché ogni agente rilegge per intero ciò che riceve: messaggi più corti costano meno. Un messaggio non conforme viene respinto.",
-                 does="Obblighi e divieti sono sempre scritti a parole («deve», «non deve»), mai con simboli. Si manda solo ciò che è cambiato e un riferimento al file invece del suo riassunto. Verso le persone si scrive sempre in linguaggio di business.",
+                 does="Obblighi e divieti sono sempre scritti a parole («deve», «non deve»), mai con simboli. Si manda solo ciò che è cambiato e un riferimento al file invece del suo riassunto. Anche la sintesi di consegna ha campi fissi, ciascuno una sola volta, e il controllo automatico verifica che nessuno sia vuoto. Verso le persone si scrive sempre in linguaggio di business.",
                  not_="Non si usa mai in un testo che legge una persona. Non sostituisce i controlli del metodo e non ha ancora un beneficio misurato: è una scelta di progetto da verificare in una campagna.")],
         more="Che cosa dice la Guida", more_ref="Nella Guida (§12, Messaggi tra agenti)", prof="Il profilo del Manager AI e la specifica di Wire sono nel registro dei Role Profile (cartelle governo/manager-ai e _dialetto)."),
     en=dict(
@@ -142,14 +183,14 @@ MGRWIRE = dict(
         p="Two novelties of this version: who represents you within the delegation, and how agents talk to each other. Both come from well-known management practices.",
         cards=[
             dict(ic="manager", tone="ai", h="The AI Manager", cands="What it is",
-                 what="An agent that represents the Human Manager inside the project: it is the only one that talks to you, writes the Manager View for you without method jargon, and decides in your place within the mandate.",
+                 what="An agent that represents the Human Manager inside the project: it is the only one that talks to you, writes the Manager View for you without method jargon, and decides in your place within the mandate. It writes to you only for a decision reserved to you, at a phase closure or on an incident; everything else goes to the Manager View.",
                  why="Because it is a manager's delegation: a deputy is given priorities, not procedures, and an account is asked for. Your time, which is what counts, is spent only on what needs you.",
                  does="Its only constraint is four laws in order of priority: complete the task in the best way the context allows (the information received, the security chosen, the budget); count the person's time, not the agents'; keep spending down; follow the method. Everything else follows from them. Under the first law it brings to you spending above the cap, any change of what you asked or of the security you chose, and the Vision when the Discovery outcome is not “convergent”; the other decisions, one-way doors included, it takes itself within the mandate and records as its own, with the law applied. When the process goes wrong it asks the AI Coordinator for a derogation (bring forward, postpone or repeat an action, naming the law and the reason); the Coordinator executes and records it.",
                  not_="Under the fourth law it has the method followed and does not change its scripts, cards and profiles. Under the first law a derogation does not lift the spending cap or change the security you chose, and a wrong security check is repeated. Under the third it does not have verified work redone without a concrete anomaly. Under the second it does not bring to you what it can decide itself within the mandate, and it reports each of its initiatives in the Manager View."),
             dict(ic="doc", tone="fw", h="Eiraman Wire", cands="What it is",
                  what="The dialect agents use to write to each other: a fixed, concise format for work orders, reports and verdicts, with named fields and an automatic check before delivery.",
                  why="Because colleagues working together in a company use a short shared jargon, and because every agent re-reads in full what it receives: shorter messages cost less. A non-conforming message is rejected.",
-                 does="Obligations and prohibitions are always written in words (“must”, “never”), never with symbols. Only what changed is sent, with a file reference instead of its summary. Towards people it always writes in business language.",
+                 does="Obligations and prohibitions are always written in words (“must”, “never”), never with symbols. Only what changed is sent, with a file reference instead of its summary. The handover abstract has fixed fields too, each once, and the automatic check verifies that none is empty. Towards people it always writes in business language.",
                  not_="It is never used in a text a person reads. It does not replace the method's checks and has no measured benefit yet: it is a design choice to be verified in a campaign.")],
         more="What the Guide says", more_ref="In the Guide (§12, Messages between agents)", prof="The AI Manager profile and the Wire specification are in the Role Profiles registry (folders governo/manager-ai and _dialetto)."),
 )

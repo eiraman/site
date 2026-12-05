@@ -5,6 +5,6 @@
 # when the commit contains it). The first line that is not a comment is the full commit SHA of eiraman/guide,
 # never a branch or a tag. Read by generator/build.py (which refuses a checkout at another commit) and by
 # .github/workflows/site-build.yml. Updating it is a reviewed change, with the Guide version below.
-# Guide version: 1.0.0-rc.7 (+it.1)
+# Guide version: 1.0.0-rc.8 (+it.1)
 # Before release this must be the published commit of eiraman/guide (publication order: guide, role-profiles, site).
-599c44f363df75976b04d00acde968b3cd91ae6d
+1afe2ff9e1080fe42fa213344dca9f8b80e83612

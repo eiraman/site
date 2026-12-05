@@ -15,7 +15,7 @@ import os, re, json, hashlib, shutil, math, html, sys, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from icons import sprite, icon
-from content import FW_GUIDANCE_URL, SLUG, ORDER, GUIDE_REF, GUIDE_VALUES, FW_GUIDE, UI, EMBLEM, HOME, METHOD, COMP, ORIG, SRC, ORIGINS, ABOUT, HOME4, PRACT, FWPAGE, FW_SEE, BEZOS_LINE, HOME6, LEVELS, COSTDASH, HOME7, USO, GUIDE, KIT_URL, kit_zip, KIT_ZIP, CC_URL, CODEX_URL, PY_URL, AVVIO_IT, AVVIO_EN, RP_FAM, RPAGE, REQ_TEMPLATE, PROGETTI, COMMUNITY_LINKS, COMMUNITY_REPOS, COMMUNITY_REPO, EVIDENZE, RELEASES, MGRWIRE, VERSIONS_PAGE, HOME_NOTE, ARTEFACTS, ART_LABEL, fmt_date, RC7_DATE, LATEST_GUIDE, CHANGELOG_URL
+from content import FW_GUIDANCE_URL, SLUG, ORDER, GUIDE_REF, GUIDE_VALUES, FW_GUIDE, UI, EMBLEM, HOME, METHOD, COMP, ORIG, SRC, ORIGINS, ABOUT, HOME4, PRACT, FWPAGE, FW_SEE, BEZOS_LINE, HOME6, LEVELS, COSTDASH, HOME7, USO, GUIDE, KIT_URL, kit_zip, KIT_ZIP, CC_URL, CODEX_URL, PY_URL, AVVIO_IT, AVVIO_EN, RP_FAM, RPAGE, REQ_TEMPLATE, PROGETTI, COMMUNITY_LINKS, COMMUNITY_REPOS, COMMUNITY_REPO, EVIDENZE, RELEASES, MGRWIRE, VERSIONS_PAGE, HOME_NOTE, ARTEFACTS, ART_LABEL, fmt_date, RC8_DATE, LATEST_GUIDE, CHANGELOG_URL
 import mdlite
 import favicon  # brand mark drawn in code; the mark is a trademark (brand/PROVENANCE.md, TRADEMARK.md)
 import illus6
@@ -29,8 +29,8 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.12.2"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
-KIT_VERSION = "0.11.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
+SITE_VERSION = "0.13.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+KIT_VERSION = "0.12.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
 LOGO = os.environ.get("EIRAMAN_BRAND") or os.path.join(ROOT, "brand")
@@ -335,7 +335,7 @@ def h7_flow(lang):
 def home_note(lang):
     """Latest version and release date, from releases.py (the same constants as the Versions page)."""
     n = HOME_NOTE[lang]
-    return (f'<p class="h7-ver"><b>{esc(n["pre"])}:</b> {esc(n["body"].format(v=LATEST_GUIDE, d=fmt_date(RC7_DATE, lang)))} ({esc(n["cand"])}) · '
+    return (f'<p class="h7-ver"><b>{esc(n["pre"])}:</b> {esc(n["body"].format(v=LATEST_GUIDE, d=fmt_date(RC8_DATE, lang)))} ({esc(n["cand"])}) · '
             f'<a href="{lnk(lang,"versioni")}">{esc(n["more"])} →</a></p>')
 
 def build_versions(lang):
@@ -1536,7 +1536,7 @@ def main():
             if f == "manifest.json" or (f.startswith(".") and f != ".htaccess"): continue
             files.append(os.path.relpath(os.path.join(r, f), OUT))
     files.sort()
-    man = {"format": 1, "version": SITE_VERSION, "date": RC7_DATE, "languages": ["it", "en"],
+    man = {"format": 1, "version": SITE_VERSION, "date": RC8_DATE, "languages": ["it", "en"],
            "placeholders": sorted(PLACEHOLDERS),
            "registry_commit": REGISTRY_COMMIT, "guide_commit": GUIDE_COMMIT, "guide_version": GUIDE_VERSION, "publishable": PUBLISHABLE,
            "kit": {"path": "kit/eiraman-kit.zip", "version": KIT_VERSION, "bundled": KIT_BUNDLED},

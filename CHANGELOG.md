@@ -18,13 +18,39 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
-## [0.12.2] - 2026-12-05
+## [0.13.0] - 2026-12-05
 
-Scope: Change Request CR-048 of the method project (copy-edit of the site text, Italian and English). PATCH (VERSIONING §2.4):
-typos and repetitions removed, no new content and no change of meaning. Kit 0.11.0, Guide `599c44f…` and registry `ba1b92e…`
-unchanged. The texts rendered from the Guide and from the registry are not touched.
+Scope: Change Request CR-047 of the method project (twelve rules from a real project: handover abstracts that reach the agents
+that continue, lessons register, review criteria before construction, regression set and correction rounds, test isolation, object
+of a review order, staffing check, when the AI Manager writes) and CR-048 (copy-edit of the site text, Italian and English). The
+site and the kit present The Eiraman Guide 1.0.0-rc.8 (+it.1) and the Role Profiles registry 0.13.0. Site bump: MINOR, changed
+and added texts (VERSIONING §2.4). Kit: 0.12.0 (see [kit/CHANGELOG.md](kit/CHANGELOG.md)). This entry folds the candidate
+0.12.2, which was never released (CR-048, proofreading only, kept below as it was written): the next released number is
+0.13.0. **Local candidate, not released.** Pinned inputs: Guide `1afe2ff…` (1.0.0-rc.8, translation 1.0.0-rc.8+it.1) and registry
+`c8b6f2e…` (role-profiles 0.13.0). These are the commits of the local candidates: before release both pins MUST be the published
+commits (publication order: guide, role-profiles, site), and the build must be repeated with them. Date 2026-12-05 is the
+planned one (`RC8_DATE`, also the manifest `date`): the publisher corrects it if the Do falls on another day.
 
-### Fixed
+### Changed (CR-047)
+
+- `guide.ref` is the Guide rc.8 commit `1afe2ff…` and `profiles.ref` is the registry 0.13.0 commit `c8b6f2e…`. The kit built with
+  these pins carries the AI Coordinator profile 0.22.0 (`passo.py` 0.9.0, `registra_agente.py` 0.5.0, `valida_wire.py` 0.7.0),
+  `governo/manager-ai` 0.6.0, `_dialetto` (Wire) 0.6.0 and `analisi-funzionale/scrum-master-ai` 0.4.2.
+- `SITE_VERSION` 0.13.0 and `KIT_VERSION` 0.12.0; `RC7_DATE` becomes `RC8_DATE` (2026-12-05) in `generator/releases.py`, `content.py`
+  and `build.py`; `LATEST_GUIDE` 1.0.0-rc.8. The home note and the manifest `date` follow.
+- Versions page (`versioni.html`, `en/versions.html`): new entry rc.8 (seven items of news and the versions of the artefacts:
+  Guide, registry, AI Coordinator, AI Manager, AI Scrum Master, Seniority map, Wire, tools, the three scripts `passo.py`,
+  `registra_agente.py`, `valida_wire.py`, framework, site, kit). The rc.7 entry no longer says it is the current release
+  candidate and carries its own date, no longer the constant of the latest release. The row "Tools" 0.6.2 is the tools repository,
+  unchanged (`TOOLS_REF` of the registry); the framework row 0.4.0 is carried from rc.7 and was not checked against a candidate.
+- Texts of the method, in Italian and English, short additions that keep the site consistent with rc.8:
+  Phases page, rules H (handover abstract and dependencies), L (lessons register) and D (staffing check at the close of Design);
+  Quality page, rules C (review criteria before construction, permanent checks, correction rounds) and T (test isolation);
+  Decisions page, rule E7 (a use judgment of the Human Manager starts with a short trial); Rhythm page, rule M (when the AI Manager
+  writes to the Human Manager); Frameworks page, a seventh difference between people and machines (project memory);
+  Method page, the AI Manager card (when it writes) and the Eiraman Wire card (the handover abstract has fixed fields).
+
+### Fixed (CR-048, formerly candidate 0.12.2)
 
 - English text: the Italian word in "Manager umano gates" (Frameworks page, Design Thinking) is now "Human Manager gates".
 - English text: the unbalanced sentence "it brings to the person spending above the cap, changes of what was asked…" (Versions
@@ -40,7 +66,7 @@ unchanged. The texts rendered from the Guide and from the registry are not touch
 - Spelling and punctuation: "a se stesso" → "a sé stesso" (Versions page); English quotation marks “…” instead of «…» and "…" in the
   Versions, Method and Author pages.
 
-### Removed (repetitions; each one is still said on the same page)
+### Removed (CR-048; repetitions, each one is still said on the same page)
 
 - Method page: the sentence on the ownership of Scrum, Design Thinking and TOGAF® was printed twice (under the practices table and
   in the closing note); it stays under the table.
@@ -645,7 +671,8 @@ identical across two builds, with a manifest of fingerprints. The log records th
 verified; the external HTTPS check then found the hosting provider's "under construction" page, and it does
 not record that 0.1.0 itself went online.
 
-[Unreleased]: https://github.com/eiraman/site/compare/v0.12.1...main
+[Unreleased]: https://github.com/eiraman/site/compare/v0.13.0...main
+[0.13.0]: https://github.com/eiraman/site/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/eiraman/site/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/eiraman/site/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/eiraman/site/compare/v0.10.2...v0.11.0
