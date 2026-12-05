@@ -26,14 +26,14 @@ of a review order, staffing check, when the AI Manager writes) and CR-048 (copy-
 site and the kit present The Eiraman Guide 1.0.0-rc.8 (+it.1) and the Role Profiles registry 0.13.0. Site bump: MINOR, changed
 and added texts (VERSIONING §2.4). Kit: 0.12.0 (see [kit/CHANGELOG.md](kit/CHANGELOG.md)). This entry folds the candidate
 0.12.2, which was never released (CR-048, proofreading only, kept below as it was written): the next released number is
-0.13.0. **Local candidate, not released.** Pinned inputs: Guide `1afe2ff…` (1.0.0-rc.8, translation 1.0.0-rc.8+it.1) and registry
-`c8b6f2e…` (role-profiles 0.13.0). These are the commits of the local candidates: before release both pins MUST be the published
-commits (publication order: guide, role-profiles, site), and the build must be repeated with them. Date 2026-12-05 is the
-planned one (`RC8_DATE`, also the manifest `date`): the publisher corrects it if the Do falls on another day.
+0.13.0. Pinned inputs: Guide `76a60ae…` (1.0.0-rc.8, translation 1.0.0-rc.8+it.1) and registry `c8b6f2e…` (role-profiles 0.13.0).
+The pins are the commits of `eiraman/guide` and `eiraman/role-profiles` published with this release (publication order: guide,
+role-profiles, site). Date 2026-12-05 is the planned one (`RC8_DATE`, also the manifest `date`): the publisher corrects it if the
+Do falls on another day.
 
 ### Changed (CR-047)
 
-- `guide.ref` is the Guide rc.8 commit `1afe2ff…` and `profiles.ref` is the registry 0.13.0 commit `c8b6f2e…`. The kit built with
+- `guide.ref` is the Guide rc.8 commit `76a60ae…` and `profiles.ref` is the registry 0.13.0 commit `c8b6f2e…`. The kit built with
   these pins carries the AI Coordinator profile 0.22.0 (`passo.py` 0.9.0, `registra_agente.py` 0.5.0, `valida_wire.py` 0.7.0),
   `governo/manager-ai` 0.6.0, `_dialetto` (Wire) 0.6.0 and `analisi-funzionale/scrum-master-ai` 0.4.2.
 - `SITE_VERSION` 0.13.0 and `KIT_VERSION` 0.12.0; `RC7_DATE` becomes `RC8_DATE` (2026-12-05) in `generator/releases.py`, `content.py`
@@ -42,13 +42,23 @@ planned one (`RC8_DATE`, also the manifest `date`): the publisher corrects it if
   Guide, registry, AI Coordinator, AI Manager, AI Scrum Master, Seniority map, Wire, tools, the three scripts `passo.py`,
   `registra_agente.py`, `valida_wire.py`, framework, site, kit). The rc.7 entry no longer says it is the current release
   candidate and carries its own date, no longer the constant of the latest release. The row "Tools" 0.6.2 is the tools repository,
-  unchanged (`TOOLS_REF` of the registry); the framework row 0.4.0 is carried from rc.7 and was not checked against a candidate.
+  unchanged (published tag v0.6.2, `TOOLS_REF` of the registry); the framework row 0.4.0 is the published tag v0.4.0, also unchanged by this release.
 - Texts of the method, in Italian and English, short additions that keep the site consistent with rc.8:
   Phases page, rules H (handover abstract and dependencies), L (lessons register) and D (staffing check at the close of Design);
   Quality page, rules C (review criteria before construction, permanent checks, correction rounds) and T (test isolation);
   Decisions page, rule E7 (a use judgment of the Human Manager starts with a short trial); Rhythm page, rule M (when the AI Manager
   writes to the Human Manager); Frameworks page, a seventh difference between people and machines (project memory);
-  Method page, the AI Manager card (when it writes) and the Eiraman Wire card (the handover abstract has fixed fields).
+  Method page, the AI Manager card (when it writes) and the Eiraman Wire card (the handover abstract has fixed fields). After the
+  independent review the sentences follow the Guide rc.8 wording: the handover abstract closes every Work Package and Discovery,
+  proof of concept and Design (not "every phase"); "build di prova" / "trial build"; "when an acceptance criterion is your own
+  judgment of use"; "outside the Manager View" for when the AI Manager writes; the AI Manager and Wire cards say "Two novelties of
+  version 1.0.0-rc.7" (they describe rc.7, not rc.8).
+
+### Fixed (review of 0.13.0)
+
+- `README.md`, "Known open items": the stale bullet saying that the pinned Guide commit is `2635a69` (rc.5) and that `guida.html` is a placeholder is removed.
+- Frameworks and Quality pages: the link to the Extended Framework `VALUES.md` used the anchor `attempts-before-promotion`, broken since framework 0.4.0, where the heading is "Promotion"; the anchor is now `promotion` (labels "Promozione" / "Promotion").
+- `generator/build.py`: the comment on `valida_wire.py` no longer calls it a copy of the tools repository file; it says the registry's own copy is 0.7.0 in registry 0.13.0, while the tools repository is at 0.6.2.
 
 ### Fixed (CR-048, formerly candidate 0.12.2)
 

@@ -91,8 +91,6 @@ missing input in `manifest.json` under `"placeholders"`.
 
 - The historical specification 0.3 is still read from the private `EIRAMAN_SPEC03` folder: a public build shows a
   placeholder on `specifica.html` and `en/specification.html`. The kit no longer ships it (kit 0.10.0).
-- The pinned Guide commit is `2635a69` (1.0.0-rc.5), which has no Italian translation: until `guide.ref` moves to
-  the commit that contains it, `guida.html` is a placeholder.
 - Some page text is inline in `generator/build.py`. It is covered by Apache-2.0 with the code until it
   moves to `content.py`.
 - Code comments and identifiers are in Italian.

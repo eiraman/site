@@ -7,4 +7,4 @@
 # .github/workflows/site-build.yml. Updating it is a reviewed change, with the Guide version below.
 # Guide version: 1.0.0-rc.8 (+it.1)
 # Before release this must be the published commit of eiraman/guide (publication order: guide, role-profiles, site).
-1afe2ff9e1080fe42fa213344dca9f8b80e83612
+76a60ae6efdc8b4ace10e9ec95553a9268e994b8

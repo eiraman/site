@@ -1289,7 +1289,7 @@ def build_kit():
         files.append((os.path.join(ctrl, n), n))
     # CR-033/CR-035: every tool of controllore/tools/ goes to tools/ of the project: Manager View paginator, write permissions, environment check before and after every
     # agent start (Wire format, run record), next step and end-of-turn check of the AI Coordinator, AI Manager checks, and
-    # valida_wire.py (a copy of the tools repository file, kept in the registry because the site does not read that repository)
+    # valida_wire.py (the registry's own copy, 0.7.0 in registry 0.13.0; the tools repository is at 0.6.2; kept in the registry because the site does not read that repository)
     tdir = os.path.join(ctrl, "tools")
     for n in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if n.endswith(".py"): files.append((os.path.join(tdir, n), "tools/" + n))
