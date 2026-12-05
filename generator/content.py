@@ -14,13 +14,13 @@ ORDER = ["principi", "ruoli", "fasi", "decisioni", "qualita", "ritmo", "livelli"
 UI = {
     "it": dict(skip="Vai al contenuto", nav=[("metodo", "Il metodo"), ("livelli", "Livelli di adozione"), ("progetti", "I progetti"), ("guida", "La Guida")],
                menu="Menu", home="Home", method="Il metodo", part="Parte {n} di {t}", prev="Precedente", next="Successiva",
-               how="Come funziona", what="Che cosa prevede", gref="Nella Guida", gref_hist="Testo storico: specifica 0.3", gref_en="Il testo inglese è canonico: la traduzione italiana non è ancora disponibile, i rimandi portano alla Guida in inglese.", gref_values="La Guida descrive i meccanismi senza valori: i valori indicativi (per esempio scadenze e soglie) sono nelle Indicazioni del Framework esteso, in inglese",
+               how="Come funziona", what="Che cosa prevede", gref="Nella Guida", gref_hist="Testo storico: specifica 0.3", gref_en="Il testo inglese è canonico: la traduzione italiana non è ancora disponibile, i rimandi portano alla Guida in inglese.", gref_values="La Guida descrive i meccanismi senza valori. I valori indicativi, per esempio scadenze e soglie, sono nelle Indicazioni del Framework esteso (in inglese)",
                foot="© 2026 Paolo Ungari e contributori · Testi della Guida e del sito CC BY-SA 4.0 · Role Profile CC BY 4.0 · Codice Apache 2.0 · Nome e logo Eiraman: marchio, vedi <a href=\"https://github.com/eiraman/community/blob/main/TRADEMARK.md\" rel=\"noopener\">TRADEMARK.md</a>", tog="TOGAF® è un marchio registrato di The Open Group.",
                footnav=[("metodo", "Il metodo"), ("mappa", "Mappa funzionale"), ("progetti", "I progetti"), ("guida", "La Guida"), ("versioni", "Versioni"), ("specifica", "Specifica 0.3 (storica)")],
                lang_label="Lingua", explore="Esplora"),
     "en": dict(skip="Skip to content", nav=[("metodo", "The method"), ("livelli", "Adoption levels"), ("progetti", "Projects"), ("guida", "The Guide")],
                menu="Menu", home="Home", method="The method", part="Part {n} of {t}", prev="Previous", next="Next",
-               how="How it works", what="What it requires", gref="In the Guide", gref_hist="Historical text: specification 0.3", gref_en="", gref_values="The Guide describes the mechanisms without values: indicative values (for example deadlines and thresholds) are in the guidance of the Extended Framework",
+               how="How it works", what="What it requires", gref="In the Guide", gref_hist="Historical text: specification 0.3", gref_en="", gref_values="The Guide describes the mechanisms without values. Indicative values, for example deadlines and thresholds, are in the guidance of the Extended Framework",
                foot="© 2026 Paolo Ungari and contributors · Guide and site text CC BY-SA 4.0 · Role Profiles CC BY 4.0 · Code Apache 2.0 · Eiraman name and logo: trademark, see <a href=\"https://github.com/eiraman/community/blob/main/TRADEMARK.md\" rel=\"noopener\">TRADEMARK.md</a>", tog="TOGAF® is a registered trademark of The Open Group.",
                footnav=[("metodo", "The method"), ("mappa", "Functional map"), ("progetti", "Projects"), ("guida", "The Guide"), ("versioni", "Versions"), ("specifica", "Specification 0.3 (historical)")],
                lang_label="Language", explore="Explore"),
@@ -199,7 +199,7 @@ COMP = {
  "decisioni": dict(icon="door1", tone="human", spec=(3,),
   it=dict(card="Decisioni", line="Quali scelte arrivano a te, e quali no.", h1="Quali decisioni arrivano a te?",
     why="Solo quelle che non si possono annullare o che toccano ciò che ti sei riservato. Tutto il resto lo decide l'AI Squad.",
-    how="Il criterio viene dalle «porte a una via» e «a due vie» di Jeff Bezos: una porta a due vie si può riattraversare a un costo noto. Nel dubbio, la si tratta come una porta a una via.",
+    how="Il criterio viene dalle porte «a una via» e «a due vie» di Jeff Bezos: una decisione a una via non si può annullare; una a due vie si può riattraversare a un costo noto. Nel dubbio, la decisione si tratta come a una via.",
     trio=[("lock","deny","Deny · bloccato","Ciò che il mandato vieta deve impedirlo l'ambiente, non l'agente."),
           ("door2","ai","Delegate · decide l'AI","Scelte reversibili a costo noto: porte a due vie."),
           ("door1","human","Do · decidi tu","Scelte irreversibili e riserve del mandato: porte a una via.")],
@@ -314,7 +314,7 @@ COMP = {
            ("lens","ai","Un'omissione blocca il documento","Come un test fallito blocca il lavoro.")],
     rules=[("1–6","Linguaggio di business; quattro domande in apertura; prima le variazioni; una pagina; esiti, non procedure; ogni affermazione con prova."),
            ("7","Un agente con il profilo del Product Owner prova a capire il documento prima della consegna."),
-           ("8–12","Set minimo per livello; prima le cattive notizie; controllo di completezza; pacchetto per terzi; modelli qualificati.")]),
+           ("8–12","Set minimo per livello; prima le cattive notizie; controllo di completezza; pacchetto per terzi; modelli di documento qualificati.")]),
   en=dict(card="Documents", line="What you read, and what others read.", h1="What do you read, and what not?",
     why="You read a few pages written for a manager. The agents read and check the rest.",
     how="Documents come in three levels. Yours are short, in business language, and open with the bad news: agents run on language models, which tend to please whoever is asking and to play down what went wrong. For auditors and customers there is a separate evidence pack.",
@@ -326,7 +326,7 @@ COMP = {
            ("lens","ai","An omission blocks the document","Like a failed test blocks the work.")],
     rules=[("1–6","Business language; four questions up front; changes first; one page; outcomes, not procedures; every claim with evidence."),
            ("7","An agent with the Product Owner's profile tries to understand the document before delivery."),
-           ("8–12","Minimum set per level; bad news first; completeness check; evidence pack for third parties; qualified templates.")])),
+           ("8–12","Minimum set per level; bad news first; completeness check; evidence pack for third parties; qualified document templates.")])),
  "profili": dict(icon="layers", tone="fw", spec=(9,),
   it=dict(card="Competenze", line="Dove stanno gli esperti che non hai.", h1="Dove stanno gli esperti che non hai?",
     why="Nelle competenze scritte per gli agenti, i Role Profile, verificate una volta per tutte da esperti della tua organizzazione.",
@@ -395,7 +395,7 @@ ORIG = {
         card="Che cosa c'è di nuovo", line="Che cosa è nostro e che cosa riprendiamo da altri.",
         title="Che cosa c'è di nuovo · Eiraman", h1="Che cosa c'è di nuovo in Eiraman?",
         why="Chi conosce il business oggi non ha un metodo per governare l'AI che costruisce per lui. Eiraman nasce per questo.",
-        how_h="Come: mattoni già noti, messi insieme", how_p="Quasi ogni meccanismo di Eiraman esiste già altrove. Li citiamo, e li combiniamo per un destinatario preciso.",
+        how_h="Come: mattoni già noti, messi insieme", how_p="Quasi tutti i meccanismi di Eiraman esistono già altrove. Li citiamo, e li combiniamo per un destinatario preciso.",
         bricks=[("door2", "Delega per reversibilità", "Le scelte che si possono annullare restano agli agenti.", ["bezos", "autonomy"]),
                 ("stamp", "Prova legata alla versione", "Si accetta solo ciò che corrisponde alla versione verificata.", ["slsa", "sase"]),
                 ("layers", "Più candidate e un selettore", "Generare più proposte serve solo se qualcuno sa scegliere.", ["monkeys"]),
@@ -414,7 +414,7 @@ ORIG = {
         card="What's new about it", line="What is ours and what we take from others.",
         title="What's new about it · Eiraman", h1="What is new about Eiraman?",
         why="Those who know the business have no method today to govern the AI that builds for them. Eiraman exists for them.",
-        how_h="How: known building blocks, put together", how_p="Almost every mechanism in Eiraman already exists elsewhere. We cite them and combine them for a specific audience.",
+        how_h="How: known building blocks, put together", how_p="Almost all the mechanisms in Eiraman already exist elsewhere. We cite them and combine them for a specific audience.",
         bricks=[("door2", "Delegation by reversibility", "Choices that can be undone stay with the agents.", ["bezos", "autonomy"]),
                 ("stamp", "Evidence tied to the version", "Only what matches the verified version is accepted.", ["slsa", "sase"]),
                 ("layers", "Several candidates and a selector", "Generating more proposals helps only if someone can choose.", ["monkeys"]),
@@ -558,8 +558,8 @@ COMP["architettura"] = dict(icon="spine", tone="fw", spec=("6bis",),
   it=dict(card="Architettura componibile", line="Prima l'essenziale, poi il resto.", h1="In che ordine si costruisce un'applicazione?",
     why="Con l'AI aggiungere pezzi è facile: senza un ordine si costruisce un patchwork. Come un buon architetto d'impresa, Eiraman parte dall'essenziale.",
     how="L'applicazione si scompone in componenti per funzione, come un corpo: prima la spina dorsale, poi il cervello, poi mani, piedi, occhi e orecchie, infine i capelli, che si possono tagliare.",
-    body=[("spine", "Backbone", "Il nucleo, per primo"), ("brain", "Brain", "La logica e i motori AI"), ("hand", "Hands, Foot, Eyes, Ears", "Le interfacce"), ("feather", "Hairs", "Le funzioni periferiche")],
-    tiles=[("shield", "ai", "Trusted e untrusted", "I compiti del Brain non fidati hanno un controllo deterministico."),
+    body=[("spine", "Backbone", "Il nucleo, per primo"), ("brain", "Brain", "La logica e i motori AI"), ("hand", "Hands, Feet, Eyes, Ears", "Le interfacce"), ("feather", "Hairs", "Le funzioni periferiche")],
+    tiles=[("shield", "ai", "Trusted e untrusted", "I compiti non fidati (untrusted) del Brain hanno un controllo deterministico."),
            ("layers", "fw", "Backlog etichettato", "Ogni workstream porta componente e priorità."),
            ("gear", "fw", "Confine locale ed esterno", "Verso i motori esterni esce solo ciò che il mandato autorizza."),
            ("alert", "deny", "Niente patchwork", "Le interfacce avanzate solo su un nucleo stabile.")],
@@ -571,7 +571,7 @@ COMP["architettura"] = dict(icon="spine", tone="fw", spec=("6bis",),
   en=dict(card="Composable architecture", line="The essentials first, then the rest.", h1="In what order is an application built?",
     why="With AI, adding pieces is easy: without an order you build a patchwork. Like a good enterprise architect, Eiraman starts from the essentials.",
     how="The application is broken into components by function, like a body: first the backbone, then the brain, then hands, feet, eyes and ears, and finally the hair, which can be cut.",
-    body=[("spine", "Backbone", "The core, first"), ("brain", "Brain", "Logic and AI engines"), ("hand", "Hands, Foot, Eyes, Ears", "The interfaces"), ("feather", "Hairs", "Peripheral functions")],
+    body=[("spine", "Backbone", "The core, first"), ("brain", "Brain", "Logic and AI engines"), ("hand", "Hands, Feet, Eyes, Ears", "The interfaces"), ("feather", "Hairs", "Peripheral functions")],
     tiles=[("shield", "ai", "Trusted and untrusted", "Untrusted Brain tasks get a deterministic check."),
            ("layers", "fw", "Labelled backlog", "Each workstream carries its component and priority."),
            ("gear", "fw", "Local and external boundary", "Only what the mandate authorises goes out to external engines."),
@@ -610,12 +610,12 @@ COMP["scoperta"] = dict(icon="bulb", tone="ai", spec=(5,),
 
 # Qualità: i 4 tipi di test DevSecOps
 COMP["qualita"]["it"]["tests_h"] = "I quattro tipi di test (DevSecOps)"
-COMP["qualita"]["it"]["tests"] = [("gear", "ai", "Unit test", "A fine pacchetto, dal tester indipendente; aggiornano sicurezza e prestazioni."),
+COMP["qualita"]["it"]["tests"] = [("gear", "ai", "Unit test", "A fine pacchetto, dal tester indipendente; aggiornano i rapporti su sicurezza e prestazioni."),
     ("log", "ai", "Funzionale con script", "L'agente lancia lo script e registra i log; corregge da solo gli errori banali."),
     ("person", "ai", "Funzionale con utente simulato", "Un agente usa l'applicazione come una persona."),
     ("check", "human", "Collaudo (UAT)", "Una persona svolge il compito; l'AI registra.")]
 COMP["qualita"]["en"]["tests_h"] = "The four kinds of test (DevSecOps)"
-COMP["qualita"]["en"]["tests"] = [("gear", "ai", "Unit test", "At the end of a package, by the independent tester; they update security and performance."),
+COMP["qualita"]["en"]["tests"] = [("gear", "ai", "Unit test", "At the end of a package, by the independent tester; they update the security and performance reports."),
     ("log", "ai", "Functional with script", "The agent runs the script and records the logs; it fixes trivial errors itself."),
     ("person", "ai", "Functional with simulated user", "An agent uses the application as a person would."),
     ("check", "human", "Acceptance (UAT)", "A person performs the task; the AI records.")]
@@ -986,7 +986,7 @@ FWPAGE = {
            rules="Le regole nel metodo", before="Con le persone", after="Con gli agenti", src="Fonte", spec="Guida"),
   diff_h="Perché cambiare qualcosa", diff=[("cycle", "Ritmo di lavoro", "I limiti non sono più il tempo delle persone, ma costo, contesto e quote dei fornitori."),
      ("alert", "Niente buon senso", "Servono confini espliciti: ruoli, guardrail, criteri di arresto."),
-     ("team", "Nessuna armonia da preservare", "Si possono mettere in concorrenza, se il selettore è affidabile."),
+     ("team", "Nessuna armonia da preservare", "Gli agenti si possono mettere in concorrenza, se il selettore è affidabile."),
      ("scale", "Verificatori indipendenti", "Lo stesso modello sbaglia negli stessi punti: chi verifica usa un contesto o un modello diverso, e lavora un livello sopra."),
      ("coin", "Il tempo degli agenti", "Un agente che ripete un compito finisce comunque prima di una persona: nelle scelte di Seniority Digitale contano solo qualità e costo; il tempo conta per gli impegni presi con le persone."),
      ("doc", "Comunicare fra agenti", "I modelli scrivono messaggi lunghi e ogni agente li rilegge per intero: fra loro usano il dialetto degli agenti; ciò che legge una persona resta in linguaggio di business."),
@@ -1036,7 +1036,7 @@ FWPAGE = {
         src=[("NIST SP 800-218 (SSDF)", "https://csrc.nist.gov/pubs/sp/800/218/final"), ("OWASP ASVS", "https://asvs.owasp.org/")],
         before=["Code review umana", "QA manuale"], after=["Unit test indipendenti", "Script e utente simulato", "UAT con te"],
         keep=["Git leggibile, sicurezza fin dal progetto, test automatici.", "Analisi statica, dipendenze, segreti a ogni rilascio."],
-        change=["Testa un agente che non ha costruito, un livello sopra l'esecutore; per sicurezza e dati personali, un modello diverso.", "Un pacchetto si chiude solo con una prova positiva sulla versione esatta."],
+        change=["Il test lo fa un agente che non ha costruito, di un livello sopra l'esecutore; per sicurezza e dati personali, su un modello diverso.", "Un pacchetto si chiude solo con una prova positiva sulla versione esatta."],
         you="Svolge il collaudo finale sul compito di business; nessuna attività tecnica.",
         rules=[("Quattro tipi di test: unit, funzionale con script, funzionale con utente simulato, UAT.", "qualita", "s6"),
                ("Ancore deterministiche: gli agenti interpretano gli esiti, non li sostituiscono.", "qualita", "s6")]),
@@ -1045,7 +1045,7 @@ FWPAGE = {
         src=[],
         before=["Status meeting", "Report lunghi"], after=["Ciclo di governo settimanale", "Una pagina", "Prima le cattive notizie"],
         keep=["Un ritmo fisso di revisione.", "Si decide sui fatti.", "Le cattive notizie salgono per prime."],
-        change=["Gli agenti lavorano in Wave brevi: tu ricevi una sola revisione per ciclo.", "Il riassunto di un agente può essere compiacente: per questo la buona pratica diventa una regola. Ogni report apre con le cattive notizie, e un'omissione rispetto ai registri lo blocca."],
+        change=["Gli agenti lavorano in Wave brevi: tu ricevi una sola revisione per ciclo.", "Il riassunto di un agente può essere compiacente: per questo la buona pratica di aprire con le cattive notizie diventa una regola. Ogni report la applica, e un'omissione rispetto ai registri lo blocca."],
         you="Leggi una pagina e approvi il ciclo successivo.",
         rules=[("Ciclo di governo a cadenza fissa; circa tre decisioni e trenta minuti come riferimento.", "ritmo", "s5"),
                ("Prima le cattive notizie e controllo di completezza bloccante.", "documenti", "s8")]),
@@ -1060,7 +1060,7 @@ FWPAGE["en"] = dict(title="Frameworks rethought · Eiraman", crumb="Frameworks r
            rules="The rules in the method", before="With people", after="With agents", src="Source", spec="Guide"),
   diff_h="Why change anything", diff=[("cycle", "Pace of work", "The limits are no longer people's time, but cost, context and provider quotas."),
      ("alert", "No common sense", "Explicit boundaries are needed: roles, guardrails, stop criteria."),
-     ("team", "No harmony to preserve", "They can be made to compete, if the selector is reliable."),
+     ("team", "No harmony to preserve", "Agents can be made to compete, if the selector is reliable."),
      ("scale", "Independent checkers", "The same model errs in the same places: whoever checks uses a different context or model, and works one level above."),
      ("coin", "Agents' time", "An agent that repeats a task still finishes before a person would: in Digital Seniority choices only quality and cost count; time counts for the commitments made to people."),
      ("doc", "Talking between agents", "Models write long messages and every agent re-reads them in full: among themselves they use the agent dialect; what a person reads stays in business language."),
@@ -1119,7 +1119,7 @@ FWPAGE["en"] = dict(title="Frameworks rethought · Eiraman", crumb="Frameworks r
         src=[],
         before=["Status meetings", "Long reports"], after=["Weekly governance cycle", "One page", "Bad news first"],
         keep=["A fixed review rhythm.", "Decisions rest on facts.", "Bad news travels up first."],
-        change=["Agents work in short Waves: you receive a single review per cycle.", "An agent's summary can be flattering: that is why good practice becomes a rule. Every report opens with the bad news, and an omission against the records blocks it."],
+        change=["Agents work in short Waves: you receive a single review per cycle.", "An agent's summary can be flattering: that is why the good practice of opening with the bad news becomes a rule. Every report follows it, and an omission against the records blocks it."],
         you="Read one page and approve the next cycle.",
         rules=[("Governance cycle at a fixed cadence; about three decisions and thirty minutes as a reference.", "ritmo", "s5"),
                ("Bad news first and a blocking completeness check.", "documenti", "s8")]),
@@ -1295,8 +1295,8 @@ _SW = [
   ("Machines have no common sense: rounds, sources and discard criteria are set up front.", "Agents lack a person's contextual judgement: rounds, sources and discard criteria are set up front."),
   ("Niente buon senso", "Niente giudizio di contesto"),
   ("No common sense", "No contextual judgement"),
-  ("Servono confini espliciti: ruoli, guardrail, criteri di arresto.", "Seguono le istruzioni alla lettera e non capiscono da soli quando escono dallo scopo: servono ruoli, guardrail, criteri di arresto."),
-  ("Explicit boundaries are needed: roles, guardrails, stop criteria.", "They follow instructions literally and do not notice when they drift out of scope: roles, guardrails and stop criteria are needed."),
+  ("Servono confini espliciti: ruoli, guardrail, criteri di arresto.", "Gli agenti seguono le istruzioni alla lettera e non capiscono da soli quando escono dallo scopo: servono ruoli, guardrail, criteri di arresto."),
+  ("Explicit boundaries are needed: roles, guardrails, stop criteria.", "Agents follow instructions literally and do not notice when they drift out of scope: roles, guardrails and stop criteria are needed."),
 ]
 for _a, _b in _SW:
     COMP = _swap(COMP, _a, _b); FWPAGE = _swap(FWPAGE, _a, _b); PRACT = _swap(PRACT, _a, _b); METHOD = _swap(METHOD, _a, _b); HOME4 = _swap(HOME4, _a, _b)
@@ -1413,7 +1413,7 @@ FWPAGE["it"]["fws"][5].update(
             "Il costo nasce da token, motori e tentativi, comprese le proposte scartate: si conta tutto, anche quello che non arriva in consegna.",
             "Ogni Wave ha un tetto di spesa: avviso all'80%, stop al nuovo lavoro al 100%.",
             "Ogni profilo ha un Unit Cost per motore, anche per i motori locali.",
-            "Il riassunto di un agente può essere compiacente: per questo la buona pratica diventa una regola. Ogni report apre con le cattive notizie, e un'omissione rispetto ai registri lo blocca."],
+            "Il riassunto di un agente può essere compiacente: per questo la buona pratica di aprire con le cattive notizie diventa una regola. Ogni report la applica, e un'omissione rispetto ai registri lo blocca."],
     you="Fissi il budget nel mandato e ogni settimana leggi una riga di costi: spesa, costo per risultato accettato, scostamento.",
     rules=[("Ciclo di governo a cadenza fissa; circa tre decisioni e trenta minuti come riferimento.", "ritmo", "s5"),
            ("Tetto di spesa per Wave: avviso all'80%, blocco del nuovo lavoro al 100%; criteri di arresto per spesa nel mandato.", "ritmo", "s5"),
@@ -1432,7 +1432,7 @@ FWPAGE["en"]["fws"][5].update(
             "Cost comes from tokens, engines and attempts, including discarded proposals: everything is counted, even what never gets delivered.",
             "Every Wave has a spending cap: warning at 80%, new work stops at 100%.",
             "Every profile has a Unit Cost per engine, local engines included.",
-            "An agent's summary can be flattering: that is why good practice becomes a rule. Every report opens with the bad news, and an omission against the records blocks it."],
+            "An agent's summary can be flattering: that is why the good practice of opening with the bad news becomes a rule. Every report follows it, and an omission against the records blocks it."],
     you="You set the budget in the mandate and each week read one line of costs: spend, cost per accepted result, drift.",
     rules=[("Governance cycle at a fixed cadence; about three decisions and thirty minutes as a reference.", "ritmo", "s5"),
            ("Spending cap per Wave: warning at 80%, new work blocked at 100%; spending stop criteria in the mandate.", "ritmo", "s5"),
@@ -1658,7 +1658,7 @@ _T(FWPAGE, ["fws", 1, "you"], "Non partecipa a riunioni: riceve una revisione pe
 _T(FWPAGE, ["fws", 1, "rules", 1, 0], "La retrospettiva ottimizza le squadre; i cambi di Decisione salgono al responsabile di business con una SWOT.", "The retrospective optimises teams; Decision changes are escalated to the business owner with a SWOT.")
 _T(FWPAGE, ["fws", 2, "after", 1], "Non si può annullare: decide il responsabile di business", "Cannot be undone: the business owner decides")
 _T(FWPAGE, ["fws", 2, "change", 1], "Un classificatore su un modello diverso stabilisce che cosa sale; nel dubbio, la decisione sale.", "A classifier on a different model determines what is escalated; when in doubt, the decision is escalated.")
-_T(FWPAGE, ["fws", 2, "change", 2], "Si misurano le decisioni non salite che dovevano salire e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
+_T(FWPAGE, ["fws", 2, "change", 2], "Si misurano le decisioni non salite che avrebbero dovuto salire e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
 _T(FWPAGE, ["fws", 2, "you"], "Decide ciò che non si può annullare e le riserve del mandato.", "Decides what cannot be undone and the matters reserved in the mandate.")
 _T(FWPAGE, ["fws", 2, "rules", 1, 0], "Delegate: porte a due vie agli agenti. Do: porte a una via al responsabile di business.", "Delegate: two-way doors to agents. Do: one-way doors to the business owner.")
 _T(FWPAGE, ["fws", 2, "sub"], "Ciò che si può annullare lo decide l'AI Squad; ciò che non si può annullare, il responsabile di business.", "What can be undone is decided by the agent team; what cannot, by the business owner.")
@@ -1723,8 +1723,8 @@ LEVELS["it"]["out"]["items"] = ["Dati particolari (come salute o opinioni) e giu
 LEVELS["en"]["out"]["items"] = ["Special-category data (such as health or opinions) and criminal-record data", "Children's data", "Payments handled in-house",
                                 "Automated decisions about people", "High-risk AI", "Distributed software to be installed",
                                 "Large-scale processing, sector regulations, physical safety and other cases: see the full list"]
-COMP["livelli"]["it"]["how"] = "La classe di un progetto dipende da chi userà il risultato: solo chi lo costruisce, i colleghi, oppure clienti esterni; in modalità bloccante non può superare il livello di chi adotta il metodo, salvo la decisione del Manager umano di eseguire un progetto di classe 1 a livello 0 (Guida §14.2). Prima di iniziare e a ogni ciclo di lavoro un controllo verifica che il progetto resti nella sua classe; nel dubbio, il lavoro si ferma."
-COMP["livelli"]["en"]["how"] = "A project's class depends on who will use the result: only its builder, colleagues, or external customers; in the blocking mode it cannot exceed the level of whoever adopts the method, except by the Human Manager's decision to run a class 1 project at level 0 (Guide §14.2). Before starting and at every work cycle a check verifies that the project stays within its class; when in doubt, work stops."
+COMP["livelli"]["it"]["how"] = "La classe di un progetto dipende da chi userà il risultato: solo chi lo costruisce, i colleghi, oppure clienti esterni. In modalità bloccante la classe non può superare il livello di adozione di chi adotta il metodo, salvo la decisione del Manager umano di eseguire un progetto di classe 1 a livello 0 (Guida §14.2). Prima di iniziare e a ogni ciclo di lavoro un controllo verifica che il progetto resti nella sua classe. Nel dubbio, il lavoro si ferma."
+COMP["livelli"]["en"]["how"] = "A project's class depends on who will use the result: only its builder, colleagues, or external customers. In the blocking mode the class cannot exceed the adoption level of whoever adopts the method, except by the Human Manager's decision to run a class 1 project at level 0 (Guide §14.2). Before starting and at every work cycle a check verifies that the project stays within its class. When in doubt, work stops."
 # 3. Shadow IT: «riduce», non «toglie»
 for _L, _old, _new in (("it", "Togliamo la complessità dei cicli di review architetturali e il rischio di shadow IT.", "Si riducono la complessità dei cicli di review architetturali e il rischio di shadow IT."),
                        ("en", "We remove the complexity of architecture review cycles and the risk of shadow IT.", "The complexity of architecture review cycles and the risk of shadow IT are reduced.")):
@@ -1796,8 +1796,8 @@ USO = {
   what_h="Che cosa vedi nella Vista del Manager",
   what=[("alert", "Prima le cattive notizie", "Prove fallite, rischi, decisioni scadute e soglie di budget superate, in apertura."),
         ("calendar", "Decisioni per te", "Ogni decisione con opzioni, raccomandazione, scadenza e che cosa succede se non rispondi."),
-        ("coin", "Budget", "Spesa sul tetto, con avviso all'80% e blocco al 100%. Ciò che non è misurato resta «sconosciuto»."),
-        ("steps", "Albero del progetto", "I Work Package completati, in corso (con i controlli obbligatori superati sul totale) e da fare, con la stima di costo sui rami. Cliccando un pacchetto vedi deliverable e AI Squad per Role Profile."),
+        ("coin", "Budget", "Spesa rispetto al tetto, con avviso all'80% e blocco al 100%. Ciò che non è misurato resta «sconosciuto»."),
+        ("steps", "Albero del progetto", "I Work Package completati, quelli in corso, con il numero di controlli obbligatori superati sul totale, e quelli da fare; sui rami c'è la stima di costo. Cliccando un pacchetto vedi deliverable e AI Squad per Role Profile."),
         ("doc", "Documenti di progetto", "Mandato, High Level Architectural View, piano, decisioni, rischi e revisioni del ciclo, in linguaggio di business."),
         ("building", "Vista architetturale", "Di quali parti è fatto il prodotto: pagine web, dove stanno i dati, servizi esterni, che cosa esce dall'organizzazione. Senza sistemi operativi né versioni.")],
   tree_h="L'albero del progetto (esempio illustrativo)",
@@ -1822,7 +1822,7 @@ USO = {
   what=[("alert", "Bad news first", "Failed tests, risks, overdue decisions and budget thresholds crossed, at the top."),
         ("calendar", "Decisions for you", "Each decision with options, recommendation, deadline and what happens if you do not answer."),
         ("coin", "Budget", "Spend against the cap, with a warning at 80% and a stop at 100%. What is not measured stays “unknown”."),
-        ("steps", "Project tree", "Work Packages completed, in progress (with the mandatory checks passed over the total) and to do, with the cost estimate on the branches. Click a package to see its deliverables and AI Squad by Role Profile."),
+        ("steps", "Project tree", "Work Packages completed, those in progress, with the number of mandatory checks passed over the total, and those still to do; the branches carry the cost estimate. Click a package to see its deliverables and AI Squad by Role Profile."),
         ("doc", "Project documents", "Mandate, High Level Architectural View, plan, decisions, risks and cycle reviews, in business language."),
         ("building", "Architectural view", "What the product is made of: web pages, where the data lives, external services, what leaves the organisation. No operating systems or versions.")],
   tree_h="The project tree (illustrative example)",
@@ -2010,7 +2010,7 @@ PROGETTI = {
   items=[
    dict(name="NUR", icon="doc", state="sviluppato con Eiraman · in corso",
         short="Un'applicazione che trasforma una richiesta e poche fonti in un documento lungo, verificato e impaginato.",
-        vision="Chi deve produrre un documento lungo e affidabile parte da una richiesta e da un piccolo fascicolo di fonti. NUR lo trasforma in un documento pronto da consegnare, con controlli che bloccano i difetti prima della stampa. Il progetto è stato sviluppato interamente con Eiraman, da zero, senza riusare il codice della versione precedente.",
+        vision="Chi deve produrre un documento lungo e affidabile parte da una richiesta e da un piccolo fascicolo di fonti. NUR li trasforma in un documento pronto da consegnare, con controlli che bloccano i difetti prima della stampa. Il progetto è stato sviluppato interamente con Eiraman, da zero, senza riusare il codice della versione precedente.",
         numbers=[("Work Package", "12", "misurato"), ("decisioni gestite", "13", "misurato"), ("Do al Manager umano", "8", "misurato"),
                  ("decise dagli agenti (Delegate)", "5", "misurato"), ("esecuzioni automatiche", "97", "misurato"),
                  ("interventi del Manager", "7", "misurato"), ("esecuzioni per intervento", "13,9", "misurato"), ("ruoli coinvolti", "5", "misurato")],
@@ -2208,8 +2208,8 @@ HOME7["en"]["blocks"][0] = (HOME7["en"]["blocks"][0][0], HOME7["en"]["blocks"][0
     " With AI, anyone in an organisation can build a small application without knowing what data it handles"
     " or what happens if the computer is stolen. Eiraman makes these risks visible: it classifies the project before building and, for those who use the method for themselves,"
     " reports them in the Security Report at every Wave and every release.")
-_T(METHOD, ["cols", 0, 2], "Il business può già far scrivere software all'AI. Mancano regole su chi decide, su quando un lavoro è concluso e su quanto costa. E chi si costruisce da sé una piccola applicazione spesso non sa quali dati tratta né quali rischi corre. Eiraman rende visibili questi rischi prima di costruire: classifica ogni progetto in base a chi lo userà e ai dati che tratta. Chi usa il metodo per sé riceve un Security Report a ogni Wave e a ogni rilascio. In un'organizzazione, il progetto che supera il livello di adozione consentito si ferma.",
-   "Business can already have AI write software. What is missing are rules on who decides, on when work is finished and on what it costs. And whoever builds a small application for themselves often does not know what data it handles or what risks it carries. Eiraman makes these risks visible before building: it classifies every project by who will use it and by the data it handles. Those who use the method for themselves receive a Security Report at every Wave and every release. In an organisation, a project that exceeds the permitted adoption level stops.")
+_T(METHOD, ["cols", 0, 2], "Il business può già far scrivere software all'AI. Mancano regole su chi decide, su quando un lavoro è concluso e su quanto costa. E chi si costruisce da sé una piccola applicazione spesso non sa quali dati tratta né quali rischi corre. In Eiraman il ruolo del Manager umano comprende la sicurezza: chi delega un compito sa che cosa comporta per sicurezza, privacy e conformità normativa. Glielo dice il metodo prima di costruire, classificando ogni progetto in base a chi lo userà e ai dati che tratta. Chi usa il metodo per sé riceve un Security Report a ogni Wave e a ogni rilascio. In un'organizzazione, di norma, il progetto che supera il livello di adozione qualificato si ferma, salvo una decisione del Manager umano nei casi previsti dalla Guida.",
+   "Business can already have AI write software. What is missing are rules on who decides, when work is finished and what it costs. And whoever builds a small application for themselves often does not know what data it handles or what risks it carries. In Eiraman the Human Manager's role includes security: whoever delegates a task knows what it implies for security, privacy and regulatory compliance. The method tells them before building, by classifying every project by who will use it and by the data it handles. Those who use the method for themselves receive a Security Report at every Wave and every release. In an organisation, a project that exceeds the qualified adoption level normally stops, unless the Human Manager decides otherwise in the cases the Guide allows.")
 # Il metodo si applica a sé stesso (Guida §2 e §15): il testo onesto sullo stato della misura; {v} è la versione della Guida letta dalla build
 METHOD["it"]["measure"] = dict(h="Il metodo si applica a sé stesso",
     p="Eiraman tratta ogni sua regola come un'ipotesi e ne misura gli effetti contro una baseline: gli stessi compiti svolti senza il metodo. Evolve applicandosi a sé stesso: il Manager umano dà la direzione, gli agenti la traducono in Change Request, scelte specifiche e suggerimenti, e il Manager umano decide.",
@@ -2223,36 +2223,36 @@ METHOD["en"]["measure"] = dict(h="The method applies to itself",
 LEVELS["it"]["aware"] = dict(
     h="Che cosa si sa, e quando",
     p="Nel metodo il ruolo del Manager umano si estende alla sicurezza: chi delega un compito ne conosce le implicazioni per sicurezza, privacy e conformità normativa. "
-      "Lo rendono noto la classificazione del progetto e il Security Officer, un ruolo AI di compliance con un proprio Role Profile: "
+      "Le rendono note la classificazione del progetto e il Security Officer, un ruolo AI di compliance con un proprio Role Profile: "
       "con una checklist assegna al progetto una classe all'apertura, a ogni Wave e a ogni cambio di mandato. "
-      "In modalità bloccante la conoscenza arriva prima di costruire, perché il progetto che non rientra si ferma; "
+      "In modalità bloccante la conoscenza arriva prima di costruire, perché il progetto che non rientra nel livello si ferma; "
       "in modalità informativa il Security Officer è silenzioso e la conoscenza arriva con il Security Report.",
     tiles=[("doc", "fw", "Quali dati", "Solo i propri, oppure anche nomi e informazioni di colleghi o clienti."),
            ("globe", "fw", "Dove saranno esposti", "Sul proprio computer, nella rete aziendale o su Internet. Un portatile rubato o un file inoltrato espongono i dati che contengono.")],
     ex="Per esempio, un foglio turni del reparto che registra il motivo delle assenze tratta dati dei colleghi; se il motivo è una malattia, sono dati delle categorie particolari di dati personali: in modalità bloccante il progetto è escluso dal metodo a qualunque livello, in modalità informativa il caso è registrato nel Security Report.",
-    modes_p="Che cosa succede quando il controllo trova un rischio dipende dalla modalità. Il Manager umano può sceglierla all'apertura del progetto; se non sceglie valgono i predefiniti. Vale per tutto il progetto.",
+    modes_p="Che cosa succede quando il controllo trova un rischio dipende dalla modalità. Il Manager umano può sceglierla all'apertura del progetto. Se non la sceglie, vale la modalità predefinita. La modalità vale per tutto il progetto.",
     modes=[("doc", "fw", "Modalità informativa", "Il controllo non ferma il lavoro: registra la classe e ogni rilievo nel Security Report, che arriva con ogni rilascio. La scelta di procedere resta al Manager umano, che ne risponde. È la modalità predefinita quando si usa il metodo per conto proprio."),
-           ("lock", "fw", "Modalità bloccante", "Il progetto che supera il livello qualificato si ferma, salvo la decisione del Manager umano (§14.2); si ferma anche il progetto fuori perimetro e, nel dubbio, è trattato come fuori perimetro (vedi «" + LEVELS["it"]["out"]["h"] + "»). È la modalità predefinita in ogni altro caso: contesti di lavoro e di organizzazione, o dubbio sul contesto. Le regole dell'organizzazione possono imporla.")],
+           ("lock", "fw", "Modalità bloccante", "Il progetto che supera il livello qualificato si ferma, salvo la decisione del Manager umano (§14.2); si ferma anche il progetto fuori perimetro; nel dubbio, il progetto si considera fuori perimetro (vedi «" + LEVELS["it"]["out"]["h"] + "»). È la modalità predefinita in ogni altro caso: contesti di lavoro e di organizzazione, o dubbio sul contesto. Le regole dell'organizzazione possono imporla.")],
     note="Il controllo classifica il progetto: non protegge i dati nell'uso quotidiano e non sostituisce un parere legale.")
 LEVELS["en"]["aware"] = dict(
     h="What is known, and when",
     p="In the method the Human Manager's role extends to security: whoever delegates a task knows its implications for security, privacy and regulatory compliance. "
       "The classification of the project and the Security Officer make them known. The Security Officer is an AI compliance role with its own Role Profile: "
       "using a checklist, it assigns the project a class when the project opens, at every Wave and at every change of mandate. "
-      "In the blocking mode this knowledge comes before building, because a project that does not fit is stopped; "
+      "In the blocking mode this knowledge comes before building, because a project that does not fit the level is stopped; "
       "in the informative mode the Security Officer is silent and the knowledge comes with the Security Report.",
     tiles=[("doc", "fw", "What data", "Only one's own, or also names and information about colleagues or customers."),
            ("globe", "fw", "Where it will be exposed", "On one's own computer, on the company network or on the Internet. A stolen laptop or a forwarded file exposes the data it contains.")],
     ex="For example, a department shift sheet that records the reason for absences handles colleagues' data; if the reason is an illness, it is special-category data: in the blocking mode the project is excluded from the method at any level, in the informative mode the case is recorded in the Security Report.",
-    modes_p="What happens when the check finds a risk depends on the mode. The Human Manager may choose it when the project opens; if none is chosen, the defaults apply. It holds for the whole project.",
+    modes_p="What happens when the check finds a risk depends on the mode. The Human Manager may choose it when the project opens. If none is chosen, the default mode applies. The mode holds for the whole project.",
     modes=[("doc", "fw", "Informative mode", "The check does not stop the work: it records the class and every finding in the Security Report, which comes with every release. Proceeding remains the Human Manager's choice, and the Human Manager answers for it. It is the default when the method is used for oneself."),
-           ("lock", "fw", "Blocking mode", "A project that exceeds the qualified level is stopped, except by the Human Manager's decision (§14.2); a project that is out of scope is also stopped and, when in doubt, is treated as out of scope (see \u201c" + LEVELS["en"]["out"]["h"] + "\u201d). It is the default in every other case: work and organisational contexts, or doubt about the context. The organisation's rules may impose it.")],
+           ("lock", "fw", "Blocking mode", "A project that exceeds the qualified level is stopped, except by the Human Manager's decision (§14.2); a project that is out of scope is also stopped; when in doubt, a project is considered out of scope (see \u201c" + LEVELS["en"]["out"]["h"] + "\u201d). It is the default in every other case: work and organisational contexts, or doubt about the context. The organisation's rules may impose it.")],
     note="The check classifies the project: it does not protect data in daily use and is not a substitute for legal advice.")
 # La classificazione ferma il progetto solo in modalità bloccante (Guida §14, Classification mode)
 LEVELS["it"]["out"]["p"] = "Ci sono casi in cui il rischio è troppo alto per costruire senza specialisti dedicati. In modalità bloccante il metodo si ferma qui, a qualunque livello; in modalità informativa il caso è registrato nel Security Report."
 LEVELS["en"]["out"]["p"] = "In some cases the risk is too high to build without dedicated specialists. In the blocking mode the method stops here, at any level; in the informative mode the case is recorded in the Security Report."
-COMP["livelli"]["it"]["how"] = COMP["livelli"]["it"]["how"].replace("nel dubbio, il lavoro si ferma.", "in modalità bloccante, nel dubbio, il lavoro si ferma; in modalità informativa il controllo registra e non ferma.")
-COMP["livelli"]["en"]["how"] = COMP["livelli"]["en"]["how"].replace("when in doubt, work stops.", "in the blocking mode, when in doubt, work stops; in the informative mode the check records and does not stop.")
+COMP["livelli"]["it"]["how"] = COMP["livelli"]["it"]["how"].replace("Nel dubbio, il lavoro si ferma.", "In modalità bloccante, nel dubbio, il lavoro si ferma. In modalità informativa il controllo registra e non ferma.")
+COMP["livelli"]["en"]["how"] = COMP["livelli"]["en"]["how"].replace("When in doubt, work stops.", "In the blocking mode, when in doubt, work stops. In the informative mode the check records and does not stop.")
 assert "informativa" in COMP["livelli"]["it"]["how"] and "informative" in COMP["livelli"]["en"]["how"]
 _T(COMP["livelli"], ["rules", 3, 1], "Fuori (modalità bloccante): dati particolari (come salute) o giudiziari, minori, pagamenti nel codice, AI ad alto rischio, NIS2, software distribuito.",
    "Out (blocking mode): special-category (such as health) or criminal data, minors, payments in the code, high-risk AI, NIS2, distributed software.")

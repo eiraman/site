@@ -28,15 +28,18 @@ meaning changes. Kit unchanged (0.12.0, sha256 `19ff557e…`). Pinned inputs unc
 
 - Method page, "Why it exists" (`metodo.html`, `en/method.html`): the paragraph is rewritten in concrete terms (who decides, when work is
   finished, what it costs; the data and risks of a small application built by oneself; classification before building; Security Report
-  for personal use; a project above the permitted adoption level stops in an organisation). The twin sentence on the home page ends in
+  for personal use; in an organisation a project above the qualified adoption level normally stops, unless the Human Manager decides
+  otherwise in the cases the Guide allows). The twin sentence on the home page ends in
   the same terms ("Eiraman makes these risks visible: it classifies the project before building and ... reports them in the Security Report").
 - Rename: the levels of Guide §14 are called "Adoption levels" (Italian "Livelli di adozione", the Guide's own name) in the navigation, the
   card, the page title, headings, pager and breadcrumb, the method overview and the "Scope and risk management" cards; this replaces
   "Levels" and "Applicability levels". File names, URLs, dictionary keys and anchors are unchanged. Digital Seniority levels,
   documentation levels, test levels and "risk level" keep their names.
-- Italian grammar and syntax proofreading: 6 fixes in 5 sentences (a parenthesis that makes the Project tree sentence parseable; "dai tuoi veri"
-  without a noun, in two places; "nei livelli" made explicit as Digital Seniority choices; "La Scoperta" capitalised; a repeated subject in the
-  business owner's role; "in lavoro e organizzazione" calque). English changed in 3 of them that had the same defect.
+- Italian grammar and syntax proofreading after an independent review: 32 Italian sentences changed (agreement and pronouns, a calque,
+  subjects made explicit, over-long chained sentences split, ambiguous wording clarified, "modo" to "modalità"), and 18 English
+  sentences changed where they had the same defect. The label "Hands, Foot, Eyes, Ears" is now "Hands, Feet, Eyes, Ears" on both
+  language pages (the Italian description already said "piedi"). No rule changes. The kit README text in `generator/build.py` is
+  deliberately unchanged, so the kit stays byte-identical.
 - `SITE_VERSION` 0.13.1 in `generator/build.py`; the versions page lists site 0.13.1.
 
 ## [0.13.0] - 2026-12-05
