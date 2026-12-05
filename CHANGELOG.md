@@ -29,14 +29,14 @@ unchanged. The texts rendered from the Guide and from the registry are not touch
 - English text: the Italian word in "Manager umano gates" (Frameworks page, Design Thinking) is now "Human Manager gates".
 - English text: the unbalanced sentence "it brings to the person spending above the cap, changes of what was asked…" (Versions
   page) now reads "it brings to the person any spending above the cap, any change of what was asked…", as the Italian does.
-- Role Profiles page: the AI Coordinator card said "livello alto" / "senior tier" next to Seniority SD1, contradicting the text of
-  the same card ("lavora alla base (SD1)"); it now says "livello base" / "base tier".
+- Role Profiles page, content fix (leftover of CR-033, which moved the AI Coordinator card to SD1): the card still said "livello alto" /
+  "senior tier" next to Seniority SD1, contradicting its own text ("lavora alla base (SD1)"); it now says "livello base" / "base tier".
 - Italian and English texts that did not match: the "What's new about it" button (EN "Pilot data", IT "I progetti sviluppati con il
   metodo") is now "Projects developed with the method" in English; the home flow and the "Come usarlo" guide say "AI Design Thinking" in
   both languages (the Italian had "Design Thinking AI"); the Versions news "Una piramide di competenza digitale" now names the
   Digital Seniority like the English title does.
 - Consistent terms: "AI coordinator" → "AI Coordinator"; "work package" → "Work Package" (AI Squads page); "Manager view" and
-  "Manager's View" → "Manager View" (English, all pages); "unit cost" and "costo unitario" → "Unit Cost" (Frameworks page).
+  "Manager's View" → "Manager View" (English, all pages, start-up prompt included); "unit cost" and "costo unitario" → "Unit Cost" (Frameworks page).
 - Spelling and punctuation: "a se stesso" → "a sé stesso" (Versions page); English quotation marks “…” instead of «…» and "…" in the
   Versions, Method and Author pages.
 
@@ -44,8 +44,6 @@ unchanged. The texts rendered from the Guide and from the registry are not touch
 
 - Method page: the sentence on the ownership of Scrum, Design Thinking and TOGAF® was printed twice (under the practices table and
   in the closing note); it stays under the table.
-- Security page: "What is forbidden must be blocked by the environment, not by the agent" was in the page claim and again in the
-  introduction of "How it works"; it stays in the claim.
 - Principles page: "Every rule of the method derives from one of these principles" repeated the page claim; the introduction keeps
   only the rule on practices that contradict a principle.
 - Levels page: the sentence "the more people use the result, the more safeguards are required" repeated the page claim directly
