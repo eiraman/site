@@ -1794,8 +1794,8 @@ USO = {
          ("stamp", "Approva il mandato", "Il Coordinatore AI ti propone in una pagina classe, budget, deleghe e riserve. Finché non lo approvi, nessun lavoro esecutivo parte."),
          ("manager", "Governa dalla Vista", "Il Coordinatore AI apre la Vista del Manager e la aggiorna mentre lavora. Rispondi alle decisioni nella chat della sessione.")],
   what_h="Che cosa vedi nella Vista del Manager",
-  what=[("alert", "Prima le cattive notizie", "Prove fallite, rischi, decisioni scadute e soglie di budget superate, in apertura."),
-        ("calendar", "Decisioni per te", "Ogni decisione con opzioni, raccomandazione, scadenza e che cosa succede se non rispondi."),
+  what=[("alert", "In evidenza", "Da una a quattro notizie, in ordine di valore: una decisione che serve a te, con la scadenza e che cosa succede se non rispondi; una cattiva notizia; l'avanzamento; una decisione presa dal Manager AI."),
+        ("calendar", "Il resto in breve e lo storico", "Un riassunto di al massimo 300 parole, solo se c'è altro. L'elenco completo, con le tue decisioni, sta nello storico, a un clic."),
         ("coin", "Budget", "Spesa rispetto al tetto, con avviso all'80% e blocco al 100%. Ciò che non è misurato resta «sconosciuto»."),
         ("steps", "Albero del progetto", "I Work Package completati, quelli in corso, con il numero di controlli obbligatori superati sul totale, e quelli da fare; sui rami c'è la stima di costo. Cliccando un pacchetto vedi deliverable e AI Squad per Role Profile."),
         ("doc", "Documenti di progetto", "Mandato, High Level Architectural View, piano, decisioni, rischi e revisioni del ciclo, in linguaggio di business."),
@@ -1805,7 +1805,7 @@ USO = {
   own_h="La forma della vista la decidi tu",
   own=["La Vista del Manager è un punto di partenza, non un modello obbligato. In logica Scrum, ogni progetto e ogni manager decidono la forma degli artefatti che usano per il controllo.",
        "Puoi chiedere al Coordinatore AI di aggiungere, togliere o riorganizzare sezioni, indicatori e documenti nel ciclo di sviluppo e controllo dell'applicazione. La scelta si registra come una delle decisioni di progetto.",
-       "Restano fermi i contenuti minimi del metodo: le cattive notizie in apertura, le decisioni con scadenza, il budget e lo stato di ogni pacchetto."],
+       "Restano fermi i contenuti minimi del metodo: le cattive notizie in evidenza, le decisioni con scadenza, il budget e lo stato di ogni pacchetto."],
   state="Il kit di avvio è in qualificazione nel progetto pilota: il Role Profile del Coordinatore AI resta una bozza finché un revisore esperto non lo qualifica.",
   back="Leggi il metodo"),
  "en": dict(
@@ -1819,8 +1819,8 @@ USO = {
          ("stamp", "Approve the mandate", "The AI Coordinator proposes, on one page, class, budget, delegations and reserved matters. Until you approve it, no execution work starts."),
          ("manager", "Govern from the View", "The AI Coordinator opens the Manager View and keeps it updated while it works. You answer decisions in the session chat.")],
   what_h="What you see in the Manager View",
-  what=[("alert", "Bad news first", "Failed tests, risks, overdue decisions and budget thresholds crossed, at the top."),
-        ("calendar", "Decisions for you", "Each decision with options, recommendation, deadline and what happens if you do not answer."),
+  what=[("alert", "In evidence", "One to four items, ranked by value: a decision you need to take, with the deadline and what happens if you do not answer; bad news; progress; a decision the AI Manager took."),
+        ("calendar", "The rest in brief, and the history", "A summary of at most 300 words, only when there is something else. The full list, with your decisions, is on the history page, one click away."),
         ("coin", "Budget", "Spend against the cap, with a warning at 80% and a stop at 100%. What is not measured stays “unknown”."),
         ("steps", "Project tree", "Work Packages completed, those in progress, with the number of mandatory checks passed over the total, and those still to do; the branches carry the cost estimate. Click a package to see its deliverables and AI Squad by Role Profile."),
         ("doc", "Project documents", "Mandate, High Level Architectural View, plan, decisions, risks and cycle reviews, in business language."),
@@ -1830,7 +1830,7 @@ USO = {
   own_h="You decide the shape of the view",
   own=["The Manager View is a starting point, not a mandatory template. In Scrum terms, every project and every manager decide the shape of the artefacts they use for control.",
        "You can ask the AI Coordinator to add, remove or rearrange sections, indicators and documents within the application's development and control cycle. The choice is recorded as one of the project decisions.",
-       "The method's minimum content stays fixed: bad news first, decisions with a deadline, the budget and the state of every package."],
+       "The method's minimum content stays fixed: bad news in evidence, decisions with a deadline, the budget and the state of every package."],
   state="The start-up kit is being qualified in the pilot project: the AI Coordinator's Role Profile remains a draft until an expert reviewer qualifies it.",
   back="Read the method"),
 }
@@ -1889,8 +1889,8 @@ GUIDE = {
                ("Finché non approvi, non parte nessun lavoro esecutivo. Il silenzio non vale mai come approvazione.", None)]),
    dict(t="Governa dalla Vista", screen="vista", wtitle="Vista del Manager",
         items=[("Il Coordinatore AI apre la Vista del Manager e la aggiorna mentre lavora.", None),
-               ("In alto trovi le cattive notizie e le decisioni che ti aspettano, ciascuna con una scadenza.", None),
-               ("Rispondi alle decisioni in chat, per esempio «Do-03: scelgo A». Nell'albero segui avanzamento e costi; nei documenti trovi mandato, architettura e piano.", None)])]),
+               ("In alto, in evidenza, trovi da una a quattro notizie: le decisioni che ti aspettano, ciascuna con una scadenza, e le cattive notizie.", None),
+               ("Rispondi alle decisioni in chat, per esempio «Do-03: scelgo A». Nell'albero segui avanzamento e costi; nei documenti trovi mandato, architettura e piano; nello storico, l'elenco completo.", None)])]),
  "en": dict(
   hint="Hover over a step, or tap it, to open the operational guide.",
   close="Close the guide", copy="Copy", copied="Copied", dl="Download the package manually (Role Profiles CC BY 4.0, code Apache 2.0)",
@@ -1924,8 +1924,8 @@ GUIDE = {
                ("Until you approve, no execution work starts. Silence never counts as approval.", None)]),
    dict(t="Govern from the View", screen="vista", wtitle="Manager View",
         items=[("The AI Coordinator opens the Manager View and keeps it updated while it works.", None),
-               ("At the top you find bad news and the decisions waiting for you, each with a deadline.", None),
-               ("Answer decisions in the chat, for example “Do-03: I choose A”. Follow progress and costs in the tree; the documents hold mandate, architecture and plan.", None)])]),
+               ("At the top, in evidence, you find one to four items: the decisions waiting for you, each with a deadline, and bad news.", None),
+               ("Answer decisions in the chat, for example “Do-03: I choose A”. Follow progress and costs in the tree; the documents hold mandate, architecture and plan; the history page holds the full list.", None)])]),
 }
 
 # ---------- ROLE PROFILE (pagina pubblica) ----------

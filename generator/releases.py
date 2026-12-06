@@ -12,12 +12,12 @@ LATEST_GUIDE = "1.0.0-rc.8"
 
 # Versions of the artefacts in each release (rc.7: CR-041, 28 November 2026).
 ARTEFACTS = {
-    "rc.8": [  # (key, version, state): CR-047, 5 December 2026; "tools" is the tools repository (unchanged, TOOLS_REF 0.6.2), the three scripts are the copies kept in the registry
+    "rc.8": [  # (key, version, state): CR-047, 5 December 2026; registry, coordinator, manager_ai, site and kit updated on 6 December 2026 by CR-052 (executive Manager View); "tools" is the tools repository (unchanged, TOOLS_REF 0.6.2), the three scripts are the copies kept in the registry
         ("guide", "1.0.0-rc.8", ""), ("guide_it", "1.0.0-rc.8+it.1", ""),
-        ("registry", "0.13.0", ""), ("coordinator", "0.22.0", ""), ("manager_ai", "0.6.0", ""), ("scrum_master", "0.4.2", ""),
+        ("registry", "0.14.0", ""), ("coordinator", "0.23.0", ""), ("manager_ai", "0.7.0", ""), ("scrum_master", "0.4.2", ""),
         ("seniority", "0.5.2", ""), ("wire", "0.6.0", ""), ("tools", "0.6.2", ""),
         ("passo", "0.9.0", ""), ("registra_agente", "0.5.0", ""), ("valida_wire", "0.7.0", ""), ("framework", "0.4.0", ""),
-        ("site", "0.13.1", ""), ("kit", "0.12.0", ""),
+        ("site", "0.14.0", ""), ("kit", "0.13.0", ""),
     ],
     "rc.7": [  # (key, version, state)
         ("guide", "1.0.0-rc.7", ""), ("guide_it", "1.0.0-rc.7+it.1", ""),
@@ -69,7 +69,9 @@ RELEASES = [
                  ("Meno messaggi per te, e una prova d'uso",
                   "Fuori dalla Vista del Manager, il Manager AI ti scrive solo per una decisione riservata a te, a fine fase o per un incidente. Quando un criterio di accettazione è un tuo giudizio d'uso, la prima consegna è una breve prova per te."),
                  ("Rilettura del testo",
-                  "Refusi e ripetizioni corretti nella Guida e nel sito, senza cambiare il significato.")],
+                  "Refusi e ripetizioni corretti nella Guida e nel sito, senza cambiare il significato."),
+                 ("La Vista del Manager diventa executive",
+                  "La Vista ha due sole parti: «In evidenza», da una a quattro notizie in ordine di valore (una decisione che serve a te, una cattiva notizia, l'avanzamento con la spesa sul tetto, una decisione presa dal Manager AI), e «Il resto in breve», al massimo 300 parole. L'elenco completo, con ogni iniziativa del Manager AI e le tue decisioni, sta in una pagina di storico, a un clic. Lo strumento rifiuta una Vista fuori forma e non scrive nulla.")],
              en=[("Whoever continues receives what whoever closes leaves",
                   "Every Work Package, and Discovery, proof of concept and Design, close with a handover abstract, a summary of the handover in a fixed format, and the tools check that no field is empty. Whoever opens a Work Package declares which others it depends on, and the tools put their abstracts into the work order of the agents that continue."),
                  ("The memory of the project",
@@ -83,7 +85,9 @@ RELEASES = [
                  ("Fewer messages to you, and a trial of use",
                   "Outside the Manager View, the AI Manager writes to you only for a decision reserved to you, at a phase closure or on an incident. When an acceptance criterion is your own judgment of use, the first delivery is a short trial for you."),
                  ("Proofreading",
-                  "Typos and repetitions corrected in the Guide and on the site, with no change of meaning.")])),
+                  "Typos and repetitions corrected in the Guide and on the site, with no change of meaning."),
+                 ("The Manager View becomes executive",
+                  "The View has two parts only: “In evidenza” (In evidence), one to four items ranked by value (a decision you need to take, bad news, progress with spend against the cap, a decision the AI Manager took), and “Il resto in breve” (The rest in brief), at most 300 words. The full list, with every initiative of the AI Manager and your decisions, is on a history page, one click away. The tool refuses a View that is out of form and writes nothing.")])),
     dict(id="rc.7", guide="1.0.0-rc.7", date="2026-11-28", state="",
          intro=dict(it="Settima release candidate della Guida, con i cambiamenti dal 27 novembre in poi. Non è misurata.",
                     en="Seventh release candidate of the Guide, with the changes made from 27 November onwards. It is not measured."),
@@ -161,7 +165,7 @@ PAGE = dict(
 CHANGELOG_URL = "https://github.com/eiraman/guide/blob/main/CHANGELOG.md"
 
 # AI Manager and Eiraman Wire on the method page (CR-041, "Dai spazio al manager AI e Wire nei metodi").
-# Source: Role Profile governo/manager-ai 0.6.0 and _dialetto/WIRE.md 0.6.0 of the registry 0.13.0. Vendor-neutral; no measured benefit is claimed.
+# Source: Role Profile governo/manager-ai 0.7.0 and _dialetto/WIRE.md 0.6.0 of the registry 0.14.0. Vendor-neutral; no measured benefit is claimed.
 MGRWIRE = dict(
     it=dict(
         id="manager-ai-wire", tag="Delega e linguaggio", h="Il Manager AI e il linguaggio tra gli agenti",
@@ -171,7 +175,7 @@ MGRWIRE = dict(
                  what="Un agente che rappresenta il Manager umano dentro il progetto: è l'unico a parlare con te, scrive per te la Vista del Manager senza il gergo del metodo e decide in tua vece entro il mandato. Fuori dalla Vista del Manager ti scrive solo per una decisione riservata a te, a fine fase o per un incidente.",
                  why="Perché è la delega di un manager: a un vice si danno priorità e non procedure, e si chiede il rendiconto. Così il tuo tempo, che è quello che conta, viene speso solo per ciò che richiede il tuo intervento.",
                  does="Il suo unico vincolo sono quattro leggi in ordine di priorità: completare il compito nel miglior modo che il contesto consente (le informazioni ricevute, la sicurezza scelta, il budget); contare il tempo della persona e non quello degli agenti; contenere la spesa; seguire il metodo. Tutto il resto ne discende. Per la prima legge porta a te la spesa oltre il tetto, ogni cambio di ciò che hai chiesto o della sicurezza scelta e la Visione quando l'esito della Scoperta non è «convergente»; le altre decisioni, anche le porte a una via, le prende lui entro il mandato e le registra come sue, con la legge applicata. Quando il processo sbaglia chiede al Coordinatore AI una deroga (anticipare, rinviare o ripetere un'azione, indicando legge e motivo); il Coordinatore la esegue e la registra.",
-                 not_="Per la quarta legge fa seguire il metodo e non ne modifica script, schede e profili. Per la prima legge una deroga non alza il tetto di spesa né cambia la sicurezza scelta da te, e un controllo di sicurezza sbagliato si ripete. Per la terza non fa rifare il lavoro già verificato in assenza di un'anomalia concreta. Per la seconda non ti porta ciò che può decidere da sé entro il mandato, e riporta ogni sua iniziativa nella Vista del Manager."),
+                 not_="Per la quarta legge fa seguire il metodo e non ne modifica script, schede e profili. Per la prima legge una deroga non alza il tetto di spesa né cambia la sicurezza scelta da te, e un controllo di sicurezza sbagliato si ripete. Per la terza non fa rifare il lavoro già verificato in assenza di un'anomalia concreta. Per la seconda non ti porta ciò che può decidere da sé entro il mandato, e riporta ogni sua iniziativa nello storico, collegato dalla Vista del Manager."),
             dict(ic="doc", tone="fw", h="Eiraman Wire", cands="Che cos'è",
                  what="Il dialetto con cui gli agenti si scrivono: un formato fisso e conciso per ordini di lavoro, rapporti e verdetti, con campi nominati e un controllo automatico prima della consegna.",
                  why="Perché in un'azienda i colleghi che lavorano insieme usano un gergo breve e comune, e perché ogni agente rilegge per intero ciò che riceve: messaggi più corti costano meno. Un messaggio non conforme viene respinto.",
@@ -186,7 +190,7 @@ MGRWIRE = dict(
                  what="An agent that represents the Human Manager inside the project: it is the only one that talks to you, writes the Manager View for you without method jargon, and decides in your place within the mandate. Outside the Manager View it writes to you only for a decision reserved to you, at a phase closure or on an incident.",
                  why="Because it is a manager's delegation: a deputy is given priorities, not procedures, and an account is asked for. Your time, which is what counts, is spent only on what needs you.",
                  does="Its only constraint is four laws in order of priority: complete the task in the best way the context allows (the information received, the security chosen, the budget); count the person's time, not the agents'; keep spending down; follow the method. Everything else follows from them. Under the first law it brings to you spending above the cap, any change of what you asked or of the security you chose, and the Vision when the Discovery outcome is not “convergent”; the other decisions, one-way doors included, it takes itself within the mandate and records as its own, with the law applied. When the process goes wrong it asks the AI Coordinator for a derogation (bring forward, postpone or repeat an action, naming the law and the reason); the Coordinator executes and records it.",
-                 not_="Under the fourth law it has the method followed and does not change its scripts, cards and profiles. Under the first law a derogation does not lift the spending cap or change the security you chose, and a wrong security check is repeated. Under the third it does not have verified work redone without a concrete anomaly. Under the second it does not bring to you what it can decide itself within the mandate, and it reports each of its initiatives in the Manager View."),
+                 not_="Under the fourth law it has the method followed and does not change its scripts, cards and profiles. Under the first law a derogation does not lift the spending cap or change the security you chose, and a wrong security check is repeated. Under the third it does not have verified work redone without a concrete anomaly. Under the second it does not bring to you what it can decide itself within the mandate, and it reports each of its initiatives in the history page linked from the Manager View."),
             dict(ic="doc", tone="fw", h="Eiraman Wire", cands="What it is",
                  what="The dialect agents use to write to each other: a fixed, concise format for work orders, reports and verdicts, with named fields and an automatic check before delivery.",
                  why="Because colleagues working together in a company use a short shared jargon, and because every agent re-reads in full what it receives: shorter messages cost less. A non-conforming message is rejected.",

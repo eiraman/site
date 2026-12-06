@@ -18,6 +18,23 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-06
+
+Scope: Change Request CR-052 of the method project (executive Manager View: at most four items in evidence, a summary of at most 300 words, the complete list on a history page; requested by the Human Manager). Site bump: MINOR (content: texts and Versions page news). Kit bumped to 0.13.0 (MINOR, VERSIONING §2.4): it embeds the registry 0.14.0, with the AI Coordinator profile 0.23.0 (`vista_manager.py` 0.5.0) and the AI Manager profile 0.7.0; sha256 `4705223f…`. The Guide is unchanged (1.0.0-rc.8, `guide.ref` unchanged). Pinned inputs changed: `profiles.ref` is the commit of eiraman/role-profiles 0.14.0 (`24b103a`, was 0.13.0 `c8b6f2e`).
+
+### Changed (CR-052)
+
+- `profiles.ref`: commit `24b103a`, registry 0.14.0 (the kit content changes through it: executive form of the Manager View, `vista_manager.py` 0.5.0 that refuses a View out of form and lays out `storico.html`, history file `eiraman/vista/storico.md`; details in `controllore/CHANGELOG.md` and `role-profiles/CHANGELOG.md` inside the kit).
+- `generator/build.py`: `SITE_VERSION` 0.14.0 and `KIT_VERSION` 0.13.0; the comment on `valida_wire.py` cites registry 0.14.0 (the script is unchanged, 0.7.0). The generator code and the start prompt of `LEGGIMI.md` are unchanged.
+- `generator/releases.py`: in the "rc.8" row of the artefact versions, registry 0.14.0, AI Coordinator 0.23.0, AI Manager 0.7.0, site 0.14.0, kit 0.13.0 (updated in place on 6 December 2026, CR-052; `RC8_DATE` unchanged); the source comment of the AI Manager card cites profile 0.7.0 and registry 0.14.0.
+- Page "How to use it" (`come-usarlo.html`, `en/how-to-use.html`), "What you see in the Manager View": the first two items ("Bad news first", "Decisions for you") become "In evidence" (one to four items ranked by value) and "The rest in brief, and the history" (summary of at most 300 words; the full list on the history page). The "Budget", "Project tree", "Project documents" and "Architectural view" items are unchanged. In the same page the minimum content of the view reads "bad news in evidence" instead of "bad news first/at the top", and the "Govern from the View" step says that the top of the View holds one to four items and that the history page holds the full list.
+- Versions page, AI Manager card: the AI Manager reports its initiatives "in the history page linked from the Manager View" (was: "in the Manager View"), in both languages.
+
+### Added (CR-052)
+
+- Versions page (`versioni.html`, `en/versions.html`), news of rc.8: one item, "The Manager View becomes executive" ("La Vista del Manager diventa executive"), in both languages. No measured benefit is claimed.
+- `kit/CHANGELOG.md`: entry [0.13.0].
+
 ## [0.13.1] - 2026-12-06
 
 Scope: Change Request CR-050 of the method project (owner's request on the site text: the "Why it exists" paragraph says nothing

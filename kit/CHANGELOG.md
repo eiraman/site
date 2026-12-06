@@ -22,6 +22,14 @@ says so.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-06
+
+Site 0.14.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Request CR-052 of the method project. MINOR (VERSIONING §2.4): the kit carries a new form of a document and new tool behaviour. The kit bundles the Guide 1.0.0-rc.8 (+it.1) and the registry 0.14.0 (AI Coordinator 0.23.0 with `vista_manager.py` 0.5.0; AI Manager 0.7.0; the other profiles, `passo.py` 0.9.0, `registra_agente.py` 0.5.0, `valida_wire.py` 0.7.0 and Wire 0.6.0 unchanged); sha256 `4705223f…`.
+
+### Changed
+- The kit content comes from the pinned registry; the generator (`build_kit`) and the start prompt of `LEGGIMI.md` are unchanged. New in the kit through the registry: the Manager View has two sections only, "In evidenza" (one to four items ranked by value) and "Il resto in breve" (at most 300 words); the full list moves to the history file `eiraman/vista/storico.md`, always linked from the View; `tools/vista_manager.py` refuses a View out of form (nothing is written), lays out `storico.html`, and still lays out a View in the previous form with a notice (details in `controllore/CHANGELOG.md` and `role-profiles/CHANGELOG.md` inside the kit).
+- `manifest.json`, `kit.bundled`: `registry` 0.14.0, `ai_coordinator_profile` 0.23.0 (the Guide fields are unchanged).
+
 ## [0.12.0] - 2026-12-05
 
 Site 0.13.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Request CR-047 of the method project. MINOR (VERSIONING §2.4): the kit carries new obligations in the profiles and tools of the registry. The kit bundles the Guide 1.0.0-rc.8 (+it.1) and the registry 0.13.0 (AI Coordinator 0.22.0 with `passo.py` 0.9.0, `registra_agente.py` 0.5.0 and `valida_wire.py` 0.7.0; AI Manager 0.6.0; Wire 0.6.0; AI Scrum Master 0.4.2). The pins are the commits of `eiraman/guide` and `eiraman/role-profiles` published with this release (publication order: guide, role-profiles, site).

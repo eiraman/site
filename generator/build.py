@@ -29,8 +29,8 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.13.1"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
-KIT_VERSION = "0.12.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
+SITE_VERSION = "0.14.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+KIT_VERSION = "0.13.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
 LOGO = os.environ.get("EIRAMAN_BRAND") or os.path.join(ROOT, "brand")
@@ -1289,7 +1289,7 @@ def build_kit():
         files.append((os.path.join(ctrl, n), n))
     # CR-033/CR-035: every tool of controllore/tools/ goes to tools/ of the project: Manager View paginator, write permissions, environment check before and after every
     # agent start (Wire format, run record), next step and end-of-turn check of the AI Coordinator, AI Manager checks, and
-    # valida_wire.py (the registry's own copy, 0.7.0 in registry 0.13.0; the tools repository is at 0.6.2; kept in the registry because the site does not read that repository)
+    # valida_wire.py (the registry's own copy, 0.7.0 in registry 0.14.0; the tools repository is at 0.6.2; kept in the registry because the site does not read that repository)
     tdir = os.path.join(ctrl, "tools")
     for n in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if n.endswith(".py"): files.append((os.path.join(tdir, n), "tools/" + n))
