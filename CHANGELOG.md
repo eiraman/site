@@ -18,7 +18,7 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
-## [0.13.1] - 2026-12-05
+## [0.13.1] - 2026-12-06
 
 Scope: Change Request CR-050 of the method project (owner's request on the site text: the "Why it exists" paragraph says nothing
 concrete, grammar and syntax of the Italian text, name of the levels). Site bump: PATCH, wording and labels only; no rule and no
