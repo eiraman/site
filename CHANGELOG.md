@@ -18,6 +18,29 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-06
+
+Scope: Change Requests CR-053 (reading map per role), CR-054 (time and rework) and CR-055 (working memory of the governance sessions; no restart for a long context) of the method project, requested by the Human Manager. Site bump: MINOR (content: texts and Versions page news). Kit bumped to 0.14.0 (MINOR, VERSIONING §2.4): it embeds the registry 0.15.0, with new tools (`tools/lettura.py` 0.1.0, `tools/memoria.py` 0.1.0), new behaviour of `passo.py` 0.10.0, `registra_agente.py` 0.6.0 and `fine_turno.py` 0.5.0, and the updated `.claude/settings.json` (new hooks `SubagentStop`, `PreCompact` and `SessionStart`); sha256 `9b153c84…`. The Guide is unchanged (1.0.0-rc.8, `guide.ref` unchanged). Pinned inputs changed: `profiles.ref` is the commit of eiraman/role-profiles 0.15.0 (`eb92460`, was 0.14.0 `24b103a`). No benefit is claimed: the rules are a trial. CR-055 was tested with simulated environment events only; it has not been proved on a real summary of a session.
+
+### Changed (CR-053, CR-054, CR-055)
+
+- `profiles.ref`: commit `eb92460`, registry 0.15.0 (the kit content changes through it: field `lettura` in every profile, AI Coordinator 0.24.0, AI Manager 0.8.0, AI Scrum Master 0.5.0, Wire 0.6.1; details in `controllore/CHANGELOG.md` and `role-profiles/CHANGELOG.md` inside the kit).
+- `generator/build.py`: `SITE_VERSION` 0.15.0 and `KIT_VERSION` 0.14.0; the comment on `valida_wire.py` cites registry 0.15.0 (the script is unchanged, 0.7.0). The generator code and the start prompt of `LEGGIMI.md` are unchanged: `build_kit` copies every `.py` of `controllore/tools/` and `controllore/claude-settings.json`, so the two new tools and the new settings arrive without a code change. `controllore/lettura.json` (the reading map of the AI Coordinator over its own documents, used by the registry CI) is not copied into the kit: `AVVIO.md` does not list it and no tool of the kit reads it.
+- `generator/releases.py`: in the "rc.8" row of the artefact versions, registry 0.15.0, AI Coordinator 0.24.0, AI Manager 0.8.0, AI Scrum Master 0.5.0, Wire 0.6.1, `passo.py` 0.10.0, `registra_agente.py` 0.6.0, site 0.15.0, kit 0.14.0 (updated in place on 6 December 2026; `RC8_DATE` unchanged; Digital Seniority map 0.5.2, `valida_wire.py` 0.7.0, tools 0.6.2 and framework 0.4.0 unchanged); the source comment of the AI Manager card cites profile 0.8.0, Wire 0.6.1 and registry 0.15.0 (the card text is unchanged and still holds).
+- Role Profiles pages (`role-profile.html`, `en/role-profiles.html`), "Technical sheet" item of "What a Role Profile is made of" (IT "Scheda tecnica"): it now also names the reading map (what the role reads at once, what only in a given situation, what never), in both languages.
+- Page "Frameworks rethought" (`framework.html`, `en/frameworks.html`), "Project memory" item (IT "Memoria del progetto"): one sentence added. The two governance sessions, AI Manager and AI Coordinator, keep a short working-memory file that the kit is designed to give back after the environment summarises a long session, so that the session can continue with no restart. The sentence says that this was tested with simulated events only, not on a real summary. The statement that every package starts with a new agent is unchanged.
+- Role Profile pages: apart from the "Technical sheet" item above, they do not change. The profile texts (reading map in every `profilo.json`; AI Manager cases about a long context) change inside the kit, through the registry pin.
+
+### Added (CR-053, CR-054, CR-055)
+
+- Versions page (`versioni.html`, `en/versions.html`), news of rc.8: one item, "Mappe di lettura, lavoro in parallelo e memoria di lavoro" ("Reading maps, parallel work and working memory"), in both languages. It states the reading map, the start together of ready Work Packages with declared and disjoint files, the start together of the verifications of a candidate with one correction round, the class of the defect in a rejection and the change of approach at the second rejection on the same class, the working memory, and that a restart stays only for a lost or broken session. It says that the working memory was tested with simulated events only, that the rules are a trial and that no measured benefit is claimed.
+- Kit content through the registry (`tools/lettura.py`, `tools/memoria.py`, `.claude/settings.json` with the hooks above): see `kit/CHANGELOG.md`.
+- `kit/CHANGELOG.md`: entry [0.14.0].
+
+### Unchanged on purpose
+
+- The page "How to use it" and the start prompt (the folder example is illustrative), except the SHA-256 value of the kit, which the generator writes in the prompt, the AI Manager card on the method page, the Eiraman Wire card, the construction-and-review item of the Versions page (the correction rounds set by the mandate and the cause of a rejection given to the builder still hold), and the Scrum and AI Squad texts (one team per Work Package still holds).
+
 ## [0.14.0] - 2026-12-06
 
 Scope: Change Request CR-052 of the method project (executive Manager View: at most four items in evidence, a summary of at most 300 words, the complete list on a history page; requested by the Human Manager). Site bump: MINOR (content: texts and Versions page news). Kit bumped to 0.13.0 (MINOR, VERSIONING §2.4): it embeds the registry 0.14.0, with the AI Coordinator profile 0.23.0 (`vista_manager.py` 0.5.0) and the AI Manager profile 0.7.0; sha256 `4705223f…`. The Guide is unchanged (1.0.0-rc.8, `guide.ref` unchanged). Pinned inputs changed: `profiles.ref` is the commit of eiraman/role-profiles 0.14.0 (`24b103a`, was 0.13.0 `c8b6f2e`).

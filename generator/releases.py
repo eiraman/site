@@ -12,12 +12,12 @@ LATEST_GUIDE = "1.0.0-rc.8"
 
 # Versions of the artefacts in each release (rc.7: CR-041, 28 November 2026).
 ARTEFACTS = {
-    "rc.8": [  # (key, version, state): CR-047, 5 December 2026; registry, coordinator, manager_ai, site and kit updated on 6 December 2026 by CR-052 (executive Manager View); "tools" is the tools repository (unchanged, TOOLS_REF 0.6.2), the three scripts are the copies kept in the registry
+    "rc.8": [  # (key, version, state): CR-047, 5 December 2026; registry, coordinator, manager_ai, scrum_master, wire, passo, registra_agente, site and kit updated on 6 December 2026 by CR-052 (executive Manager View) and CR-053, CR-054, CR-055 (reading maps, time and rework, working memory); "tools" is the tools repository (unchanged, TOOLS_REF 0.6.2), the three scripts are the copies kept in the registry
         ("guide", "1.0.0-rc.8", ""), ("guide_it", "1.0.0-rc.8+it.1", ""),
-        ("registry", "0.14.0", ""), ("coordinator", "0.23.0", ""), ("manager_ai", "0.7.0", ""), ("scrum_master", "0.4.2", ""),
-        ("seniority", "0.5.2", ""), ("wire", "0.6.0", ""), ("tools", "0.6.2", ""),
-        ("passo", "0.9.0", ""), ("registra_agente", "0.5.0", ""), ("valida_wire", "0.7.0", ""), ("framework", "0.4.0", ""),
-        ("site", "0.14.0", ""), ("kit", "0.13.0", ""),
+        ("registry", "0.15.0", ""), ("coordinator", "0.24.0", ""), ("manager_ai", "0.8.0", ""), ("scrum_master", "0.5.0", ""),
+        ("seniority", "0.5.2", ""), ("wire", "0.6.1", ""), ("tools", "0.6.2", ""),
+        ("passo", "0.10.0", ""), ("registra_agente", "0.6.0", ""), ("valida_wire", "0.7.0", ""), ("framework", "0.4.0", ""),
+        ("site", "0.15.0", ""), ("kit", "0.14.0", ""),
     ],
     "rc.7": [  # (key, version, state)
         ("guide", "1.0.0-rc.7", ""), ("guide_it", "1.0.0-rc.7+it.1", ""),
@@ -71,7 +71,9 @@ RELEASES = [
                  ("Rilettura del testo",
                   "Refusi e ripetizioni corretti nella Guida e nel sito, senza cambiare il significato."),
                  ("La Vista del Manager diventa executive",
-                  "La Vista ha due sole parti: «In evidenza», da una a quattro notizie in ordine di valore (una decisione che serve a te, una cattiva notizia, l'avanzamento con la spesa sul tetto, una decisione presa dal Manager AI), e «Il resto in breve», al massimo 300 parole. L'elenco completo, con ogni iniziativa del Manager AI e le tue decisioni, sta in una pagina di storico, a un clic. Lo strumento rifiuta una Vista fuori forma e non scrive nulla.")],
+                  "La Vista ha due sole parti: «In evidenza», da una a quattro notizie in ordine di valore (una decisione che serve a te, una cattiva notizia, l'avanzamento con la spesa sul tetto, una decisione presa dal Manager AI), e «Il resto in breve», al massimo 300 parole. L'elenco completo, con ogni iniziativa del Manager AI e le tue decisioni, sta in una pagina di storico, a un clic. Lo strumento rifiuta una Vista fuori forma e non scrive nulla."),
+                 ("Mappe di lettura, lavoro in parallelo e memoria di lavoro",
+                  "Ogni Role Profile ha una mappa di lettura: che cosa il ruolo legge subito, che cosa solo in una data situazione, che cosa mai. I Work Package pronti, con file dichiarati e distinti, partono insieme; le verifiche di una candidata partono insieme, con un solo giro di correzione. Un rifiuto indica la classe del difetto, e al secondo rifiuto sulla stessa classe chi costruisce cambia approccio. Il Manager AI e il Coordinatore AI tengono un breve file di memoria di lavoro: un contesto lungo non chiede più un riavvio, che resta solo per una sessione persa o rotta. La memoria di lavoro è stata provata solo con eventi simulati, non su un riassunto reale. Le regole sono una prova: non è dichiarato alcun beneficio misurato.")],
              en=[("Whoever continues receives what whoever closes leaves",
                   "Every Work Package, and Discovery, proof of concept and Design, close with a handover abstract, a summary of the handover in a fixed format, and the tools check that no field is empty. Whoever opens a Work Package declares which others it depends on, and the tools put their abstracts into the work order of the agents that continue."),
                  ("The memory of the project",
@@ -87,7 +89,9 @@ RELEASES = [
                  ("Proofreading",
                   "Typos and repetitions corrected in the Guide and on the site, with no change of meaning."),
                  ("The Manager View becomes executive",
-                  "The View has two parts only: “In evidenza” (In evidence), one to four items ranked by value (a decision you need to take, bad news, progress with spend against the cap, a decision the AI Manager took), and “Il resto in breve” (The rest in brief), at most 300 words. The full list, with every initiative of the AI Manager and your decisions, is on a history page, one click away. The tool refuses a View that is out of form and writes nothing.")])),
+                  "The View has two parts only: “In evidenza” (In evidence), one to four items ranked by value (a decision you need to take, bad news, progress with spend against the cap, a decision the AI Manager took), and “Il resto in breve” (The rest in brief), at most 300 words. The full list, with every initiative of the AI Manager and your decisions, is on a history page, one click away. The tool refuses a View that is out of form and writes nothing."),
+                 ("Reading maps, parallel work and working memory",
+                  "Every Role Profile has a reading map: what the role reads at once, what only in a given situation, what never. Ready Work Packages, with declared and disjoint files, start together; the verifications of a candidate start together, with one correction round. A rejection states the class of the defect, and at the second rejection on the same class the builder changes approach. The AI Manager and the AI Coordinator keep a short working-memory file: a long context no longer asks for a restart, which stays only for a lost or broken session. The working memory has been tested with simulated events only, not on a real summary. The rules are a trial: no measured benefit is claimed.")])),
     dict(id="rc.7", guide="1.0.0-rc.7", date="2026-11-28", state="",
          intro=dict(it="Settima release candidate della Guida, con i cambiamenti dal 27 novembre in poi. Non è misurata.",
                     en="Seventh release candidate of the Guide, with the changes made from 27 November onwards. It is not measured."),
@@ -165,7 +169,7 @@ PAGE = dict(
 CHANGELOG_URL = "https://github.com/eiraman/guide/blob/main/CHANGELOG.md"
 
 # AI Manager and Eiraman Wire on the method page (CR-041, "Dai spazio al manager AI e Wire nei metodi").
-# Source: Role Profile governo/manager-ai 0.7.0 and _dialetto/WIRE.md 0.6.0 of the registry 0.14.0. Vendor-neutral; no measured benefit is claimed.
+# Source: Role Profile governo/manager-ai 0.8.0 and _dialetto/WIRE.md 0.6.1 of the registry 0.15.0. Vendor-neutral; no measured benefit is claimed.
 MGRWIRE = dict(
     it=dict(
         id="manager-ai-wire", tag="Delega e linguaggio", h="Il Manager AI e il linguaggio tra gli agenti",

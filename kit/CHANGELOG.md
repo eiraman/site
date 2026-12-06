@@ -22,6 +22,21 @@ says so.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-06
+
+Site 0.15.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Requests CR-053, CR-054 and CR-055 of the method project. MINOR (VERSIONING §2.4): the kit carries new tools and new tool behaviour. The kit bundles the Guide 1.0.0-rc.8 (+it.1) and the registry 0.15.0 (AI Coordinator 0.24.0; AI Manager 0.8.0; AI Scrum Master 0.5.0; every profile with the new field `lettura`; Wire 0.6.1; `passo.py` 0.10.0, `registra_agente.py` 0.6.0, `fine_turno.py` 0.5.0, new `lettura.py` 0.1.0 and `memoria.py` 0.1.0; `valida_wire.py` 0.7.0 unchanged); sha256 `9b153c84…`. No benefit is claimed. CR-055 was tested with simulated environment events only.
+
+### Added
+- `tools/lettura.py` 0.1.0 (CR-053): checks the reading maps, prints the block of a map and has a self-test. `passo.py --ordine` writes the map of the role in `eiraman/lettura/` and cites it in the work order. Every `profilo.json` in `role-profiles/` carries the field `lettura`.
+- `tools/memoria.py` 0.1.0 (CR-055): the working memory of the AI Manager and of the AI Coordinator in `eiraman/memoria/`, and the two hooks that save it before the environment summarises a long session and give it back afterwards.
+
+### Changed
+- The kit content comes from the pinned registry; the generator (`build_kit`) and the start prompt of `LEGGIMI.md` are unchanged. New in the kit through the registry: ready Work Packages with declared, disjoint files start together; the verifications of a candidate start together with one correction round; a rejection carries the class of the defect, and the second rejection on the same class requires a change of approach (CR-054); a rejected start gets the exact command; the end of every agent run is recorded (hook `SubagentStop`); a long context no longer asks for a restart, which stays for a lost or broken session (CR-055). Details in `controllore/CHANGELOG.md` and `role-profiles/CHANGELOG.md` inside the kit.
+- `.claude/settings.json` comes from `controllore/claude-settings.json` of the registry 0.15.0, with the hooks `SubagentStop`, `PreCompact` and `SessionStart` (filter `compact`) added. It also sets `autoCompactWindow` 200000 and denies Edit and Write on `eiraman/memoria/**`.
+- `permessi.py` protects `eiraman/memoria/` and `eiraman/ambiente.jsonl` against Bash writes, also inside `bash -c`; `consumi.py` reports the summaries per session; `STATO.md`: example `limiti.soglia_contesto` 100000 (existing projects keep their value) and the new field `pacchetti[].file`; `controlla_messaggio.py`: docstring only.
+- `manifest.json`, `kit.bundled`: `registry` 0.15.0, `ai_coordinator_profile` 0.24.0 (the Guide fields are unchanged).
+- Not in the kit: `controllore/lettura.json` of the registry (the reading map of the AI Coordinator, checked by the registry CI; `AVVIO.md` does not list it).
+
 ## [0.13.0] - 2026-12-06
 
 Site 0.14.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Request CR-052 of the method project. MINOR (VERSIONING §2.4): the kit carries a new form of a document and new tool behaviour. The kit bundles the Guide 1.0.0-rc.8 (+it.1) and the registry 0.14.0 (AI Coordinator 0.23.0 with `vista_manager.py` 0.5.0; AI Manager 0.7.0; the other profiles, `passo.py` 0.9.0, `registra_agente.py` 0.5.0, `valida_wire.py` 0.7.0 and Wire 0.6.0 unchanged); sha256 `4705223f…`.
