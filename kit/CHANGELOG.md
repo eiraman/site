@@ -22,6 +22,16 @@ says so.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-28
+
+Site 0.17.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Request CR-061 of the method project. MINOR (VERSIONING §2.4): the kit carries a new obligation and a new refusal of a tool. The kit bundles the Guide 1.0.0-rc.10 (+it.1) and the registry 0.17.0 (AI Coordinator 0.26.0 with `passo.py` 0.12.0; AI Manager 0.10.0; the other profiles, the profile template and Wire unchanged); sha256 `317598df0b88bb0866b8fbca5baa073fe03342f546dc24be43b241a52192693a`. The pins are the published commits of eiraman/guide 1.0.0-rc.10 (`a54c3af`) and eiraman/role-profiles 0.17.0 (`ec8bfaf`). No benefit is claimed.
+
+### Changed
+- The kit content comes from the two pinned inputs; the generator (`build_kit`) and the start prompt of `LEGGIMI.md` are unchanged. No file is added or removed: 20 of the 237 files change (`AVVIO.md`, `CONTROLLORE.md`, `QUALIFICAZIONE.md`, `RIFERIMENTO.md`, `STATO.md`, four cards in `schede/`, `tools/passo.py`, `tools/registra_agente.py`, the two Guide files and seven files of `role-profiles/` and `controllore/`).
+- New in the kit: the approval of the first mandate, the matters that the mandate reserves to the Human Manager and the acceptance or rejection of the result always reach the Human Manager; the AI Manager does not decide them in their stead. `passo.py` refuses the first approval of the mandate without the person's words. Outside that approval the rule rests on the profile texts: no tool recognises a reserved matter or records the acceptance of the result. Not tried on a real project.
+- Compatibility, as the registry states it: a project whose mandate is already approved goes on; a project waiting at step 5 needs the person's words to approve.
+- `manifest.json`, `kit.bundled`: `registry` 0.17.0, `ai_coordinator_profile` 0.26.0, `guide` 1.0.0-rc.10, `guide_it` 1.0.0-rc.10+it.1.
+
 ## [0.15.0] - 2026-12-18
 
 Site 0.16.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Requests CR-057, CR-058 and CR-059 of the method project. MINOR (VERSIONING §2.4): the kit carries new obligations in the profiles and new behaviour of the tools. The kit bundles the Guide 1.0.0-rc.9 (+it.1) and the registry 0.16.0 (AI Coordinator 0.25.0 with `passo.py` 0.11.0 and `vista_manager.py` 0.6.0; AI Manager 0.9.0; Wire 0.7.0; profile template 0.4.0; the other profiles, `registra_agente.py` 0.6.0 (docstring only) and `valida_wire.py` 0.7.0 unchanged); sha256 `17753156…`. The pins are the published commits of eiraman/guide 1.0.0-rc.9 (`784bede`) and eiraman/role-profiles 0.16.0 (`23b676c`). No benefit is claimed.

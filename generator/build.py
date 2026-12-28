@@ -15,7 +15,7 @@ import os, re, json, hashlib, shutil, math, html, sys, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from icons import sprite, icon
-from content import FW_GUIDANCE_URL, SLUG, ORDER, GUIDE_REF, GUIDE_VALUES, FW_GUIDE, UI, EMBLEM, HOME, METHOD, COMP, ORIG, SRC, ORIGINS, ABOUT, HOME4, PRACT, FWPAGE, FW_SEE, BEZOS_LINE, HOME6, LEVELS, COSTDASH, HOME7, USO, GUIDE, KIT_URL, kit_zip, KIT_ZIP, CC_URL, CODEX_URL, PY_URL, AVVIO_IT, AVVIO_EN, RP_FAM, RPAGE, REQ_TEMPLATE, PROGETTI, COMMUNITY_LINKS, COMMUNITY_REPOS, COMMUNITY_REPO, EVIDENZE, RELEASES, MGRWIRE, VERSIONS_PAGE, HOME_NOTE, ARTEFACTS, ART_LABEL, fmt_date, RC9_DATE, LATEST_GUIDE, CHANGELOG_URL
+from content import FW_GUIDANCE_URL, SLUG, ORDER, GUIDE_REF, GUIDE_VALUES, FW_GUIDE, UI, EMBLEM, HOME, METHOD, COMP, ORIG, SRC, ORIGINS, ABOUT, HOME4, PRACT, FWPAGE, FW_SEE, BEZOS_LINE, HOME6, LEVELS, COSTDASH, HOME7, USO, GUIDE, KIT_URL, kit_zip, KIT_ZIP, CC_URL, CODEX_URL, PY_URL, AVVIO_IT, AVVIO_EN, RP_FAM, RPAGE, REQ_TEMPLATE, PROGETTI, COMMUNITY_LINKS, COMMUNITY_REPOS, COMMUNITY_REPO, EVIDENZE, RELEASES, MGRWIRE, VERSIONS_PAGE, HOME_NOTE, ARTEFACTS, ART_LABEL, fmt_date, RC10_DATE, LATEST_GUIDE, CHANGELOG_URL
 import mdlite
 import favicon  # brand mark drawn in code; the mark is a trademark (brand/PROVENANCE.md, TRADEMARK.md)
 import illus6
@@ -29,8 +29,8 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.16.1"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
-KIT_VERSION = "0.15.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
+SITE_VERSION = "0.17.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+KIT_VERSION = "0.16.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
 LOGO = os.environ.get("EIRAMAN_BRAND") or os.path.join(ROOT, "brand")
@@ -335,7 +335,7 @@ def h7_flow(lang):
 def home_note(lang):
     """Latest version and release date, from releases.py (the same constants as the Versions page)."""
     n = HOME_NOTE[lang]
-    return (f'<p class="h7-ver"><b>{esc(n["pre"])}:</b> {esc(n["body"].format(v=LATEST_GUIDE, d=fmt_date(RC9_DATE, lang)))} ({esc(n["cand"])}) · '
+    return (f'<p class="h7-ver"><b>{esc(n["pre"])}:</b> {esc(n["body"].format(v=LATEST_GUIDE, d=fmt_date(RC10_DATE, lang)))} ({esc(n["cand"])}) · '
             f'<a href="{lnk(lang,"versioni")}">{esc(n["more"])} →</a></p>')
 
 def build_versions(lang):
@@ -965,11 +965,11 @@ def build_map(lang):
                  ("Fin dove si può arrivare senza specialisti", "Che cosa puoi costruire, e per chi"),
                  ("a user without specialists can bear", "a business user can bear, when competence lives in the profiles and not in every project"),
                  ("How far you can go without specialists", "What you can build, and for whom"),
-                 # CR-060: who decides a one-way door (Guide §4 and §5)
+                 # CR-060, CR-061: who decides (Guide §4 and §5)
                  ("Una porta a una via sale al Manager umano.", "Una porta a una via arriva al Manager AI, che decide in vece del Manager umano entro il mandato o gliela porta."),
                  ("A one-way door goes to the Human Manager.", "A one-way door reaches the AI Manager, which decides in the Human Manager's stead within the mandate or brings it to them."),
-                 ("diventa un Do del Product Owner;", "diventa un Do, che il Manager AI decide entro il mandato o porta al Manager umano;"),
-                 ("becomes a Do for the Product Owner;", "becomes a Do, which the AI Manager decides within the mandate or brings to the Human Manager;"),
+                 ("diventa un Do del Product Owner;", "diventa un Do per il Manager AI, che porta al Manager umano ciò che è riservato e decide il resto entro il mandato o glielo porta;"),
+                 ("becomes a Do for the Product Owner;", "becomes a Do for the AI Manager, which brings what is reserved to the Human Manager and decides the rest within the mandate or brings it to them;"),
                  ("Do · decide il Manager umano", "Do · al Manager AI"),
                  ("Do · the Human Manager decides", "Do · to the AI Manager"),
                  ("Si sale di livello con un Do del Product Owner e con evidenze;", "Si sale di livello con evidenze e con un Do, che il Manager AI decide entro il mandato o porta al Manager umano;"),
@@ -977,9 +977,7 @@ def build_map(lang):
                  ("ricorrente: tema al Manager umano (K9)", "ricorrente: Do al Manager AI (K9)"),
                  ("recurring: theme to the Human Manager (K9)", "recurring: Do to the AI Manager (K9)"),
                  ("Decide: Do, accettazione, livello.", "Decide: Do dal Manager AI, accettazione."),
-                 ("Decides: Do, acceptance, level.", "Decides: Do from AI Manager, acceptance."),
-                 ("Le riserve del mandato (E1) salgono sempre al Manager umano, anche se reversibili.", "Le riserve del mandato (E1) valgono anche per le scelte reversibili: sono un Do, che passa dal Manager AI."),
-                 ("The mandate's reserved matters (E1) always go to the Human Manager, even if reversible.", "The mandate's reserved matters (E1) apply to reversible choices too: they are a Do, which goes through the AI Manager.")):
+                 ("Decides: Do, acceptance, level.", "Decides: Do from AI Manager, acceptance.")):
         main = main.replace(a, b)
     note = ('<p class="notice in" style="margin-top:24px"><b>Diagramma storico (0.2).</b> Questi schemi vengono dalla versione 0.2 del metodo: il riferimento è oggi <a href="guida.html">La Guida Eiraman</a>.</p>' if lang == "it"
             else '<p class="notice in" style="margin-top:24px"><b>Historical diagram (0.2).</b> These diagrams come from version 0.2 of the method: the reference is now <a href="guide.html">The Eiraman Guide</a>.</p>')
@@ -1307,7 +1305,7 @@ def build_kit():
         files.append((os.path.join(ctrl, n), n))
     # CR-033/CR-035: every tool of controllore/tools/ goes to tools/ of the project: Manager View paginator, write permissions, environment check before and after every
     # agent start (Wire format, run record), next step and end-of-turn check of the AI Coordinator, AI Manager checks, and
-    # valida_wire.py (the registry's own copy, 0.7.0 in registry 0.16.0; the tools repository is at 0.6.2; kept in the registry because the site does not read that repository)
+    # valida_wire.py (the registry's own copy, 0.7.0 in registry 0.17.0; the tools repository is at 0.6.2; kept in the registry because the site does not read that repository)
     tdir = os.path.join(ctrl, "tools")
     for n in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if n.endswith(".py"): files.append((os.path.join(tdir, n), "tools/" + n))
@@ -1554,7 +1552,7 @@ def main():
             if f == "manifest.json" or (f.startswith(".") and f != ".htaccess"): continue
             files.append(os.path.relpath(os.path.join(r, f), OUT))
     files.sort()
-    man = {"format": 1, "version": SITE_VERSION, "date": RC9_DATE, "languages": ["it", "en"],
+    man = {"format": 1, "version": SITE_VERSION, "date": RC10_DATE, "languages": ["it", "en"],
            "placeholders": sorted(PLACEHOLDERS),
            "registry_commit": REGISTRY_COMMIT, "guide_commit": GUIDE_COMMIT, "guide_version": GUIDE_VERSION, "publishable": PUBLISHABLE,
            "kit": {"path": "kit/eiraman-kit.zip", "version": KIT_VERSION, "bundled": KIT_BUNDLED},

@@ -18,68 +18,78 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
-## [0.16.1] - 2026-12-28
+## [0.17.0] - 2026-12-28
 
-Scope: Change Request CR-060 of the method project: the site said that one-way doors always go to the Human Manager; since the Guide
-1.0.0-rc.7 every Do, one-way doors included, reaches the AI Manager, which decides it in the Human Manager's stead within the delegation
-of the mandate or brings it to them (Guide §4, Approvals in the Human Manager's stead, and §5, Do through the AI Manager). Site bump:
-PATCH, texts only. Kit unchanged (0.15.0, sha256 `17753156…`). Pinned inputs unchanged.
+Scope: Change Requests CR-060 and CR-061 of the method project. CR-060: the site said that one-way doors always go to the Human Manager,
+while since the Guide 1.0.0-rc.7 every Do reaches the AI Manager (Guide §4, Approvals in the Human Manager's stead, and §5). CR-061,
+decided by the Human Manager after a reader's feedback: the site presents the Guide 1.0.0-rc.10, where the approval of the first
+mandate, the matters that the mandate reserves to the Human Manager and the acceptance or rejection of the result always reach the Human
+Manager, and the AI Manager does not decide them in their stead. Site bump: MINOR (content). Kit bumped to 0.16.0 (MINOR, VERSIONING
+§2.4): it bundles the Guide 1.0.0-rc.10 (+it.1) and the registry 0.17.0, which carry an obligation and a new tool refusal; sha256
+`317598df…`. Pinned inputs changed: `guide.ref` is the published commit of eiraman/guide 1.0.0-rc.10 (`a54c3af`, was 1.0.0-rc.9
+`784bede`) and `profiles.ref` is the published commit of eiraman/role-profiles 0.17.0 (`ec8bfaf`, was 0.16.0 `23b676c`). RFC 0010 of
+the Guide is a draft. No benefit is claimed: the rule has not been tried on a real project. The version number 0.16.1 was used for a
+candidate of CR-060 that was never published: its changes are in this entry.
 
-### Added (CR-060)
+### Added
 
-- Decisions page (`decisioni.html`, `en/decisions.html`): section "What always reaches you" (IT "Che cosa arriva sempre a te"): a higher
-  spending cap; any change to what was asked; any change to the security chosen; the Vision when the Discovery judge does not return a
-  "convergent" outcome. Then: the other approvals and Do escalations, one-way doors and reserved matters included, are decided by the AI
-  Manager when it can assume the answer, within the delegation of the mandate; it brings them to the person when the information is
-  critical and cannot be assumed; its decisions are recorded as its own, with the law applied, and are visible in the Manager View.
+- Decisions page (`decisioni.html`, `en/decisions.html`): section "What always reaches you" (IT "Che cosa arriva sempre a te"), with
+  the list of Guide rc.10 §4: the approval of the first mandate; the matters that the mandate reserves (with the exception of the
+  informative mode for personal data and third parties); the acceptance or rejection of the result; a higher spending cap; any change to
+  what was asked; any change to the security chosen; the Vision when the Discovery judge does not return a "convergent" outcome;
+  critical information that cannot be assumed. Then: what the Discovery judge is; the AI Manager does not decide what is on the list and
+  takes the other decisions, one-way doors included, within the delegation of the mandate; its decisions are recorded and visible in the
+  Manager View.
+- Versions page (`versioni.html`, `en/versions.html`): release "1.0.0-rc.10" (28 December 2026) with the versions of the components
+  (Guide 1.0.0-rc.10 (+it.1), registry 0.17.0, AI Coordinator 0.26.0, AI Manager 0.10.0, `passo.py` 0.12.0, site 0.17.0, kit 0.16.0;
+  the others unchanged) and one news item, "What always reaches you", with its limits: the tool checks only the approval of the first
+  mandate, does not recognise reserved matters and does not record the acceptance; not tried on a real project; RFC 0010 is a draft.
 
-### Changed (CR-060)
+### Changed
 
+- `guide.ref`: commit `a54c3af` (full SHA `a54c3af1b3ab9aa073db1b8cf10b1ed88cff92d1`), Guide 1.0.0-rc.10 (+it.1); `profiles.ref`:
+  commit `ec8bfaf` (full SHA `ec8bfaf314f45bdb6c7857015b3e95bf6776c649`), registry 0.17.0. Through the pins change: the Guide pages, the
+  Role Profile page (description of the AI Manager) and the kit (see `kit/CHANGELOG.md`).
+- `generator/build.py`: `SITE_VERSION` 0.17.0, `KIT_VERSION` 0.16.0; the date in `manifest.json` and on the home page is the new
+  constant `RC10_DATE`; the Decisions page renders the new section; replacements in the historical map.
+- `generator/releases.py`: `LATEST_GUIDE` 1.0.0-rc.10, `RC10_DATE` 2026-12-28 (planned date; `RC9_DATE` stays for the rc.9 release).
+- Versions page, intro of rc.9: "It is the current release candidate of the Guide and it is not measured" becomes "It is not measured".
 - Decisions page (IT and EN): the line under the title ("Anything that changes what you asked for always reaches you"); the opening
-  paragraph (irreversible and reserved decisions go to the AI Manager); the "Do" tile, title ("goes through the AI Manager") and text;
-  rule E1 (it no longer implies that every reserved matter reaches the business owner); rule E4 (the classifier determines whether a
-  choice is a Do, which reaches the AI Manager; in case of disagreement the choice is escalated to the AI Manager). The new section also
-  says in a few words what the Discovery judge is.
+  paragraph (reserved matters always reach the business owner; the other irreversible decisions go to the AI Manager); the "Do" tile,
+  title and text; rule E1 (reserved matters always reach the business owner, as business impact); rule E4 (the classifier determines
+  whether a choice is a Do, which reaches the AI Manager; in case of disagreement it is escalated to the AI Manager).
 - Principles page (`principi.html`, `en/principles.html`): the tile "What cannot be undone ..." and its text.
 - Method page (`metodo.html`, `en/method.html`): the "How it works" text; in the table of practices, "What changes" for delegation and
-  "Business owner's role" for the mandate row.
-- Frameworks page (`framework.html`, `en/frameworks.html`), delegation: subtitle, the "cannot be undone" line, the classifier sentence,
-  the business owner's role and the Delegate/Do rule; the classifier sentence says that in doubt the choice is escalated to the AI
-  Manager.
-- Changing a Decision (How AI Squads are organised, `squadre.html`, `en/teams.html`, tile on the retrospective and rule 5; Frameworks
-  page, Scrum): the change goes, with a SWOT, to the AI Manager, which decides within the mandate or brings it to the person (Guide §5).
-- Recurring divergence, K9 (Quality page, `qualita.html`, `en/quality.html`; functional map diagram): a Do to review the mandate,
-  through the AI Manager (Guide §6).
-- Phases page (`fasi.html`, `en/phases.html`): the line under the title, the opening paragraph, "Approves the Vision" and "Approves
-  Principles and budget" in the phase tiles: directly or through the AI Manager (Guide §8).
-- Discovery page (`scoperta.html`, `en/discovery.html`): the decision tile, title and text, and step 4: with a "convergent" outcome of
-  the judge the AI Manager decides the Vision (Guide §8).
-- Adoption levels page (`livelli.html`, `en/levels.html`), third step of moving up: title and text (moving up is a one-way door and goes
-  through the AI Manager, Guide §14.2).
-- Functional map (`mappa.html`, `en/map.html`, historical diagram 0.2, replacements in `generator/build.py`): the sentence on one-way
-  doors, the label and the accessible description of the escalation diagram, the sentence on reserved matters in the caption, and the
-  line "Decides" of the Product Owner box ("Do from AI Manager, acceptance"); the accessible description of the applicability gate
-  (moving up takes a Do, which the AI Manager decides or brings to the Human Manager); the K9 line of the escalation diagram.
-- "How to use it" (`come-usarlo.html`, `en/how-to-use.html`), example dialogue: "Reserved matters stay with you" becomes "with a list of
-  reserved matters".
-- `generator/build.py`: `SITE_VERSION` 0.16.1; the Decisions page renders the new section. `generator/releases.py`: the versions page
-  lists site 0.16.1.
+  "Business owner's role" for the mandate row; AI Manager card, "What it does": the list of what always reaches you and that the AI
+  Manager does not decide it; introduction of the block: "updated up to rc.10".
+- Frameworks page (`framework.html`, `en/frameworks.html`): for delegation, the subtitle, the "cannot be undone" line, the classifier
+  sentence, the business owner's role and the Delegate/Do rule; for Scrum, the rule on Decision changes.
+- How AI Squads are organised (`squadre.html`, `en/teams.html`), tile on the retrospective and rule 5: a change of a Decision goes,
+  with a SWOT, to the AI Manager (Guide §5).
+- Quality page (`qualita.html`, `en/quality.html`), rule K7–K9: recurring divergence becomes a Do to review the mandate, through the AI
+  Manager (Guide §6).
+- Phases page (`fasi.html`, `en/phases.html`): the line under the title (the first mandate and the acceptance of the result stay with
+  you), the opening paragraph, the tiles "Discovery" (first mandate; the Vision also through the AI Manager) and "Design and planning"
+  (Guide §4 and §8).
+- Discovery page (`scoperta.html`, `en/discovery.html`): the decision tile and step 4: with a "convergent" outcome of the judge the AI
+  Manager decides the Vision (Guide §8).
+- Adoption levels page (`livelli.html`, `en/levels.html`), third step of moving up: title and text (Guide §14.2).
+- Functional map (`mappa.html`, `en/map.html`, historical diagram 0.2): the sentence on one-way doors, the label and the accessible
+  description of the escalation diagram, the line "Decides" of the Product Owner box, the accessible description of the applicability
+  gate and the K9 line of the escalation diagram.
 
 ### Removed
 
-- Decisions page (IT and EN): "What cannot be undone is decided by a person" ("Ciò che non si può annullare lo decide una persona");
-  "The agent team takes the others" ("Le altre sono prese dall'AI Squad"); "Do · the business owner decides" ("Do · decide il
-  responsabile di business").
+- Versions page, intro of rc.9 (IT and EN): "It is the current release candidate of the Guide" ("È la release candidate corrente della
+  Guida"), no longer true.
+- Decisions page: "What cannot be undone is decided by a person" ("Ciò che non si può annullare lo decide una persona"); "The agent
+  team takes the others" ("Le altre sono prese dall'AI Squad"); "Do · the business owner decides" ("Do · decide il responsabile di
+  business"); "a classifier determines what is escalated to the business owner" ("stabilisce che cosa sale al responsabile di
+  business").
 - Principles page: "What cannot be undone is decided by a person" ("Ciò che non si annulla lo decide una persona"); "The AI Squad
   decides the rest" ("Il resto lo decide l'AI Squad").
 - Method and Frameworks pages: "Decides what cannot be undone" ("Decide ciò che non si può annullare"); "Cannot be undone: the business
   owner decides" ("Non si può annullare: decide il responsabile di business").
-- Adoption levels page: "Business owner's decision" as the title of the third step; "It is a choice that is not easily undone" ("È una
-  scelta da cui non si torna indietro facilmente").
-- Functional map: "A one-way door goes to the Human Manager"; "Do · the Human Manager decides"; "Decides: Do,
-  acceptance, level"; "reserved matters (E1) always go to the
-  Human Manager" (and the Italian equivalents).
-- "How to use it": "Reserved matters stay with you" ("Le riserve restano a te").
 - Teams and Frameworks pages: "Decisions stay with the business owner" ("le Decisioni restano al responsabile di business"); Decision
   changes "escalated to the business owner" ("salgono al responsabile di business").
 - Quality page and functional map: repeated divergence as "a topic for the business owner" ("un tema per il responsabile di business";
@@ -87,14 +97,18 @@ PATCH, texts only. Kit unchanged (0.15.0, sha256 `17753156…`). Pinned inputs u
 - Phases page: "the planned decisions remain with a person" ("le decisioni previste restano a una persona").
 - Discovery page: "Business owner's decision" as the title of the tile; "The Human Manager approves the Vision or relaunches the
   exploration" as an unconditional step 4.
-- Functional map: "Moving up takes a Do by the Product Owner and evidence" ("Si sale di livello con un Do del Product Owner").
+- Adoption levels page: "Business owner's decision" as the title of the third step; "It is a choice that is not easily undone" ("È una
+  scelta da cui non si torna indietro facilmente").
+- Functional map: "A one-way door goes to the Human Manager"; "Do · the Human Manager decides"; "Decides: Do, acceptance, level";
+  "Moving up takes a Do by the Product Owner and evidence" (and the Italian equivalents).
 
 ### Unchanged on purpose
 
-- The historical specification 0.3 and its download (they still say that one-way doors always go to the Human Manager: it is the text of
-  that version); the older entries of the Versions page; "Silence never approves" and "When in doubt, treat it as a one-way door" (Guide
-  §5); the home page strings of `HOME4` in `generator/content.py` that no page renders, the quiz included
-  (`build.py` uses only `invite_btn` of `HOME4`).
+- The historical specification 0.3 and its download (it is the text of that version, apart from the number of the current Guide in its
+  notice); the older entries of the Versions page, except the sentence above; "Silence never approves" and "When in doubt, treat it as a
+  one-way door" (Guide §5); "Reserved matters stay with you" in the example of "How to use it" and, in the map, "reserved matters (E1)
+  always go to the Human Manager" (both true with rc.10); the home page strings of `HOME4` in `generator/content.py` that no page
+  renders, the quiz included (`build.py` uses only `invite_btn` of `HOME4`).
 
 ## [0.16.0] - 2026-12-18
 
