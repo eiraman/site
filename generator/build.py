@@ -29,7 +29,7 @@ def _missing(what):
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 # Versions (community/VERSIONING.md). Bump them together with the CHANGELOG.md entry of the release.
-SITE_VERSION = "0.16.0"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
+SITE_VERSION = "0.16.1"  # 0.4.0 was the 25 November 2026 deployment, published under the label 0.3.0 (CHANGELOG.md)
 KIT_VERSION = "0.15.0"   # kit/eiraman-kit.zip; its line continues the 0.3.x copies named in the licence notice
 OLD = os.environ.get("EIRAMAN_OLD") or os.path.join(ROOT, "releases", "0.2.0-candidata")
 OUT = os.environ.get("EIRAMAN_OUT") or os.path.join(ROOT, "build", sys.argv[1] if len(sys.argv) > 1 else SITE_VERSION)
@@ -653,7 +653,10 @@ def graphic(key, lang):
         return f'<div class="phases">{items}</div>'
     if key == "decisioni":
         trio = "".join(f'<div class="tile {tone}"><div class="ic">{icon(ic,"lg")}</div><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for ic, tone, h, p in t["trio"])
-        return f'<div class="tiles trio">{trio}</div><p class="silence">{icon("silence","lg")}<span>{esc(t["silence"])}</span></p>'
+        mine = (f'<h3 class="sub" id="{"arriva-a-te" if lang == "it" else "reaches-you"}">{esc(t["mine_h"])}</h3><ul class="rules">'
+                + "".join(f'<li><span class="id">◆</span><span>{esc(x)}</span></li>' for x in t["mine"]) + '</ul>'
+                + "".join(f'<p>{esc(x)}</p>' for x in t["mine_p"]))
+        return f'<div class="tiles trio">{trio}</div><p class="silence">{icon("silence","lg")}<span>{esc(t["silence"])}</span></p>{mine}'
     if key == "qualita":
         return g_flow(t["flow"], ["fw", "ai", "ai", "ai", "ai"])
     if key == "profili":
@@ -961,7 +964,18 @@ def build_map(lang):
     for a, b in (("un utente senza specialisti può sostenere", "un utente di business può sostenere, quando la competenza sta nei profili e non in ogni progetto"),
                  ("Fin dove si può arrivare senza specialisti", "Che cosa puoi costruire, e per chi"),
                  ("a user without specialists can bear", "a business user can bear, when competence lives in the profiles and not in every project"),
-                 ("How far you can go without specialists", "What you can build, and for whom")):
+                 ("How far you can go without specialists", "What you can build, and for whom"),
+                 # CR-060: who decides a one-way door (Guide §4 and §5)
+                 ("Una porta a una via sale al Manager umano.", "Una porta a una via arriva al Manager AI, che decide in vece del Manager umano entro il mandato o gliela porta."),
+                 ("A one-way door goes to the Human Manager.", "A one-way door reaches the AI Manager, which decides in the Human Manager's stead within the mandate or brings it to them."),
+                 ("diventa un Do del Product Owner;", "diventa un Do, che il Manager AI decide entro il mandato o porta al Manager umano;"),
+                 ("becomes a Do for the Product Owner;", "becomes a Do, which the AI Manager decides within the mandate or brings to the Human Manager;"),
+                 ("Do · decide il Manager umano", "Do · al Manager AI"),
+                 ("Do · the Human Manager decides", "Do · to the AI Manager"),
+                 ("Decide: Do, accettazione, livello.", "Decide: Do dal Manager AI, accettazione."),
+                 ("Decides: Do, acceptance, level.", "Decides: Do from AI Manager, acceptance."),
+                 ("Le riserve del mandato (E1) salgono sempre al Manager umano, anche se reversibili.", "Le riserve del mandato (E1) valgono anche per le scelte reversibili: sono un Do, che passa dal Manager AI."),
+                 ("The mandate's reserved matters (E1) always go to the Human Manager, even if reversible.", "The mandate's reserved matters (E1) apply to reversible choices too: they are a Do, which goes through the AI Manager.")):
         main = main.replace(a, b)
     note = ('<p class="notice in" style="margin-top:24px"><b>Diagramma storico (0.2).</b> Questi schemi vengono dalla versione 0.2 del metodo: il riferimento è oggi <a href="guida.html">La Guida Eiraman</a>.</p>' if lang == "it"
             else '<p class="notice in" style="margin-top:24px"><b>Historical diagram (0.2).</b> These diagrams come from version 0.2 of the method: the reference is now <a href="guide.html">The Eiraman Guide</a>.</p>')

@@ -206,7 +206,7 @@ COMP = {
     how="Il criterio viene dalle porte «a una via» e «a due vie» di Jeff Bezos: una decisione a una via non si può annullare; una a due vie si può riattraversare a un costo noto. Nel dubbio, la decisione si tratta come a una via.",
     trio=[("lock","deny","Deny · bloccato","Ciò che il mandato vieta deve impedirlo l'ambiente, non l'agente."),
           ("door2","ai","Delegate · decide l'AI","Scelte reversibili a costo noto: porte a due vie."),
-          ("door1","human","Do · decidi tu","Scelte irreversibili e riserve del mandato: porte a una via.")],
+          ("door1","human","Do · decidi tu","Scelte irreversibili e riserve del mandato: porte a una via. Il Manager AI le decide entro il mandato o le porta a te.")],
     silence="Il silenzio non approva mai: senza risposta si ferma solo il lavoro che ne dipende, il resto prosegue, e la scelta irreversibile non viene eseguita.",
     rules=[("E1","Il mandato elenca le riserve; a te arriva il loro impatto di business, non la scelta tecnica."),
            ("E2","La reversibilità decide tra Delegate e Do."),
@@ -220,7 +220,7 @@ COMP = {
     how="The criterion comes from Jeff Bezos's one-way and two-way doors: a two-way door can be walked back through at a known cost. When in doubt, treat it as a one-way door.",
     trio=[("lock","deny","Deny · blocked","What the mandate forbids must be prevented by the environment, not by the agent."),
           ("door2","ai","Delegate · AI decides","Reversible choices at a known cost: two-way doors."),
-          ("door1","human","Do · you decide","Irreversible choices and reserved matters: one-way doors.")],
+          ("door1","human","Do · you decide","Irreversible choices and reserved matters: one-way doors. The AI Manager decides them within the mandate or brings them to you.")],
     silence="Silence never approves: without an answer only the work that depends on it stops, the rest carries on, and the irreversible option is never carried out.",
     rules=[("E1","The mandate lists reserved matters; you receive their business impact, not the technical choice."),
            ("E2","Reversibility decides between Delegate and Do."),
@@ -1375,7 +1375,7 @@ LEVELS = {
    up_h="Come si sale di livello",
    up=[("stamp", "Dimostri i risultati", "Al livello attuale, con prove misurate."),
        ("check", "Soddisfi i requisiti in più", "Quelli del livello successivo, tutti."),
-       ("manager", "Lo decidi tu", "È una scelta da cui non si torna indietro facilmente.")],
+       ("manager", "Lo decidi tu", "È una porta a una via: la decide il Manager AI entro il mandato, oppure la porta a te.")],
    down="Se un requisito decade, si scende in automatico: finché non si rimedia, si possono solo correggere errori.",
    ex_h="Esempio: un'idea che cresce",
    story=[("0", "Uno strumento tuo", "Un assistente che prepara il riepilogo settimanale delle tue riunioni."),
@@ -1402,7 +1402,7 @@ LEVELS = {
    up_h="How you move up a level",
    up=[("stamp", "Show the results", "At the current level, with measured evidence."),
        ("check", "Meet the extra requirements", "All those of the next level."),
-       ("manager", "You decide", "It is a choice that is not easily undone.")],
+       ("manager", "You decide", "It is a one-way door: the AI Manager decides it within the mandate, or brings it to you.")],
    down="If a requirement lapses, you step down automatically: until it is fixed, only error corrections are allowed.",
    ex_h="Example: an idea that grows",
    story=[("0", "A tool of your own", "An assistant that prepares the weekly summary of your meetings."),
@@ -1515,9 +1515,9 @@ _COMP_HEAD = {
    "Phases of the production cycle", "From the first idea to a running service.",
    "The agent team carries out every phase. The business owner intervenes at the decision points set for each phase."),
  "decisioni": ("Decisioni ed escalation", "Quali decisioni salgono al responsabile di business.",
-   "Salgono al responsabile di business le decisioni che non si possono annullare e quelle che toccano le riserve del mandato. Le altre sono prese dall'AI Squad.",
+   "Le decisioni che non si possono annullare e quelle che toccano le riserve del mandato passano dal Manager AI, che le decide entro il mandato o le porta al responsabile di business. Le scelte che si possono annullare, fuori dalle riserve, le prende l'AI Squad.",
    "Decisions and escalation", "Which decisions are escalated to the business owner.",
-   "Decisions that cannot be undone and those that touch the matters reserved in the mandate are escalated to the business owner. The agent team takes the others."),
+   "Decisions that cannot be undone and those that touch the matters reserved in the mandate go to the AI Manager, which decides them within the mandate or brings them to the business owner. The agent team takes the choices that can be undone and are not reserved."),
  "qualita": ("Qualità e verifiche", "Come si verifica il lavoro degli agenti.",
    "La dichiarazione di un agente non basta a chiudere un lavoro. Servono prove sulla versione consegnata, verifiche indipendenti e, quando il costo lo giustifica, più proposte a confronto.",
    "Quality and verification", "How the agents' work is verified.",
@@ -1577,7 +1577,8 @@ for _k, (_i, _e) in _HOW.items():
 # --- Testi puntuali in seconda persona ---
 _T(COMP["principi"], ["tiles", 1, 2], "Si decide prima, non a ogni passo", "Decisions are taken up front, not at every step")
 _T(COMP["principi"], ["tiles", 1, 3], "Un mandato chiaro sostituisce le approvazioni puntuali.", "A clear mandate replaces step-by-step approvals.")
-_T(COMP["principi"], ["tiles", 2, 2], "Ciò che non si annulla lo decide una persona", "What cannot be undone is decided by a person")
+_T(COMP["principi"], ["tiles", 2, 2], "Ciò che non si annulla non lo decide l'AI Squad", "What cannot be undone is not decided by the agent team")
+_T(COMP["principi"], ["tiles", 2, 3], "Passa dal Manager AI, che decide entro il mandato o lo porta a te.", "It goes to the AI Manager, which decides within the mandate or brings it to you.")
 _T(COMP["principi"], ["tiles", 2, 3], "Il resto lo decide l'AI Squad.", "The agent team decides the rest.")
 _T(COMP["principi"], ["tiles", 5, 3], "Il revisore lavora un livello sopra; per sicurezza e dati personali, su un modello diverso.", "The reviewer works one level above; for security and personal data, on a different model.")
 _T(COMP["ruoli"], ["tiles", 0, 3], "Responsabile di business: mandato, budget, decisioni di business, accettazione.", "Business owner: mandate, budget, business decisions, acceptance.")
@@ -1587,9 +1588,9 @@ for _i, (_a, _b) in enumerate([("Approva la Visione", "Approves the Vision"), ("
                                ("Accetta il risultato", "Accepts the result")]):
     _T(COMP["fasi"], ["phases", _i, 2], _a, _b)
 _T(COMP["fasi"], ["you"], "Responsabile di business:", "Business owner:")
-_T(COMP["decisioni"], ["trio", 2, 2], "Do · decide il responsabile di business", "Do · the business owner decides")
-_T(COMP["decisioni"], ["rules", 0, 1], "Il mandato elenca le riserve; al responsabile di business arriva il loro impatto di business, non la scelta tecnica.", "The mandate lists reserved matters; the business owner receives their business impact, not the technical choice.")
-_T(COMP["decisioni"], ["rules", 3, 1], "Un classificatore su un modello diverso stabilisce che cosa sale al responsabile di business; in caso di disaccordo, la decisione sale.", "A classifier on a different model determines what is escalated to the business owner; in case of disagreement, the decision is escalated.")
+_T(COMP["decisioni"], ["trio", 2, 2], "Do · passa dal Manager AI", "Do · goes through the AI Manager")
+_T(COMP["decisioni"], ["rules", 0, 1], "Il mandato elenca le riserve; quando una arriva al responsabile di business, arriva come impatto di business, non come scelta tecnica.", "The mandate lists reserved matters; when one reaches the business owner, it comes as business impact, not as a technical choice.")
+_T(COMP["decisioni"], ["rules", 3, 1], "Un classificatore su un modello diverso stabilisce se una scelta è un Do, che arriva al Manager AI; in caso di disaccordo, la scelta sale.", "A classifier on a different model determines whether a choice is a Do, which reaches the AI Manager; in case of disagreement, the choice is escalated.")
 _T(COMP["decisioni"], ["rules", 5, 1], "Si misurano le decisioni che avrebbero dovuto salire e non sono salite, e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
 _T(COMP["qualita"], ["rules", 6, 1], "Proposte molto divergenti: si sceglie ciò che costa meno annullare; i casi ripetuti diventano un tema per il responsabile di business.", "Highly divergent proposals: the option cheapest to undo is chosen; repeated cases become a topic for the business owner.")
 _T(COMP["ritmo"], ["lane_po"], "Ciclo di governo del responsabile di business", "Business owner's governance cycle")
@@ -1635,8 +1636,8 @@ METHOD["en"].update(
   explore_p="Thirteen pages, from the most general to the most technical. Each states the management practice it derives from.")
 _T(METHOD, ["cols", 0, 2], "Il business può già far scrivere software all'AI. Mancano regole su chi decide, su quando un lavoro è concluso e su quanto costa.",
    "Business can already have AI write software. What is missing are rules on who decides, on when work is finished and on what it costs.")
-_T(METHOD, ["cols", 1, 2], "Il responsabile di business decide prima, con un mandato. L'AI Squad svolge tutte le fasi e risolve ciò che si può annullare. Al responsabile salgono le decisioni irreversibili e le riserve, espresse in termini di business.",
-   "The business owner decides up front, with a mandate. The agent team carries out every phase and settles what can be undone. Irreversible decisions and reserved matters are escalated to the owner, expressed in business terms.")
+_T(METHOD, ["cols", 1, 2], "Il responsabile di business decide prima, con un mandato. L'AI Squad svolge tutte le fasi e risolve ciò che si può annullare. Le decisioni irreversibili e le riserve passano dal Manager AI, che le decide entro il mandato o le porta al responsabile, in termini di business.",
+   "The business owner decides up front, with a mandate. The agent team carries out every phase and settles what can be undone. Irreversible decisions and reserved matters go to the AI Manager, which decides them within the mandate or brings them to the owner, in business terms.")
 for _i, _it, _en in [(3, "AI Squad per pacchetto, Scrum Master AI", "Agent teams per package, AI Scrum Master"),
                      (4, "Più modelli divergono, un analista converge", "Several models diverge, one analyst converges"),
                      (5, "Backbone, Brain, interfacce, Hairs", "Backbone, Brain, interfaces, Hairs"),
@@ -1647,13 +1648,13 @@ for _i, _it, _en in [(3, "AI Squad per pacchetto, Scrum Master AI", "Agent teams
 # --- Pratiche ripensate (tabella della panoramica) ---
 PRACT["it"].update(p="Gli agenti eseguono le pratiche; il responsabile di business resta chi le governa.", you="Ruolo del responsabile di business")
 PRACT["en"].update(p="Agents execute the practices; the business owner remains the one who governs them.", you="Business owner's role")
-for _i, (_a, _b) in enumerate([("Redige il mandato.", "Drafts the mandate."), ("Decide ciò che non si può annullare.", "Decides what cannot be undone."),
+for _i, (_a, _b) in enumerate([("Redige il mandato.", "Drafts the mandate."), ("Fissa il mandato e decide ciò che il Manager AI gli porta.", "Sets the mandate and decides what the AI Manager brings."),
                                ("Approva budget e livello.", "Approves budget and level."), ("Riceve una revisione per ciclo, senza riunioni.", "Receives one review per cycle, without meetings."),
                                ("Approva la Visione ai gate.", "Approves the Vision at the gates."), ("Approva Principi e Decisioni.", "Approves Principles and Decisions."),
                                ("Sceglie la classe del progetto.", "Chooses the project class."), ("Accetta il risultato.", "Accepts the result."),
                                ("Consulta gli esiti, senza dettagli tecnici.", "Reviews the results, without technical detail."), ("Legge e approva il ciclo.", "Reads and approves the cycle.")]):
     _T(PRACT, ["rows", _i, 5], _a, _b)
-_T(PRACT, ["rows", 1, 4], "Ciò che si può annullare lo decide l'AI Squad; ciò che non si può annullare, il responsabile di business.", "What can be undone is decided by the agent team; what cannot, by the business owner.")
+_T(PRACT, ["rows", 1, 4], "Ciò che si può annullare lo decide l'AI Squad; ciò che non si può annullare passa dal Manager AI, che lo decide entro il mandato o lo porta al responsabile di business.", "What can be undone is decided by the agent team; what cannot goes to the AI Manager, which decides it within the mandate or brings it to the business owner.")
 
 # --- Pagina dei framework ---
 FWPAGE["it"].update(why="Le pratiche di management esistenti restano valide. Il metodo le rilegge per AI Squad; il responsabile di business continua a governarle.",
@@ -1666,12 +1667,12 @@ FWPAGE["it"]["lab"]["you"] = "Ruolo del responsabile di business"; FWPAGE["en"][
 _T(FWPAGE, ["fws", 0, "you"], "Porta contributi ai gate e approva la Visione.", "Brings input at the gates and approves the Vision.")
 _T(FWPAGE, ["fws", 1, "you"], "Non partecipa a riunioni: riceve una revisione per ciclo.", "Attends no meetings: receives one review per cycle.")
 _T(FWPAGE, ["fws", 1, "rules", 1, 0], "La retrospettiva ottimizza le squadre; i cambi di Decisione salgono al responsabile di business con una SWOT.", "The retrospective optimises teams; Decision changes are escalated to the business owner with a SWOT.")
-_T(FWPAGE, ["fws", 2, "after", 1], "Non si può annullare: decide il responsabile di business", "Cannot be undone: the business owner decides")
-_T(FWPAGE, ["fws", 2, "change", 1], "Un classificatore su un modello diverso stabilisce che cosa sale; nel dubbio, la decisione sale.", "A classifier on a different model determines what is escalated; when in doubt, the decision is escalated.")
+_T(FWPAGE, ["fws", 2, "after", 1], "Non si può annullare: passa dal Manager AI", "Cannot be undone: goes through the AI Manager")
+_T(FWPAGE, ["fws", 2, "change", 1], "Un classificatore su un modello diverso stabilisce che cosa è un Do e arriva al Manager AI; nel dubbio, la scelta sale.", "A classifier on a different model determines what is a Do and reaches the AI Manager; when in doubt, the choice is escalated.")
 _T(FWPAGE, ["fws", 2, "change", 2], "Si misurano le decisioni non salite che avrebbero dovuto salire e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
-_T(FWPAGE, ["fws", 2, "you"], "Decide ciò che non si può annullare e le riserve del mandato.", "Decides what cannot be undone and the matters reserved in the mandate.")
-_T(FWPAGE, ["fws", 2, "rules", 1, 0], "Delegate: porte a due vie agli agenti. Do: porte a una via al responsabile di business.", "Delegate: two-way doors to agents. Do: one-way doors to the business owner.")
-_T(FWPAGE, ["fws", 2, "sub"], "Ciò che si può annullare lo decide l'AI Squad; ciò che non si può annullare, il responsabile di business.", "What can be undone is decided by the agent team; what cannot, by the business owner.")
+_T(FWPAGE, ["fws", 2, "you"], "Fissa il mandato e le riserve e decide ciò che il Manager AI gli porta.", "Sets the mandate and the reserved matters and decides what the AI Manager brings.")
+_T(FWPAGE, ["fws", 2, "rules", 1, 0], "Delegate: porte a due vie agli agenti. Do: porte a una via al Manager AI, che decide entro il mandato o le porta al responsabile di business.", "Delegate: two-way doors to agents. Do: one-way doors to the AI Manager, which decides within the mandate or brings them to the business owner.")
+_T(FWPAGE, ["fws", 2, "sub"], "Ciò che si può annullare lo decide l'AI Squad; ciò che non si può annullare passa dal Manager AI, che lo decide entro il mandato o lo porta al responsabile di business.", "What can be undone is decided by the agent team; what cannot goes to the AI Manager, which decides it within the mandate or brings it to the business owner.")
 _T(FWPAGE, ["fws", 3, "you"], "Approva Principi e Decisioni con impatto di business.", "Approves Principles and Decisions with business impact.")
 _T(FWPAGE, ["fws", 4, "after", 2], "UAT con il responsabile di business", "UAT with the business owner")
 _T(FWPAGE, ["fws", 5, "change", 0], "Gli agenti lavorano in Wave brevi; il responsabile di business riceve una sola revisione per ciclo.", "Agents work in short Waves; the business owner receives a single review per cycle.")
@@ -1686,7 +1687,7 @@ LEVELS["en"].update(up_h="Moving to a higher level", ex_h="Example: an idea that
                     down="In the blocking mode, if a requirement lapses, the project automatically drops a level: until it is restored, only corrective releases are allowed.")
 _T(LEVELS, ["up", 0, 1], "Risultati dimostrati", "Results demonstrated")
 _T(LEVELS, ["up", 1, 1], "Requisiti aggiuntivi soddisfatti", "Additional requirements met")
-_T(LEVELS, ["up", 2, 1], "Decisione del responsabile di business", "Business owner's decision")
+_T(LEVELS, ["up", 2, 1], "Decisione sul passaggio", "Decision to move up")
 _T(LEVELS, ["levels", 0, "who"], "Solo chi lo costruisce.", "Only its builder.")
 _T(LEVELS, ["levels", 0, "ex", 1], "Un assistente per i propri documenti", "An assistant for one's own documents")
 _T(LEVELS, ["levels", 1, "who"], "I colleghi della stessa organizzazione.", "Colleagues in the same organisation.")
@@ -1756,11 +1757,27 @@ HOME7["it"].update(keys_label="Parametri del metodo",
   keys=[("1", "Chi decide legge una revisione di una pagina a settimana."), ("0", "Gli agenti lavorano; nessun lavoro si chiude senza una prova."), ("3", "Tre livelli: per sé, per il proprio team, per i clienti.")])
 HOME7["en"].update(keys_label="Parameters of the method",
   keys=[("1", "The decision-maker reads a one-page review each week."), ("0", "Agents do the work; nothing is closed without evidence."), ("3", "Three levels: for oneself, for one's team, for customers.")])
+# --- Decisioni: che cosa arriva sempre alla persona (CR-060; Guide §4 "Approvals in the Human Manager's stead", §5) ---
+COMP["decisioni"]["it"].update(mine_h="Che cosa arriva sempre a te",
+    mine=["Un tetto di spesa più alto.",
+          "Ogni cambiamento di ciò che hai chiesto.",
+          "Ogni cambiamento della sicurezza che hai scelto.",
+          "La Visione, quando il giudice della Scoperta non dà esito «convergente»."],
+    mine_p=["Le altre approvazioni e gli altri Do, porte a una via e riserve del mandato comprese, li decide il Manager AI al posto tuo, quando può assumere la risposta dalle informazioni ricevute, entro la delega che il mandato registra. Quando un'informazione è critica per procedere e non può essere assunta, li porta a te.",
+            "Le decisioni del Manager AI sono registrate come sue, con la legge applicata, e le vedi nella Vista del Manager."])
+COMP["decisioni"]["en"].update(mine_h="What always reaches you",
+    mine=["A higher spending cap.",
+          "Any change to what you asked for.",
+          "Any change to the security you chose.",
+          "The Vision, when the Discovery judge does not return a “convergent” outcome."],
+    mine_p=["The other approvals and Do escalations, one-way doors and reserved matters included, are decided by the AI Manager in your place, when it can assume the answer from the information received, within the delegation that the mandate records. When a piece of information is critical to proceed and cannot be assumed, it brings them to you.",
+            "The AI Manager's decisions are recorded as its own, with the law applied, and you see them in the Manager View."])
+
 _CLAIM = {
  "principi": ("Ogni regola del metodo discende da otto principi.", "Every rule of the method derives from eight principles."),
  "ruoli": ("Ognuno risponde di ciò che decide.", "Everyone is accountable for what they decide."),
  "fasi": ("Gli agenti svolgono tutte le fasi; le decisioni previste restano a una persona.", "Agents carry out every phase; the planned decisions remain with a person."),
- "decisioni": ("Ciò che non si può annullare lo decide una persona.", "What cannot be undone is decided by a person."),
+ "decisioni": ("Ciò che cambia quanto hai chiesto arriva sempre a te.", "Anything that changes what you asked for always reaches you."),
  "qualita": ("Nessun lavoro si chiude senza una prova.", "No piece of work closes without evidence."),
  "ritmo": ("Il responsabile di business legge una pagina a settimana. Gli agenti fanno il resto, e lo documentano.", "The business owner reads one page a week. The agents do the rest, and document it."),
  "livelli": ("Più persone useranno il risultato, più garanzie servono.", "The more people will use the result, the more safeguards are needed."),
@@ -1891,7 +1908,7 @@ GUIDE = {
                ("L'esempio presuppone un'organizzazione già qualificata al livello 1: la prima adozione parte dal livello 0, con un progetto per uso proprio.", None),
                ("Poi avvia la Scoperta: più modelli esplorano il problema con l'AI Design Thinking e il Coordinatore AI ti propone la Visione, che puoi correggere prima del mandato.", None)]),
    dict(t="Approva il mandato", screen="chat", wtitle="Sessione",
-        bubbles=[("ai", "Ti propongo il mandato: classe 1, budget 50 € al mese, ciclo settimanale. Le riserve restano a te."),
+        bubbles=[("ai", "Ti propongo il mandato: classe 1, budget 50 € al mese, ciclo settimanale, con un elenco di riserve."),
                  ("me", "Il budget va bene. Aggiungi tra le riserve l'invio di email esterne."),
                  ("ai", "Aggiunto. Approvi il mandato?"), ("me", "Approvo il mandato.")],
         items=[("Il Coordinatore AI ti propone il mandato in una pagina: classe, budget, deleghe, riserve, criteri di successo e di arresto.", None),
@@ -1926,7 +1943,7 @@ GUIDE = {
                ("The example assumes an organisation already qualified at level 1: a first adoption starts at level 0, with a project for one's own use.", None),
                ("Then it starts Discovery: several models explore the problem with AI Design Thinking, and it proposes the Vision, which you can correct before the mandate.", None)]),
    dict(t="Approve the mandate", screen="chat", wtitle="Session",
-        bubbles=[("ai", "Here is the proposed mandate: class 1, budget €50 per month, weekly cycle. Reserved matters stay with you."),
+        bubbles=[("ai", "Here is the proposed mandate: class 1, budget €50 per month, weekly cycle, with a list of reserved matters."),
                  ("me", "The budget is fine. Add sending external emails to the reserved matters."),
                  ("ai", "Added. Do you approve the mandate?"), ("me", "I approve the mandate.")],
         items=[("The AI Coordinator proposes the mandate on one page: class, budget, delegations, reserved matters, success and stop criteria.", None),

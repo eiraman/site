@@ -18,7 +18,7 @@ ARTEFACTS = {
         ("registry", "0.16.0", ""), ("coordinator", "0.25.0", ""), ("manager_ai", "0.9.0", ""), ("scrum_master", "0.5.0", ""),
         ("seniority", "0.5.2", ""), ("wire", "0.7.0", ""), ("template", "0.4.0", ""), ("tools", "0.6.2", ""),
         ("passo", "0.11.0", ""), ("registra_agente", "0.6.0", ""), ("valida_wire", "0.7.0", ""), ("framework", "0.4.0", ""),
-        ("site", "0.16.0", ""), ("kit", "0.15.0", ""),
+        ("site", "0.16.1", ""), ("kit", "0.15.0", ""),
     ],
     "rc.8": [  # (key, version, state): CR-047, 5 December 2026; registry, coordinator, manager_ai, scrum_master, wire, passo, registra_agente, site and kit updated on 6 December 2026 by CR-052 (executive Manager View) and CR-053, CR-054, CR-055 (reading maps, time and rework, working memory); "tools" is the tools repository (unchanged, TOOLS_REF 0.6.2), the three scripts are the copies kept in the registry
         ("guide", "1.0.0-rc.8", ""), ("guide_it", "1.0.0-rc.8+it.1", ""),

@@ -18,6 +18,64 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-28
+
+Scope: Change Request CR-060 of the method project: the site said that one-way doors always go to the Human Manager; since the Guide
+1.0.0-rc.7 every Do, one-way doors included, reaches the AI Manager, which decides it in the Human Manager's stead within the delegation
+of the mandate or brings it to them (Guide §4, Approvals in the Human Manager's stead, and §5, Do through the AI Manager). Site bump:
+PATCH, texts only. Kit unchanged (0.15.0, sha256 `17753156…`). Pinned inputs unchanged.
+
+### Added (CR-060)
+
+- Decisions page (`decisioni.html`, `en/decisions.html`): section "What always reaches you" (IT "Che cosa arriva sempre a te"): a higher
+  spending cap; any change to what was asked; any change to the security chosen; the Vision when the Discovery judge does not return a
+  "convergent" outcome. Then: the other approvals and Do escalations, one-way doors and reserved matters included, are decided by the AI
+  Manager when it can assume the answer, within the delegation of the mandate; it brings them to the person when the information is
+  critical and cannot be assumed; its decisions are recorded as its own, with the law applied, and are visible in the Manager View.
+
+### Changed (CR-060)
+
+- Decisions page (IT and EN): the line under the title ("Anything that changes what you asked for always reaches you"); the opening
+  paragraph (irreversible and reserved decisions go to the AI Manager); the "Do" tile, title ("goes through the AI Manager") and text;
+  rule E1 (it no longer implies that every reserved matter reaches the business owner); rule E4 (the classifier determines whether a
+  choice is a Do, which reaches the AI Manager).
+- Principles page (`principi.html`, `en/principles.html`): the tile "What cannot be undone ..." and its text.
+- Method page (`metodo.html`, `en/method.html`): the "How it works" text; in the table of practices, "What changes" for delegation and
+  "Business owner's role" for the mandate row.
+- Frameworks page (`framework.html`, `en/frameworks.html`), delegation: subtitle, the "cannot be undone" line, the classifier sentence,
+  the business owner's role and the Delegate/Do rule.
+- Adoption levels page (`livelli.html`, `en/levels.html`), third step of moving up: title and text (moving up is a one-way door and goes
+  through the AI Manager, Guide §14.2).
+- Functional map (`mappa.html`, `en/map.html`, historical diagram 0.2, replacements in `generator/build.py`): the sentence on one-way
+  doors, the label and the accessible description of the escalation diagram, the sentence on reserved matters in the caption, and the
+  line "Decides" of the Product Owner box ("Do from AI Manager, acceptance").
+- "How to use it" (`come-usarlo.html`, `en/how-to-use.html`), example dialogue: "Reserved matters stay with you" becomes "with a list of
+  reserved matters".
+- `generator/build.py`: `SITE_VERSION` 0.16.1; the Decisions page renders the new section. `generator/releases.py`: the versions page
+  lists site 0.16.1.
+
+### Removed
+
+- Decisions page (IT and EN): "What cannot be undone is decided by a person" ("Ciò che non si può annullare lo decide una persona");
+  "The agent team takes the others" ("Le altre sono prese dall'AI Squad"); "Do · the business owner decides" ("Do · decide il
+  responsabile di business").
+- Principles page: "What cannot be undone is decided by a person" ("Ciò che non si annulla lo decide una persona"); "The AI Squad
+  decides the rest" ("Il resto lo decide l'AI Squad").
+- Method and Frameworks pages: "Decides what cannot be undone" ("Decide ciò che non si può annullare"); "Cannot be undone: the business
+  owner decides" ("Non si può annullare: decide il responsabile di business").
+- Adoption levels page: "Business owner's decision" as the title of the third step; "It is a choice that is not easily undone" ("È una
+  scelta da cui non si torna indietro facilmente").
+- Functional map: "A one-way door goes to the Human Manager"; "Do · the Human Manager decides"; "Decides: Do,
+  acceptance, level"; "reserved matters (E1) always go to the
+  Human Manager" (and the Italian equivalents).
+- "How to use it": "Reserved matters stay with you" ("Le riserve restano a te").
+
+### Unchanged on purpose
+
+- The historical specification 0.3 and its download (they still say that one-way doors always go to the Human Manager: it is the text of
+  that version); the older entries of the Versions page; "Silence never approves" and "When in doubt, treat it as a one-way door" (Guide
+  §5); the unused home page strings in `generator/content.py` (`HOME4`, with a quiz that no page renders).
+
 ## [0.16.0] - 2026-12-18
 
 Scope: Change Requests CR-057 (triage of the review findings by the AI Manager), CR-058 (dependency map and completeness and consistency check) and CR-059 (thirteen lessons, L1 to L13) of the method project, requested by the Human Manager. Site bump: MINOR (content: texts and Versions page news). Kit bumped to 0.15.0 (MINOR, VERSIONING §2.4): it bundles the Guide 1.0.0-rc.9 (+it.1) and the registry 0.16.0, which carry new obligations and new tool behaviour; sha256 `17753156…`. Pinned inputs changed: `guide.ref` is the commit of eiraman/guide 1.0.0-rc.9 (`784bede`, was 1.0.0-rc.8 `76a60ae`) and `profiles.ref` is the commit of eiraman/role-profiles 0.16.0 (`23b676c`, was 0.15.0 `eb92460`). No benefit is claimed: the rules are a trial.
