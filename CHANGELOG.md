@@ -38,17 +38,28 @@ PATCH, texts only. Kit unchanged (0.15.0, sha256 `17753156…`). Pinned inputs u
 - Decisions page (IT and EN): the line under the title ("Anything that changes what you asked for always reaches you"); the opening
   paragraph (irreversible and reserved decisions go to the AI Manager); the "Do" tile, title ("goes through the AI Manager") and text;
   rule E1 (it no longer implies that every reserved matter reaches the business owner); rule E4 (the classifier determines whether a
-  choice is a Do, which reaches the AI Manager).
+  choice is a Do, which reaches the AI Manager; in case of disagreement the choice is escalated to the AI Manager). The new section also
+  says in a few words what the Discovery judge is.
 - Principles page (`principi.html`, `en/principles.html`): the tile "What cannot be undone ..." and its text.
 - Method page (`metodo.html`, `en/method.html`): the "How it works" text; in the table of practices, "What changes" for delegation and
   "Business owner's role" for the mandate row.
 - Frameworks page (`framework.html`, `en/frameworks.html`), delegation: subtitle, the "cannot be undone" line, the classifier sentence,
-  the business owner's role and the Delegate/Do rule.
+  the business owner's role and the Delegate/Do rule; the classifier sentence says that in doubt the choice is escalated to the AI
+  Manager.
+- Changing a Decision (How AI Squads are organised, `squadre.html`, `en/teams.html`, tile on the retrospective and rule 5; Frameworks
+  page, Scrum): the change goes, with a SWOT, to the AI Manager, which decides within the mandate or brings it to the person (Guide §5).
+- Recurring divergence, K9 (Quality page, `qualita.html`, `en/quality.html`; functional map diagram): a Do to review the mandate,
+  through the AI Manager (Guide §6).
+- Phases page (`fasi.html`, `en/phases.html`): the line under the title, the opening paragraph, "Approves the Vision" and "Approves
+  Principles and budget" in the phase tiles: directly or through the AI Manager (Guide §8).
+- Discovery page (`scoperta.html`, `en/discovery.html`): the decision tile, title and text, and step 4: with a "convergent" outcome of
+  the judge the AI Manager decides the Vision (Guide §8).
 - Adoption levels page (`livelli.html`, `en/levels.html`), third step of moving up: title and text (moving up is a one-way door and goes
   through the AI Manager, Guide §14.2).
 - Functional map (`mappa.html`, `en/map.html`, historical diagram 0.2, replacements in `generator/build.py`): the sentence on one-way
   doors, the label and the accessible description of the escalation diagram, the sentence on reserved matters in the caption, and the
-  line "Decides" of the Product Owner box ("Do from AI Manager, acceptance").
+  line "Decides" of the Product Owner box ("Do from AI Manager, acceptance"); the accessible description of the applicability gate
+  (moving up takes a Do, which the AI Manager decides or brings to the Human Manager); the K9 line of the escalation diagram.
 - "How to use it" (`come-usarlo.html`, `en/how-to-use.html`), example dialogue: "Reserved matters stay with you" becomes "with a list of
   reserved matters".
 - `generator/build.py`: `SITE_VERSION` 0.16.1; the Decisions page renders the new section. `generator/releases.py`: the versions page
@@ -69,12 +80,21 @@ PATCH, texts only. Kit unchanged (0.15.0, sha256 `17753156…`). Pinned inputs u
   acceptance, level"; "reserved matters (E1) always go to the
   Human Manager" (and the Italian equivalents).
 - "How to use it": "Reserved matters stay with you" ("Le riserve restano a te").
+- Teams and Frameworks pages: "Decisions stay with the business owner" ("le Decisioni restano al responsabile di business"); Decision
+  changes "escalated to the business owner" ("salgono al responsabile di business").
+- Quality page and functional map: repeated divergence as "a topic for the business owner" ("un tema per il responsabile di business";
+  "tema al Manager umano").
+- Phases page: "the planned decisions remain with a person" ("le decisioni previste restano a una persona").
+- Discovery page: "Business owner's decision" as the title of the tile; "The Human Manager approves the Vision or relaunches the
+  exploration" as an unconditional step 4.
+- Functional map: "Moving up takes a Do by the Product Owner and evidence" ("Si sale di livello con un Do del Product Owner").
 
 ### Unchanged on purpose
 
 - The historical specification 0.3 and its download (they still say that one-way doors always go to the Human Manager: it is the text of
   that version); the older entries of the Versions page; "Silence never approves" and "When in doubt, treat it as a one-way door" (Guide
-  §5); the unused home page strings in `generator/content.py` (`HOME4`, with a quiz that no page renders).
+  §5); the home page strings of `HOME4` in `generator/content.py` that no page renders, the quiz included
+  (`build.py` uses only `invite_btn` of `HOME4`).
 
 ## [0.16.0] - 2026-12-18
 

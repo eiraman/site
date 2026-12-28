@@ -604,7 +604,7 @@ COMP["scoperta"] = dict(icon="bulb", tone="ai", spec=(5,),
     rules=[("1", "Divergenza: più modelli con ruoli definiti generano ipotesi, problemi, benefici e principi."),
            ("2", "Gate: in momenti prefissati il Manager umano aggiunge spunti, che rilanciano la divergenza."),
            ("3", "Convergenza: un solo analista raccoglie, rivede e produce la bozza di Visione e dello Scope Management."),
-           ("4", "Il Manager umano approva la Visione oppure rilancia l'esplorazione.")]),
+           ("4", "Con esito «convergente» del giudice la Visione la decide il Manager AI; negli altri casi il Manager umano la approva oppure rilancia l'esplorazione.")]),
   en=dict(card="Discovery with Design Thinking", line="Many ideas, then one Vision.", h1="How does a shared idea take shape?",
     why="As in a Design Thinking workshop: first ideas open up, then they converge. Machines have no common sense, though, so clear boundaries are needed.",
     how="Several models, each with a role, explore the problem independently. You can step in at fixed moments. Then an analyst gathers, chooses and writes the first Vision.",
@@ -616,7 +616,7 @@ COMP["scoperta"] = dict(icon="bulb", tone="ai", spec=(5,),
     rules=[("1", "Divergence: several models with defined roles generate hypotheses, problems, benefits and principles."),
            ("2", "Gates: at predefined moments the Human Manager adds inputs, which relaunch divergence."),
            ("3", "Convergence: a single analyst gathers, reviews and produces the draft Vision and Scope Management."),
-           ("4", "The Human Manager approves the Vision or relaunches the exploration.")]))
+           ("4", "With a “convergent” outcome from the judge the AI Manager decides the Vision; otherwise the Human Manager approves it or relaunches the exploration.")]))
 
 # Qualità: i 4 tipi di test DevSecOps
 COMP["qualita"]["it"]["tests_h"] = "I quattro tipi di test (DevSecOps)"
@@ -1511,9 +1511,9 @@ _COMP_HEAD = {
    "Roles and responsibilities", "Who decides, who executes, who is accountable.",
    "An explicit division of roles is the condition for delegating work to agents while keeping it under governance."),
  "fasi": ("Fasi del ciclo di produzione", "Dalla prima idea al servizio in esercizio.",
-   "Tutte le fasi sono svolte dall'AI Squad. Il responsabile di business interviene nei punti di decisione previsti per ciascuna fase.",
+   "Tutte le fasi sono svolte dall'AI Squad. Il responsabile di business interviene nei punti di decisione previsti per ciascuna fase, direttamente o attraverso il Manager AI.",
    "Phases of the production cycle", "From the first idea to a running service.",
-   "The agent team carries out every phase. The business owner intervenes at the decision points set for each phase."),
+   "The agent team carries out every phase. The business owner intervenes at the decision points set for each phase, directly or through the AI Manager."),
  "decisioni": ("Decisioni ed escalation", "Quali decisioni salgono al responsabile di business.",
    "Le decisioni che non si possono annullare e quelle che toccano le riserve del mandato passano dal Manager AI, che le decide entro il mandato o le porta al responsabile di business. Le scelte che si possono annullare, fuori dalle riserve, le prende l'AI Squad.",
    "Decisions and escalation", "Which decisions are escalated to the business owner.",
@@ -1579,29 +1579,28 @@ _T(COMP["principi"], ["tiles", 1, 2], "Si decide prima, non a ogni passo", "Deci
 _T(COMP["principi"], ["tiles", 1, 3], "Un mandato chiaro sostituisce le approvazioni puntuali.", "A clear mandate replaces step-by-step approvals.")
 _T(COMP["principi"], ["tiles", 2, 2], "Ciò che non si annulla non lo decide l'AI Squad", "What cannot be undone is not decided by the agent team")
 _T(COMP["principi"], ["tiles", 2, 3], "Passa dal Manager AI, che decide entro il mandato o lo porta a te.", "It goes to the AI Manager, which decides within the mandate or brings it to you.")
-_T(COMP["principi"], ["tiles", 2, 3], "Il resto lo decide l'AI Squad.", "The agent team decides the rest.")
 _T(COMP["principi"], ["tiles", 5, 3], "Il revisore lavora un livello sopra; per sicurezza e dati personali, su un modello diverso.", "The reviewer works one level above; for security and personal data, on a different model.")
 _T(COMP["ruoli"], ["tiles", 0, 3], "Responsabile di business: mandato, budget, decisioni di business, accettazione.", "Business owner: mandate, budget, business decisions, acceptance.")
 _T(COMP["ruoli"], ["tiles", 4, 3], "Controlla a campione che le decisioni dovute siano state sottoposte al responsabile di business.", "Samples work to check that due decisions were escalated to the business owner.")
-for _i, (_a, _b) in enumerate([("Approva la Visione", "Approves the Vision"), ("Interviene solo se l'esito è negativo", "Intervenes only if the outcome is negative"),
-                               ("Approva Principi e budget", "Approves Principles and budget"), ("Una revisione a settimana", "One review a week"),
+for _i, (_a, _b) in enumerate([("Approva la Visione, anche tramite il Manager AI", "Approves the Vision, directly or through the AI Manager"), ("Interviene solo se l'esito è negativo", "Intervenes only if the outcome is negative"),
+                               ("Approva Principi e budget, anche tramite il Manager AI", "Approves Principles and budget, directly or through the AI Manager"), ("Una revisione a settimana", "One review a week"),
                                ("Accetta il risultato", "Accepts the result")]):
     _T(COMP["fasi"], ["phases", _i, 2], _a, _b)
 _T(COMP["fasi"], ["you"], "Responsabile di business:", "Business owner:")
 _T(COMP["decisioni"], ["trio", 2, 2], "Do · passa dal Manager AI", "Do · goes through the AI Manager")
 _T(COMP["decisioni"], ["rules", 0, 1], "Il mandato elenca le riserve; quando una arriva al responsabile di business, arriva come impatto di business, non come scelta tecnica.", "The mandate lists reserved matters; when one reaches the business owner, it comes as business impact, not as a technical choice.")
-_T(COMP["decisioni"], ["rules", 3, 1], "Un classificatore su un modello diverso stabilisce se una scelta è un Do, che arriva al Manager AI; in caso di disaccordo, la scelta sale.", "A classifier on a different model determines whether a choice is a Do, which reaches the AI Manager; in case of disagreement, the choice is escalated.")
+_T(COMP["decisioni"], ["rules", 3, 1], "Un classificatore su un modello diverso stabilisce se una scelta è un Do, che arriva al Manager AI; in caso di disaccordo, la scelta sale al Manager AI.", "A classifier on a different model determines whether a choice is a Do, which reaches the AI Manager; in case of disagreement, the choice is escalated to the AI Manager.")
 _T(COMP["decisioni"], ["rules", 5, 1], "Si misurano le decisioni che avrebbero dovuto salire e non sono salite, e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
-_T(COMP["qualita"], ["rules", 6, 1], "Proposte molto divergenti: si sceglie ciò che costa meno annullare; i casi ripetuti diventano un tema per il responsabile di business.", "Highly divergent proposals: the option cheapest to undo is chosen; repeated cases become a topic for the business owner.")
+_T(COMP["qualita"], ["rules", 6, 1], "Proposte molto divergenti: si sceglie ciò che costa meno annullare; se si ripetono sullo stesso tema, il Coordinatore AI propone un Do per rivedere il mandato, che passa dal Manager AI.", "Highly divergent proposals: the option cheapest to undo is chosen; if they recur on the same theme, the AI Coordinator proposes a Do to review the mandate, which goes through the AI Manager.")
 _T(COMP["ritmo"], ["lane_po"], "Ciclo di governo del responsabile di business", "Business owner's governance cycle")
 _T(COMP["documenti"], ["pyr", 0, 1], "Approvazione: Visione, Principi, mandato", "Approval: Vision, Principles, mandate")
 _T(COMP["documenti"], ["pyr", 1, 1], "Lettura e decisione: una pagina per decisione", "Reading and decision: one page per decision")
 _T(COMP["sicurezza"], ["inside"], "Resta nell'ambiente del progetto", "Stays in the project environment")
-_T(COMP["squadre"], ["tiles", 3, 3], "Migliora la composizione delle squadre; le Decisioni restano al responsabile di business.", "Improves team composition; Decisions stay with the business owner.")
-_T(COMP["squadre"], ["rules", 4, 1], "I risparmi entro tolleranza si applicano senza escalation; il cambio di una Decisione sale al responsabile di business con una SWOT.", "Savings within tolerance apply without escalation; changing a Decision is escalated to the business owner with a SWOT.")
+_T(COMP["squadre"], ["tiles", 3, 3], "Migliora la composizione delle squadre; il cambio di una Decisione passa dal Manager AI.", "Improves team composition; changing a Decision goes to the AI Manager.")
+_T(COMP["squadre"], ["rules", 4, 1], "I risparmi entro tolleranza si applicano senza escalation; il cambio di una Decisione passa, con una SWOT, dal Manager AI, che decide entro il mandato o lo porta a te.", "Savings within tolerance apply without escalation; changing a Decision goes, with a SWOT, to the AI Manager, which decides within the mandate or brings it to you.")
 _T(COMP["scoperta"], ["flow", 1, 1], "Contributi del responsabile di business, a gate fissi", "Business owner's input, at fixed gates")
-_T(COMP["scoperta"], ["tiles", 3, 2], "Decisione del responsabile di business", "Business owner's decision")
-_T(COMP["scoperta"], ["tiles", 3, 3], "Approva la Visione o rilancia l'esplorazione.", "Approves the Vision or relaunches the exploration.")
+_T(COMP["scoperta"], ["tiles", 3, 2], "Decisione sulla Visione", "Decision on the Vision")
+_T(COMP["scoperta"], ["tiles", 3, 3], "Con esito «convergente» del giudice decide il Manager AI; negli altri casi il responsabile di business approva la Visione o rilancia l'esplorazione.", "With a “convergent” outcome from the judge the AI Manager decides; otherwise the business owner approves the Vision or relaunches the exploration.")
 
 # --- Home testuale ---
 HOME7["it"].update(
@@ -1666,9 +1665,9 @@ FWPAGE["en"].update(why="Existing management practices remain valid. The method 
 FWPAGE["it"]["lab"]["you"] = "Ruolo del responsabile di business"; FWPAGE["en"]["lab"]["you"] = "Business owner's role"
 _T(FWPAGE, ["fws", 0, "you"], "Porta contributi ai gate e approva la Visione.", "Brings input at the gates and approves the Vision.")
 _T(FWPAGE, ["fws", 1, "you"], "Non partecipa a riunioni: riceve una revisione per ciclo.", "Attends no meetings: receives one review per cycle.")
-_T(FWPAGE, ["fws", 1, "rules", 1, 0], "La retrospettiva ottimizza le squadre; i cambi di Decisione salgono al responsabile di business con una SWOT.", "The retrospective optimises teams; Decision changes are escalated to the business owner with a SWOT.")
+_T(FWPAGE, ["fws", 1, "rules", 1, 0], "La retrospettiva ottimizza le squadre; i cambi di Decisione passano, con una SWOT, dal Manager AI, che decide entro il mandato o li porta a te.", "The retrospective optimises teams; Decision changes go, with a SWOT, to the AI Manager, which decides within the mandate or brings them to you.")
 _T(FWPAGE, ["fws", 2, "after", 1], "Non si può annullare: passa dal Manager AI", "Cannot be undone: goes through the AI Manager")
-_T(FWPAGE, ["fws", 2, "change", 1], "Un classificatore su un modello diverso stabilisce che cosa è un Do e arriva al Manager AI; nel dubbio, la scelta sale.", "A classifier on a different model determines what is a Do and reaches the AI Manager; when in doubt, the choice is escalated.")
+_T(FWPAGE, ["fws", 2, "change", 1], "Un classificatore su un modello diverso stabilisce che cosa è un Do e arriva al Manager AI; nel dubbio, la scelta sale al Manager AI.", "A classifier on a different model determines what is a Do and reaches the AI Manager; when in doubt, the choice is escalated to the AI Manager.")
 _T(FWPAGE, ["fws", 2, "change", 2], "Si misurano le decisioni non salite che avrebbero dovuto salire e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
 _T(FWPAGE, ["fws", 2, "you"], "Fissa il mandato e le riserve e decide ciò che il Manager AI gli porta.", "Sets the mandate and the reserved matters and decides what the AI Manager brings.")
 _T(FWPAGE, ["fws", 2, "rules", 1, 0], "Delegate: porte a due vie agli agenti. Do: porte a una via al Manager AI, che decide entro il mandato o le porta al responsabile di business.", "Delegate: two-way doors to agents. Do: one-way doors to the AI Manager, which decides within the mandate or brings them to the business owner.")
@@ -1763,20 +1762,22 @@ COMP["decisioni"]["it"].update(mine_h="Che cosa arriva sempre a te",
           "Ogni cambiamento di ciò che hai chiesto.",
           "Ogni cambiamento della sicurezza che hai scelto.",
           "La Visione, quando il giudice della Scoperta non dà esito «convergente»."],
-    mine_p=["Le altre approvazioni e gli altri Do, porte a una via e riserve del mandato comprese, li decide il Manager AI al posto tuo, quando può assumere la risposta dalle informazioni ricevute, entro la delega che il mandato registra. Quando un'informazione è critica per procedere e non può essere assunta, li porta a te.",
+    mine_p=["Il giudice della Scoperta è un agente indipendente che valuta se si sa abbastanza per costruire ciò che hai chiesto.",
+            "Le altre approvazioni e gli altri Do, porte a una via e riserve del mandato comprese, li decide il Manager AI al posto tuo, quando può assumere la risposta dalle informazioni ricevute, entro la delega che il mandato registra. Quando un'informazione è critica per procedere e non può essere assunta, li porta a te.",
             "Le decisioni del Manager AI sono registrate come sue, con la legge applicata, e le vedi nella Vista del Manager."])
 COMP["decisioni"]["en"].update(mine_h="What always reaches you",
     mine=["A higher spending cap.",
           "Any change to what you asked for.",
           "Any change to the security you chose.",
           "The Vision, when the Discovery judge does not return a “convergent” outcome."],
-    mine_p=["The other approvals and Do escalations, one-way doors and reserved matters included, are decided by the AI Manager in your place, when it can assume the answer from the information received, within the delegation that the mandate records. When a piece of information is critical to proceed and cannot be assumed, it brings them to you.",
+    mine_p=["The Discovery judge is an independent agent that assesses whether enough is known to build what you asked for.",
+            "The other approvals and Do escalations, one-way doors and reserved matters included, are decided by the AI Manager in your place, when it can assume the answer from the information received, within the delegation that the mandate records. When a piece of information is critical to proceed and cannot be assumed, it brings them to you.",
             "The AI Manager's decisions are recorded as its own, with the law applied, and you see them in the Manager View."])
 
 _CLAIM = {
  "principi": ("Ogni regola del metodo discende da otto principi.", "Every rule of the method derives from eight principles."),
  "ruoli": ("Ognuno risponde di ciò che decide.", "Everyone is accountable for what they decide."),
- "fasi": ("Gli agenti svolgono tutte le fasi; le decisioni previste restano a una persona.", "Agents carry out every phase; the planned decisions remain with a person."),
+ "fasi": ("Gli agenti svolgono tutte le fasi; le decisioni previste le prendi tu, direttamente o attraverso il Manager AI.", "Agents carry out every phase; you take the planned decisions, directly or through the AI Manager."),
  "decisioni": ("Ciò che cambia quanto hai chiesto arriva sempre a te.", "Anything that changes what you asked for always reaches you."),
  "qualita": ("Nessun lavoro si chiude senza una prova.", "No piece of work closes without evidence."),
  "ritmo": ("Il responsabile di business legge una pagina a settimana. Gli agenti fanno il resto, e lo documentano.", "The business owner reads one page a week. The agents do the rest, and document it."),
