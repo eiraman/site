@@ -64,6 +64,9 @@ candidate of CR-060 that was never published: its changes are in this entry.
   whether a choice is a Do, which reaches the AI Manager; in case of disagreement it is escalated to the AI Manager).
 - Documents page (`documenti.html`, `en/documents.html`), top level of the pyramid: "Approval: the first mandate; Vision and
   Principles also through the AI Manager" (was "Approval: Vision, Principles, mandate"; Guide §4 and §9).
+- Projects page (`progetti.html`, `en/projects.html`), sentence on what a Do is: it now says that at the date of the page's data (25
+  November 2026) a Do was a decision taken to the Human Manager, and that today a Do reaches the AI Manager, which decides within the
+  mandate or takes it to the Human Manager, except for what always reaches the person (Guide §4 and §5).
 - Principles page (`principi.html`, `en/principles.html`): the tile "What cannot be undone ..." and its text.
 - Method page (`metodo.html`, `en/method.html`): the "How it works" text; in the table of practices, "What changes" for delegation and
   "Business owner's role" for the mandate row; AI Manager card, "What it does": the list of what always reaches you and that the AI

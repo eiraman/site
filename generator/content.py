@@ -1768,7 +1768,7 @@ COMP["decisioni"]["it"].update(mine_h="Che cosa arriva sempre a te",
           "Un'informazione critica per procedere, che non può essere assunta."],
     mine_p=["Il giudice della Scoperta è un agente indipendente che valuta se si sa abbastanza per costruire ciò che hai chiesto.",
             "Ciò che è in questo elenco il Manager AI non lo decide al posto tuo. Le altre decisioni, porte a una via comprese, le prende lui entro la delega che il mandato registra.",
-            "Solo il primo mandato è riservato a te: le modifiche successive le decide il Manager AI entro la delega, anche quando cambiano la delega o le materie riservate, e le vedi nella Vista del Manager. Un tetto di spesa più alto e i cambiamenti di ciò che hai chiesto o della sicurezza restano a te.",
+            "Solo il primo mandato è riservato a te: le modifiche successive le decide il Manager AI, anche quando cambiano la delega o le materie riservate, e le vedi nella Vista del Manager. Un tetto di spesa più alto e i cambiamenti di ciò che hai chiesto o della sicurezza restano a te.",
             "Le decisioni del Manager AI sono registrate come sue, con la legge applicata, e le vedi nella Vista del Manager."])
 COMP["decisioni"]["en"].update(mine_h="What always reaches you",
     mine=["The approval of the first mandate of the project.",
@@ -1781,7 +1781,7 @@ COMP["decisioni"]["en"].update(mine_h="What always reaches you",
           "Information that is critical to proceed and cannot be assumed."],
     mine_p=["The Discovery judge is an independent agent that assesses whether enough is known to build what you asked for.",
             "The AI Manager does not decide what is on this list in your place. It takes the other decisions, one-way doors included, within the delegation that the mandate records.",
-            "Only the first mandate is reserved to you: the AI Manager decides later changes within the delegation, even when they change the delegation or the reserved matters, and you see them in the Manager View. A higher spending cap and changes to what you asked for or to the security stay with you.",
+            "Only the first mandate is reserved to you: the AI Manager decides later changes, even when they change the delegation or the reserved matters, and you see them in the Manager View. A higher spending cap and changes to what you asked for or to the security stay with you.",
             "The AI Manager's decisions are recorded as its own, with the law applied, and you see them in the Manager View."])
 
 _CLAIM = {
@@ -2042,7 +2042,7 @@ PROGETTI = {
   vision="Visione.", bad="Prima le cattive notizie",
   how_h="Come leggere i numeri",
   how=["Ogni numero viene dal registro del progetto, dalla storia delle versioni o dal conteggio delle sessioni di lavoro. Accanto c'è il grado di certezza: misurato (contato), ricostruito (dedotto incrociando le fonti) o stimato.",
-       "Un Do è una decisione portata al Manager umano. Un Delegate è una decisione presa dagli agenti entro il mandato. Il rapporto tra lavoro automatico e interventi del Manager mostra quanto il progetto ha girato da solo.",
+       "Alla data di questi dati un Do era una decisione portata al Manager umano; oggi un Do arriva al Manager AI, che decide entro il mandato o lo porta al Manager umano, salvo ciò che arriva sempre alla persona. Un Delegate è una decisione presa dagli agenti entro il mandato. Il rapporto tra lavoro automatico e interventi del Manager mostra quanto il progetto ha girato da solo.",
        "Un Work Package è un pacchetto di lavoro con obiettivo, criteri di accettazione e verifica; una Wave è un gruppo di pacchetti eseguiti insieme. Un Role Profile è la scheda professionale di un ruolo AI. Le fasi sono Scoperta, POC (prova di fattibilità), Design e planning, Scale (esecuzione) e Accettazione.",
        "I costi sono equivalenti a listino: il lavoro è avvenuto con abbonamenti già attivi, quindi la spesa reale aggiuntiva non è misurata e si dichiara sconosciuta. Dati al 25 novembre 2026."],
   items=[
@@ -2103,7 +2103,7 @@ PROGETTI = {
   vision="Vision.", bad="Bad news first",
   how_h="How to read the numbers",
   how=["Every number comes from the project record, the version history or a count of the work sessions. Next to it is its certainty: measured (counted), reconstructed (inferred by cross-checking sources) or estimated.",
-       "A Do is a decision taken to the Human Manager. A Delegate is a decision taken by the agents within the mandate. The ratio between automated work and Manager interventions shows how far the project ran on its own.",
+       "At the date of these data a Do was a decision taken to the Human Manager; today a Do reaches the AI Manager, which decides within the mandate or takes it to the Human Manager, except for what always reaches the person. A Delegate is a decision taken by the agents within the mandate. The ratio between automated work and Manager interventions shows how far the project ran on its own.",
        "A Work Package is a unit of work with goal, acceptance criteria and verification; a Wave is a group of packages run together. A Role Profile is the professional sheet of an AI role. The phases are Discovery, POC (feasibility test), Design and planning, Scale (execution) and Acceptance.",
        "Costs are list-price equivalents: the work ran on subscriptions already in place, so the actual extra spend is not measured and is declared unknown. Data as of 25 November 2026."],
   items=[
