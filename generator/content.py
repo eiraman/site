@@ -1593,7 +1593,7 @@ _T(COMP["decisioni"], ["rules", 3, 1], "Un classificatore su un modello diverso 
 _T(COMP["decisioni"], ["rules", 5, 1], "Si misurano le decisioni che avrebbero dovuto salire e non sono salite, e quelle salite senza motivo.", "Decisions that should have been escalated and were not, and those escalated needlessly, are measured.")
 _T(COMP["qualita"], ["rules", 6, 1], "Proposte molto divergenti: si sceglie ciò che costa meno annullare; se si ripetono sullo stesso tema, il Coordinatore AI propone un Do per rivedere il mandato, che passa dal Manager AI.", "Highly divergent proposals: the option cheapest to undo is chosen; if they recur on the same theme, the AI Coordinator proposes a Do to review the mandate, which goes through the AI Manager.")
 _T(COMP["ritmo"], ["lane_po"], "Ciclo di governo del responsabile di business", "Business owner's governance cycle")
-_T(COMP["documenti"], ["pyr", 0, 1], "Approvazione: Visione, Principi, mandato", "Approval: Vision, Principles, mandate")
+_T(COMP["documenti"], ["pyr", 0, 1], "Approvazione: il primo mandato; Visione e Principi anche tramite il Manager AI", "Approval: the first mandate; Vision and Principles also through the AI Manager")
 _T(COMP["documenti"], ["pyr", 1, 1], "Lettura e decisione: una pagina per decisione", "Reading and decision: one page per decision")
 _T(COMP["sicurezza"], ["inside"], "Resta nell'ambiente del progetto", "Stays in the project environment")
 _T(COMP["squadre"], ["tiles", 3, 3], "Migliora la composizione delle squadre; il cambio di una Decisione passa dal Manager AI.", "Improves team composition; changing a Decision goes to the AI Manager.")
@@ -1768,6 +1768,7 @@ COMP["decisioni"]["it"].update(mine_h="Che cosa arriva sempre a te",
           "Un'informazione critica per procedere, che non può essere assunta."],
     mine_p=["Il giudice della Scoperta è un agente indipendente che valuta se si sa abbastanza per costruire ciò che hai chiesto.",
             "Ciò che è in questo elenco il Manager AI non lo decide al posto tuo. Le altre decisioni, porte a una via comprese, le prende lui entro la delega che il mandato registra.",
+            "Solo il primo mandato è riservato a te: le modifiche successive le decide il Manager AI entro la delega, anche quando cambiano la delega o le materie riservate, e le vedi nella Vista del Manager. Un tetto di spesa più alto e i cambiamenti di ciò che hai chiesto o della sicurezza restano a te.",
             "Le decisioni del Manager AI sono registrate come sue, con la legge applicata, e le vedi nella Vista del Manager."])
 COMP["decisioni"]["en"].update(mine_h="What always reaches you",
     mine=["The approval of the first mandate of the project.",
@@ -1780,6 +1781,7 @@ COMP["decisioni"]["en"].update(mine_h="What always reaches you",
           "Information that is critical to proceed and cannot be assumed."],
     mine_p=["The Discovery judge is an independent agent that assesses whether enough is known to build what you asked for.",
             "The AI Manager does not decide what is on this list in your place. It takes the other decisions, one-way doors included, within the delegation that the mandate records.",
+            "Only the first mandate is reserved to you: the AI Manager decides later changes within the delegation, even when they change the delegation or the reserved matters, and you see them in the Manager View. A higher spending cap and changes to what you asked for or to the security stay with you.",
             "The AI Manager's decisions are recorded as its own, with the law applied, and you see them in the Manager View."])
 
 _CLAIM = {

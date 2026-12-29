@@ -7,4 +7,4 @@
 # .github/workflows/site-build.yml. Updating it is a reviewed change, with the registry version below.
 # Registry version: 0.17.0
 # Before release this must be the published commit of eiraman/role-profiles (publication order: guide, role-profiles, site).
-ec8bfaf314f45bdb6c7857015b3e95bf6776c649
+3416943612f3c38e84870561391f82f1a338571e

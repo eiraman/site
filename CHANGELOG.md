@@ -26,9 +26,11 @@ decided by the Human Manager after a reader's feedback: the site presents the Gu
 mandate, the matters that the mandate reserves to the Human Manager and the acceptance or rejection of the result always reach the Human
 Manager, and the AI Manager does not decide them in their stead. Site bump: MINOR (content). Kit bumped to 0.16.0 (MINOR, VERSIONING
 §2.4): it bundles the Guide 1.0.0-rc.10 (+it.1) and the registry 0.17.0, which carry an obligation and a new tool refusal; sha256
-`317598df…`. Pinned inputs changed: `guide.ref` is the published commit of eiraman/guide 1.0.0-rc.10 (`a54c3af`, was 1.0.0-rc.9
-`784bede`) and `profiles.ref` is the published commit of eiraman/role-profiles 0.17.0 (`ec8bfaf`, was 0.16.0 `23b676c`). RFC 0010 of
-the Guide is a draft. No benefit is claimed: the rule has not been tried on a real project. The version number 0.16.1 was used for a
+`a8a8d212…`. Pinned inputs changed: `guide.ref` is the published commit of eiraman/guide 1.0.0-rc.10 (`b6ab23f`, was 1.0.0-rc.9
+`784bede`) and `profiles.ref` is the published commit of eiraman/role-profiles 0.17.0 (`3416943`, was 0.16.0 `23b676c`). RFC 0010 of
+the Guide is accepted (28 December 2026, before the end of its comment period, 11 January 2027: a deviation recorded in the RFC and in
+the Guide changelog). Only the first mandate is reserved: later changes of the mandate are decided by the AI Manager, except a higher
+spending cap and any change of what was asked or of the security chosen (known limit declared in RFC 0010). No benefit is claimed: the rule has not been tried on a real project. The version number 0.16.1 was used for a
 candidate of CR-060 that was never published: its changes are in this entry.
 
 ### Added
@@ -38,17 +40,19 @@ candidate of CR-060 that was never published: its changes are in this entry.
   informative mode for personal data and third parties); the acceptance or rejection of the result; a higher spending cap; any change to
   what was asked; any change to the security chosen; the Vision when the Discovery judge does not return a "convergent" outcome;
   critical information that cannot be assumed. Then: what the Discovery judge is; the AI Manager does not decide what is on the list and
-  takes the other decisions, one-way doors included, within the delegation of the mandate; its decisions are recorded and visible in the
-  Manager View.
+  takes the other decisions, one-way doors included, within the delegation of the mandate; only the first mandate is reserved: later
+  changes, delegation and reserved matters included, are decided by the AI Manager and visible in the Manager View; its decisions are
+  recorded and visible in the Manager View.
 - Versions page (`versioni.html`, `en/versions.html`): release "1.0.0-rc.10" (28 December 2026) with the versions of the components
   (Guide 1.0.0-rc.10 (+it.1), registry 0.17.0, AI Coordinator 0.26.0, AI Manager 0.10.0, `passo.py` 0.12.0, site 0.17.0, kit 0.16.0;
   the others unchanged) and one news item, "What always reaches you", with its limits: the tool checks only the approval of the first
-  mandate, does not recognise reserved matters and does not record the acceptance; not tried on a real project; RFC 0010 is a draft.
+  mandate, does not recognise reserved matters and does not record the acceptance, and does not check that the recorded words are the person's; not tried on a real project; RFC 0010 is
+  accepted. The item also says that only the first mandate is reserved.
 
 ### Changed
 
-- `guide.ref`: commit `a54c3af` (full SHA `a54c3af1b3ab9aa073db1b8cf10b1ed88cff92d1`), Guide 1.0.0-rc.10 (+it.1); `profiles.ref`:
-  commit `ec8bfaf` (full SHA `ec8bfaf314f45bdb6c7857015b3e95bf6776c649`), registry 0.17.0. Through the pins change: the Guide pages, the
+- `guide.ref`: commit `b6ab23f` (full SHA `b6ab23f77483e14b8e3c28290239a89c4accd9cb`), Guide 1.0.0-rc.10 (+it.1); `profiles.ref`:
+  commit `3416943` (full SHA `3416943612f3c38e84870561391f82f1a338571e`), registry 0.17.0. Through the pins change: the Guide pages, the
   Role Profile page (description of the AI Manager) and the kit (see `kit/CHANGELOG.md`).
 - `generator/build.py`: `SITE_VERSION` 0.17.0, `KIT_VERSION` 0.16.0; the date in `manifest.json` and on the home page is the new
   constant `RC10_DATE`; the Decisions page renders the new section; replacements in the historical map.
@@ -58,6 +62,8 @@ candidate of CR-060 that was never published: its changes are in this entry.
   paragraph (reserved matters always reach the business owner; the other irreversible decisions go to the AI Manager); the "Do" tile,
   title and text; rule E1 (reserved matters always reach the business owner, as business impact); rule E4 (the classifier determines
   whether a choice is a Do, which reaches the AI Manager; in case of disagreement it is escalated to the AI Manager).
+- Documents page (`documenti.html`, `en/documents.html`), top level of the pyramid: "Approval: the first mandate; Vision and
+  Principles also through the AI Manager" (was "Approval: Vision, Principles, mandate"; Guide §4 and §9).
 - Principles page (`principi.html`, `en/principles.html`): the tile "What cannot be undone ..." and its text.
 - Method page (`metodo.html`, `en/method.html`): the "How it works" text; in the table of practices, "What changes" for delegation and
   "Business owner's role" for the mandate row; AI Manager card, "What it does": the list of what always reaches you and that the AI
@@ -107,7 +113,7 @@ candidate of CR-060 that was never published: its changes are in this entry.
 - The historical specification 0.3 and its download (it is the text of that version, apart from the number of the current Guide in its
   notice); the older entries of the Versions page, except the sentence above; "Silence never approves" and "When in doubt, treat it as a
   one-way door" (Guide §5); "Reserved matters stay with you" in the example of "How to use it" and, in the map, "reserved matters (E1)
-  always go to the Human Manager" (both true with rc.10); the home page strings of `HOME4` in `generator/content.py` that no page
+  always go to the Human Manager" (both true with rc.10); the other diagrams of the historical map, the approval pyramid included (the page is marked as a historical 0.2 diagram); the home page strings of `HOME4` in `generator/content.py` that no page
   renders, the quiz included (`build.py` uses only `invite_btn` of `HOME4`).
 
 ## [0.16.0] - 2026-12-18
