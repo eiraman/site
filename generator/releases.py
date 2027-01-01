@@ -9,12 +9,12 @@ import datetime
 
 RC8_DATE = "2026-12-05"   # date of the rc.8 release (CR-047)
 RC9_DATE = "2026-12-18"   # planned date of the publication (CR-057, CR-058, CR-059)
-RC10_DATE = "2026-12-28"  # planned date of the publication (CR-060, CR-061); the publisher corrects it if the Do falls on another day. The single constant of the latest release date.
+RC10_DATE = "2027-01-01"  # planned date of the publication (CR-060, CR-061); the publisher corrects it if the Do falls on another day. The single constant of the latest release date.
 LATEST_GUIDE = "1.0.0-rc.10"
 
 # Versions of the artefacts in each release (rc.7: CR-041, 28 November 2026).
 ARTEFACTS = {
-    "rc.10": [  # (key, version, state): CR-060, CR-061, 28 December 2026; only the Guide, the registry, the AI Coordinator, the AI Manager, passo.py, the site and the kit change
+    "rc.10": [  # (key, version, state): CR-060, CR-061, 1 January 2027; only the Guide, the registry, the AI Coordinator, the AI Manager, passo.py, the site and the kit change
         ("guide", "1.0.0-rc.10", ""), ("guide_it", "1.0.0-rc.10+it.1", ""),
         ("registry", "0.17.0", ""), ("coordinator", "0.26.0", ""), ("manager_ai", "0.10.0", ""), ("scrum_master", "0.5.0", ""),
         ("seniority", "0.5.2", ""), ("wire", "0.7.0", ""), ("template", "0.4.0", ""), ("tools", "0.6.2", ""),

@@ -18,7 +18,7 @@ first published on 25 November 2026. Where the log is not precise, the entry say
 
 ## [Unreleased]
 
-## [0.17.0] - 2026-12-28
+## [0.17.0] - 2027-01-01
 
 Scope: Change Requests CR-060 and CR-061 of the method project. CR-060: the site said that one-way doors always go to the Human Manager,
 while since the Guide 1.0.0-rc.7 every Do reaches the AI Manager (Guide §4, Approvals in the Human Manager's stead, and §5). CR-061,
@@ -26,8 +26,8 @@ decided by the Human Manager after a reader's feedback: the site presents the Gu
 mandate, the matters that the mandate reserves to the Human Manager and the acceptance or rejection of the result always reach the Human
 Manager, and the AI Manager does not decide them in their stead. Site bump: MINOR (content). Kit bumped to 0.16.0 (MINOR, VERSIONING
 §2.4): it bundles the Guide 1.0.0-rc.10 (+it.1) and the registry 0.17.0, which carry an obligation and a new tool refusal; sha256
-`a8a8d212…`. Pinned inputs changed: `guide.ref` is the published commit of eiraman/guide 1.0.0-rc.10 (`b6ab23f`, was 1.0.0-rc.9
-`784bede`) and `profiles.ref` is the published commit of eiraman/role-profiles 0.17.0 (`3416943`, was 0.16.0 `23b676c`). RFC 0010 of
+`086be9de…`. Pinned inputs changed: `guide.ref` is the published commit of eiraman/guide 1.0.0-rc.10 (`3329e17`, was 1.0.0-rc.9
+`784bede`) and `profiles.ref` is the published commit of eiraman/role-profiles 0.17.0 (`34a2785`, was 0.16.0 `23b676c`). RFC 0010 of
 the Guide is accepted (28 December 2026, before the end of its comment period, 11 January 2027: a deviation recorded in the RFC and in
 the Guide changelog). Only the first mandate is reserved: later changes of the mandate are decided by the AI Manager, except a higher
 spending cap and any change of what was asked or of the security chosen (known limit declared in RFC 0010). No benefit is claimed: the rule has not been tried on a real project. The version number 0.16.1 was used for a
@@ -43,7 +43,7 @@ candidate of CR-060 that was never published: its changes are in this entry.
   takes the other decisions, one-way doors included, within the delegation of the mandate; only the first mandate is reserved: later
   changes, delegation and reserved matters included, are decided by the AI Manager and visible in the Manager View; its decisions are
   recorded and visible in the Manager View.
-- Versions page (`versioni.html`, `en/versions.html`): release "1.0.0-rc.10" (28 December 2026) with the versions of the components
+- Versions page (`versioni.html`, `en/versions.html`): release "1.0.0-rc.10" (1 January 2027) with the versions of the components
   (Guide 1.0.0-rc.10 (+it.1), registry 0.17.0, AI Coordinator 0.26.0, AI Manager 0.10.0, `passo.py` 0.12.0, site 0.17.0, kit 0.16.0;
   the others unchanged) and one news item, "What always reaches you", with its limits: the tool checks only the approval of the first
   mandate, does not recognise reserved matters and does not record the acceptance, and does not check that the recorded words are the person's; not tried on a real project; RFC 0010 is
@@ -51,12 +51,12 @@ candidate of CR-060 that was never published: its changes are in this entry.
 
 ### Changed
 
-- `guide.ref`: commit `b6ab23f` (full SHA `b6ab23f77483e14b8e3c28290239a89c4accd9cb`), Guide 1.0.0-rc.10 (+it.1); `profiles.ref`:
-  commit `3416943` (full SHA `3416943612f3c38e84870561391f82f1a338571e`), registry 0.17.0. Through the pins change: the Guide pages, the
+- `guide.ref`: commit `3329e17` (full SHA `3329e1764d777cbd46014b204eef3b1298e4a762`), Guide 1.0.0-rc.10 (+it.1); `profiles.ref`:
+  commit `34a2785` (full SHA `34a2785ae14bb0bf2fa405855c8cc0888071651d`), registry 0.17.0. Through the pins change: the Guide pages, the
   Role Profile page (description of the AI Manager) and the kit (see `kit/CHANGELOG.md`).
 - `generator/build.py`: `SITE_VERSION` 0.17.0, `KIT_VERSION` 0.16.0; the date in `manifest.json` and on the home page is the new
   constant `RC10_DATE`; the Decisions page renders the new section; replacements in the historical map.
-- `generator/releases.py`: `LATEST_GUIDE` 1.0.0-rc.10, `RC10_DATE` 2026-12-28 (planned date; `RC9_DATE` stays for the rc.9 release).
+- `generator/releases.py`: `LATEST_GUIDE` 1.0.0-rc.10, `RC10_DATE` 2027-01-01 (planned date; `RC9_DATE` stays for the rc.9 release).
 - Versions page, intro of rc.9: "It is the current release candidate of the Guide and it is not measured" becomes "It is not measured".
 - Decisions page (IT and EN): the line under the title ("Anything that changes what you asked for always reaches you"); the opening
   paragraph (reserved matters always reach the business owner; the other irreversible decisions go to the AI Manager); the "Do" tile,

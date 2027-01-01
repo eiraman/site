@@ -22,9 +22,9 @@ says so.
 
 ## [Unreleased]
 
-## [0.16.0] - 2026-12-28
+## [0.16.0] - 2027-01-01
 
-Site 0.17.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Request CR-061 of the method project. MINOR (VERSIONING §2.4): the kit carries a new obligation and a new refusal of a tool. The kit bundles the Guide 1.0.0-rc.10 (+it.1) and the registry 0.17.0 (AI Coordinator 0.26.0 with `passo.py` 0.12.0; AI Manager 0.10.0; the other profiles, the profile template and Wire unchanged); sha256 `a8a8d212d51ef2ff08463e0db71f4912f996471de883b37a43320840e1b8f1dd`. The pins are the published commits of eiraman/guide 1.0.0-rc.10 (`b6ab23f`) and eiraman/role-profiles 0.17.0 (`3416943`). No benefit is claimed.
+Site 0.17.0 (see [CHANGELOG.md](../CHANGELOG.md)). Change Request CR-061 of the method project. MINOR (VERSIONING §2.4): the kit carries a new obligation and a new refusal of a tool. The kit bundles the Guide 1.0.0-rc.10 (+it.1) and the registry 0.17.0 (AI Coordinator 0.26.0 with `passo.py` 0.12.0; AI Manager 0.10.0; the other profiles, the profile template and Wire unchanged); sha256 `086be9deded14196d24d29d2b72a143a4bab8676cb03d5357b310e3b44d4939e`. The pins are the published commits of eiraman/guide 1.0.0-rc.10 (`3329e17`) and eiraman/role-profiles 0.17.0 (`34a2785`). No benefit is claimed.
 
 ### Changed
 - The kit content comes from the two pinned inputs; the generator (`build_kit`) and the start prompt of `LEGGIMI.md` are unchanged. No file is added or removed: 20 of the 237 files change (`AVVIO.md`, `CONTROLLORE.md`, `QUALIFICAZIONE.md`, `RIFERIMENTO.md`, `STATO.md`, four cards in `schede/`, `tools/passo.py`, `tools/registra_agente.py`, the two Guide files and seven files of `role-profiles/` and `controllore/`).
